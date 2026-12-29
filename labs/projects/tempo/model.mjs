@@ -31,3 +31,11 @@ export function restorePlan(raw,now=Date.now()){
  }
  return {boxes,history,timer,selectedBoxId};
 }
+
+// Replaying the same timebox resumes its saved remainder, including after reload.
+export function launchBox(box, timer, selectedBoxId, now) {
+ const same=selectedBoxId===box.id;
+ if (same && timer.state==='running') return timer;
+ if (same && timer.state==='paused') return start(timer,now);
+ return start(createTimer(box.duration,box.title),now);
+}

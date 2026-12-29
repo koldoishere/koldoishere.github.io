@@ -9,3 +9,12 @@ test('threshold decisions',()=>{assert.deepEqual(contrastScore('#000000','#fffff
 test('export respects selected settings',()=>{const css=exportCSS({base:20,ratio:1.2,heading:'Mono',body:'System',leading:1.4,tracking:.02,fg:'#123456',bg:'#fffefe'});assert.match(css,/--text-base: 1.25rem;/);assert.match(css,/--font-heading: "Courier New"/);assert.match(css,/--font-body: system-ui/);assert.match(css,/--leading-body: 1.4;/);assert.match(css,/--tracking-heading: 0.02em;/);assert.match(css,/--ink: #123456;/);assert.match(css,/--paper: #fffefe;/);});
 
 test('corrupt preferences and inherited font names are rejected',()=>{const d=resolve();assert.deepEqual(resolve(null),d);assert.deepEqual(resolve({base:null,ratio:' ',heading:'constructor',body:'__proto__',fg:['#123456'],bg:null}),d);assert.match(exportCSS({heading:'toString',body:'__proto__'}),/--font-heading: Georgia/);});
+
+test('ink correction reaches unrounded normal AA on light, mid-tone and dark paper',async()=>{
+ const {contrast,readableInk}=await import('./model.mjs');
+ for (const paper of ['#555555','#777777','#808080','#eeeaff','#080108','#fd58ab']){
+   const adjusted=readableInk(paper,paper);
+   assert.ok(contrast(adjusted,paper)>=4.5);
+   assert.equal(readableInk(adjusted,paper),adjusted);
+ }
+});

@@ -10,3 +10,9 @@ test('duration and cost validation',()=>{let a=initialState().activities[0];asse
 
 test('filtered reorder swaps only visible same-day slots and leaves hidden items in place',()=>{const a=initialState().activities;const b=move(a,'d',-1,['a','d']);assert.deepEqual(b.slice(0,4).map(x=>x.id),['d','b','c','a']);assert.equal(move(a,'b',-1,['a','d']),a);assert.equal(move(a,'a',1,['a','e']),a)});
 test('CSV guards formula prefixes after whitespace and newline-leading cells',()=>{const a=initialState().activities[0];const s=csv([{...a,name:'  =2+2',note:'\ntext',place:'\uFEFF@formula'}]);assert.ok(s.includes("'  =2+2"));assert.ok(s.includes("'\ntext"));assert.ok(s.includes("'\uFEFF@formula"))});
+
+test('overlap detection includes nested visits and overnight stays, excludes touching times',async()=>{
+  const {overlaps} = await import('./model.mjs');
+  const visits = [['b','one','23:45',5],['a','one','23:30',120],['c','two','00:20',10],['d','two','01:30',90]];
+  assert.deepEqual(overlaps(visits.map(([id,day,start,duration])=>({id,day,start,duration}))),new Set(['a','b','c']));
+});

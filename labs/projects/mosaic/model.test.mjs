@@ -8,3 +8,10 @@ test('suggestion produces actual AA contrast',()=>{for(const [a,b] of [['#aaa','
 test('storage validation, distinct selection, exports',()=>{assert.deepEqual(restore('broken').palette,initialPalette);assert.equal(restore(JSON.stringify({palette:initialPalette,fg:2,bg:2})).fg,0);const s=restore(JSON.stringify({palette:['#fff','#000','#123','#f82','#aba'],fg:4,bg:2}));assert.equal(s.palette[2],'#112233');assert.equal(s.fg,4);assert.match(cssExport(s.palette,s.fg,s.bg),/--foreground: var\(--color-5\)/);});
 
 test('CSS export rejects malformed, duplicate and string indexes',()=>{for(const pair of [[5,1],[2,2],['1',2],[NaN,0],[null,1]])assert.throws(()=>cssExport(initialPalette,...pair));});
+
+import {strongestPair} from './model.mjs';
+test('highest contrast checks all distinct pairs and resolves ties predictably',()=>{
+ assert.deepEqual(strongestPair(['#aaa','#333','#fff','#777','#000']),{fg:2,bg:4,ratio:21});
+ assert.deepEqual(strongestPair(Array(5).fill('#abc')),{fg:0,bg:1,ratio:1});
+ assert.throws(()=>strongestPair([]));
+});

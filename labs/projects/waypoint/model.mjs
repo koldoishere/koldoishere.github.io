@@ -25,3 +25,22 @@ export function select(items,{day,cost='all',time='all',query=''}){const q=query
 export function move(items,id,delta,visibleIds=null){const index=items.findIndex(a=>a.id===id);if(index<0||![-1,1].includes(delta))return items;const inDay=items.map((x,i)=>[x,i]).filter(([x])=>x.day===items[index].day&&(!visibleIds||visibleIds.includes(x.id)));const dayIndex=inDay.findIndex(([,i])=>i===index),target=inDay[dayIndex+delta];if(dayIndex<0||!target)return items;const copy=items.slice();[copy[index],copy[target[1]]]=[copy[target[1]],copy[index]];return copy}
 export const formatDuration=m=>m>=60?`${Math.floor(m/60)}h${m%60?' '+m%60+'m':''}`:`${m}m`;
 export function csv(items){const row=(values)=>values.map(v=>{const str=String(v);return '"'+(/^(?:[\s\uFEFF]*[=+\-@]|[\t\r\n])/.test(str)?"'"+str:str).replaceAll('"','""')+'"'}).join(',');return [row(['Day','Activity','Time','Duration (mins)','Cost (fictional credits)','Place','Category','Notes']),...items.map(a=>row([DAYS.find(d=>d.id===a.day).label,a.name,a.start,a.duration,a.cost,a.place,a.kind,a.note]))].join('\r\n')}
+
+// Evaluate the whole itinerary, including visits that run into the next day.
+export function overlaps(items) {
+  const sorted = items.map(item => {
+    const [h, m] = item.start.split(':').map(Number);
+    const start = DAYS.findIndex(d => d.id === item.day) * 1440 + h * 60 + m;
+    return { id: item.id, start, end: start + item.duration };
+  }).sort((a, b) => a.start - b.start);
+  const conflicts = new Set();
+  let latest;
+  for (const current of sorted) {
+    if (latest && current.start < latest.end) {
+      conflicts.add(latest.id);
+      conflicts.add(current.id);
+    }
+    if (!latest || current.end > latest.end) latest = current;
+  }
+  return conflicts;
+}

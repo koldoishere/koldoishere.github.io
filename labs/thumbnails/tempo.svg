@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100" width="140" height="100"><defs><radialGradient id="glow"><stop stop-color="#4f3865"/><stop offset="1" stop-color="#211a2c"/></radialGradient></defs>
+<rect width="140" height="100" fill="url(#glow)"/>
+<g fill="none"><circle cx="70" cy="50" r="47" stroke="#705784"/><circle cx="70" cy="50" r="40" stroke="#5d476e" stroke-width="4"/>
+<circle cx="70" cy="50" r="40" stroke="#dcc0ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="218 40" transform="rotate(-90 70 50)"/>
+<circle cx="70" cy="50" r="33" stroke="#b28aca" stroke-width="2" stroke-dasharray="1 4"/></g>
+<text x="70" y="57" fill="#f7efff" font-size="22" font-family="Arial,sans-serif" text-anchor="middle" letter-spacing="-1">25:00</text>
+<circle cx="70" cy="10" r="4" fill="#f7efff"/></svg>

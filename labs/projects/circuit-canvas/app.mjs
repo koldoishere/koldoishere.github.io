@@ -51,6 +51,11 @@ function renderDiagram(){
 }
 function update(){
  const spec=circuits[mode], result=evaluate(mode,input);
+ const stateIndex = parseInt(input.join(''),2);
+ get('state-index').textContent='State '+(stateIndex+1)+' / '+(2**input.length);
+ get('equation').textContent = result.length===2
+  ? input.join(' + ')+' = '+result[1]+result[0]+'₂'
+  : (mode==='not' ? 'NOT '+input[0] : input.join(' '+mode.toUpperCase()+' '))+' = '+result[0];
  get('schematic-label').textContent=spec.code;
  get('explanation').textContent=spec.description;
  get('formula').replaceChildren(...spec.formulas.map(f=>element('div','',f)));
@@ -91,9 +96,23 @@ function renderTable(){
  t.append(body);get('truth-table').replaceChildren(t)
 }
 get('modes').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{if(mode===btn.dataset.mode)return;mode=btn.dataset.mode;input=circuits[mode].inputs.map(()=>0);update()}));
+get('step').addEventListener('click',()=>{
+ const states=table(mode);
+ input=states[(parseInt(input.join(''),2)+1)%states.length].input;
+ update();
+});
+get('replay').addEventListener('click',()=>{
+ const lesson=quizzes[quiz];
+ mode=lesson.mode;input=[...lesson.input];update();
+ get('back-quiz').hidden=false;
+ get('inputs').querySelector('button').focus();
+ get('bench').scrollIntoView({block:'start'});
+});
 get('reset').addEventListener('click',()=>{input=input.map(()=>0);update()});
 function optionText(mode, values){return circuits[mode].outputs.map((label,i)=>label+' = '+values[i]).join(' · ')}
 function renderQuiz(){
+ get("replay").hidden=true;
+ get("back-quiz").hidden=true;
  const area=get('quiz-content'),feedback=get('quiz-feedback'),next=get('next');feedback.textContent='';feedback.className='';next.hidden=true;
  if(quiz>=quizzes.length){
   get('quiz-status').textContent='COMPLETE';
@@ -111,7 +130,7 @@ function renderQuiz(){
    if(answered)return;answered=true;const ok=vals.every((v,i)=>v===correct[i]);if(ok)score++;
    Array.from(opts.children).forEach((other,i)=>{other.disabled=true;if(options[i].every((v,j)=>v===correct[j]))other.classList.add('correct');});
    if(!ok)b.classList.add('wrong');feedback.className=ok?'correct':'wrong';feedback.textContent=(ok?'Correct! ':'Not quite. The correct output is '+optionText(lesson.mode,correct)+'. ')+lesson.tip;
-   next.hidden=false;next.textContent='Next challenge →';next.focus();
+   get('replay').hidden=false;next.hidden=false;next.textContent='Next challenge →';get('replay').focus();
   });opts.append(b)
  }
  area.replaceChildren(question,given,opts);

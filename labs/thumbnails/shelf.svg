@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100" width="140" height="100">
+<rect width="140" height="100" fill="#ded4e5"/>
+<circle cx="70" cy="50" r="50" stroke="#c9bad1" stroke-width="9" fill="none"/>
+<circle cx="70" cy="50" r="44" stroke="#af97bd" fill="none"/>
+<g transform="rotate(17 92 50)">
+ <rect x="66" y="16" width="51" height="74" rx="1" fill="#b28e73"/>
+ <rect x="69" y="19" width="45" height="68" fill="none" stroke="#f8e7b9"/>
+</g>
+<g transform="rotate(-21 46 46)">
+ <rect x="20" y="9" width="50" height="75" rx="1" fill="#806493"/>
+ <path d="M27 14H65V80H27Z" fill="none" stroke="#b8a7c6"/>
+ <path d="M39 28A8 8 0 1 0 46 39Q35 38 39 28" fill="#f4e8f6"/>
+</g>
+<g transform="rotate(5 71 52)">
+ <rect x="47" y="16" width="54" height="79" fill="#452b3950"/>
+ <rect x="43" y="13" width="54" height="79" rx="2" fill="#ad5c4e"/>
+ <path d="M47 18H93V87H47Z" stroke="#dfb593" fill="none"/>
+ <text x="70" y="35" font-family="Georgia,serif" font-size="14" text-anchor="middle" letter-spacing="-.5" fill="#f9e6c9">The<tspan x="70" dy="14">Quiet</tspan><tspan x="70" dy="14" font-style="italic">Atlas</tspan></text>
+ <path d="M70 68V82 M63 75H77 M65 70 75 80 M65 80 75 70" stroke="#f9e6c9" stroke-width="1.5"/>
+</g>
+</svg>

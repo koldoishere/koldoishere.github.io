@@ -1,15 +1,67 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4ebd8"><title>Threadline — Pattern atelier</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><a href="./" class="brand"><svg aria-hidden="true" viewBox="0 0 38 38"><path d="M2 19 19 2l17 17-17 17z" fill="#c84d2f"/><path d="M10 19 19 10l9 9-9 9z" fill="#f9eacb"/></svg>threadline<span> / ATELIER</span></a><div class="edition">PATTERN SYSTEMS · 01</div><button class="primary" id="export">Export SVG <span aria-hidden="true">↗</span></button></header>
-<main><section class="hero"><div><span class="kicker"><i></i> THE PLAYFUL GEOMETRY OF CLOTH</span><h1>Make a <em>repeat.</em></h1><p>Compose your own geometric textiles, one playful motif at a time.</p></div><div class="hero-note"><span>DESIGN MODE</span><strong>LOOM <b>✹</b></strong><span>Local studio · no account</span></div></section>
-<section class="workspace"><aside class="toolbox"><h2><span>01.</span> Controls</h2>
-<div class="section"><label for="name">Pattern name</label><input id="name" maxlength="64" value="Evening shuttle"></div>
-<div class="section"><div class="legend">PALETTE <small>Pick ink, then paint.</small></div><div id="palette" class="palette"></div><label for="preset">Color stories</label><select id="preset"></select></div>
-<div class="section"><div class="legend">MOTIF <small>Choose a tile shape.</small></div><div id="shapes" class="shapes"></div><button class="ghost" id="rotate">Rotate motif <span id="turn">0°</span> ↻</button></div>
-<div class="section"><div class="legend">TILING</div><label for="sym">Symmetry</label><select id="sym"><option value="none">Freeform</option><option value="mirror-x">Horizontal mirror</option><option value="mirror-y">Vertical mirror</option><option value="quad">Four-way mirror</option><option value="rotate">180° rotational</option></select>
-<p class="sym-note">Mirrored motifs follow their paired positions. Center-axis cells keep one motif.</p><label for="size">Grid resolution <output id="sizeOut">8 × 8</output></label><input id="size" type="range" min="6" max="16" value="8"> 
-<label for="seed">Variation seed</label><div class="seed-line"><input id="seed" type="number" min="0" max="4294967295" value="1482"><button id="generate" title="Generate seeded variation">Remix</button></div>
-<button class="ghost" id="random">New seed ↻</button></div>
-</aside><section class="canvas-zone"><div class="canvas-header"><div><div class="legend">PATTERN / <span id="patternLabel">Evening shuttle</span></div><h2>Working swatch</h2></div><div class="mode"><button id="gridToggle" aria-pressed="true">Grid</button><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button></div></div><div class="board"><div id="grid" role="group" aria-label="Pattern tile grid; use arrow keys to move, Enter to paint" class="grid"></div><span class="ruler">✳</span></div><div class="canvas-footer"><span><b>✦</b> Click or use arrow keys and Enter to paint.</span><button id="save" class="secondary">Save swatch +</button></div><div class="repeat"><div class="repeat-text"><div class="legend">02 / CONTINUOUS REPEAT</div><h2>From swatch<br>to surface.</h2><p>See your tile repeat before exporting a fabric-ready SVG.</p><label for="repeat">Repeat count</label><input id="repeat" type="range" min="1" max="4" value="2"><output id="repeatOut">2 × 2</output></div><div id="preview" class="preview" role="img" aria-label="Repeated pattern preview"></div></div></section></section>
-<section class="library"><div><div class="legend">03 / YOUR COLLECTION</div><h2>Saved patterns</h2></div><div id="saved" class="saved"><p class="muted">Save a swatch to start your collection.</p></div></section>
-<p id="status" class="sr-only" aria-live="polite"></p></main><footer><b>✹ THREADLINE</b><span>Original AI-assisted interface study · Your work stays in this browser.</span></footer><script type="module" src="app.mjs"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4ebd8">
+  <title>Threadline — Pattern atelier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="../../#threadline" target="_top" class="brand" aria-label="Threadline, return to Fieldwork"><svg aria-hidden="true" viewBox="0 0 38 38"><path d="M2 19 19 2l17 17-17 17z" fill="#c84d2f"/><path d="M10 19 19 10l9 9-9 9z" fill="#f9eacb"/></svg>threadline</a>
+  <nav><a href="#tools">Brushes</a><a href="#surface">Repeat</a><a href="#library">Collection</a></nav>
+  <div class="actions"><button id="save" class="secondary">Save swatch</button><button class="primary" id="export">Export SVG</button></div>
+</header>
+<main>
+  <section class="workspace" aria-label="Pattern studio">
+    <section class="canvas-zone" id="canvas" aria-label="Working swatch">
+      <div class="canvas-header">
+        <h1><span id="patternLabel">Evening shuttle</span></h1>
+        <div class="mode"><button id="gridToggle" aria-pressed="true">Grid</button><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button></div>
+      </div>
+      <div class="board">
+        <div id="grid" role="group" aria-label="Pattern tiles. Use arrow keys to move, Enter to paint." class="grid"></div>
+      </div>
+      <div class="canvas-footer">
+        <span id="status" role="status">Tap a tile to paint, or use arrow keys and Enter.</span>
+        <button id="random" title="Generate the next seeded pattern">Next pattern</button>
+      </div>
+    </section>
+    <aside class="toolbox" id="tools">
+      <h2>Brush studio</h2>
+      <div class="section">
+        <div class="legend">Palette <small>Pick an ink. Edit it with the strip beneath.</small></div>
+        <div id="palette" class="palette"></div>
+        <label for="preset">Color story</label><select id="preset"></select>
+      </div>
+      <div class="section">
+        <div class="legend">Motif</div><div id="shapes" class="shapes"></div>
+        <button class="ghost" id="rotate">Rotate motif <span id="turn">0°</span></button>
+      </div>
+      <a href="#canvas" class="return">Back to swatch</a>
+    </aside>
+    <section class="settings" aria-label="Pattern settings">
+      <div class="repeat" id="surface">
+        <div class="repeat-text"><h2>Fabric preview</h2>
+          <label for="repeat">Repeat count <output id="repeatOut">2 × 2</output></label>
+          <input id="repeat" type="range" min="1" max="4" value="2">
+          <p>Export includes these repeats.</p>
+        </div>
+        <div id="preview" class="preview" role="img" aria-label="Repeated pattern preview"></div>
+      </div>
+      <div class="section">
+        <label for="name">Pattern name</label><input id="name" maxlength="64" value="Evening shuttle">
+        <label for="sym">Symmetry</label><select id="sym" aria-describedby="regen"><option value="none">Freeform</option><option value="mirror-x">Horizontal mirror</option><option value="mirror-y">Vertical mirror</option><option value="quad">Four-way mirror</option><option value="rotate">180° rotational</option></select>
+        <label for="size">Grid resolution <output id="sizeOut">8 × 8</output></label><input id="size" type="range" min="6" max="16" value="8" aria-describedby="regen">
+        <p id="regen" class="sym-note">Changing symmetry or size regenerates the pattern. Use Undo to restore your edits.</p>
+        <label for="seed">Variation seed</label><div class="seed-line"><input id="seed" type="number" min="0" max="4294967295" value="1482"><button id="generate">Remix</button></div>
+      </div>
+      <a href="#canvas" class="return">Back to swatch</a>
+    </section>
+  </section>
+  <section class="library" id="library"><div><h2>Saved patterns</h2><p>Up to 24 on this device</p></div><div id="saved" class="saved"><p class="muted">Save a swatch to start your collection.</p></div></section>
+</main>
+<footer><a target="_top" href="../../#threadline">Fieldwork</a><span>Original AI-assisted interface study · Your work stays in this browser.</span></footer>
+<div id="message" aria-hidden="true" hidden></div>
+<script type="module" src="app.mjs"></script></body></html>

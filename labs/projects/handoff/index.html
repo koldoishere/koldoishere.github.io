@@ -2,13 +2,37 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Handoff is a fictional, local-first design specification board."><title>Handoff · Spec Desk</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top"><div class="brand"><span class="logo" aria-hidden="true">H<span>↗</span></span><div>HANDOFF<span class="brand-sub">DESIGN SYSTEM / 01</span></div></div><nav aria-label="Sections"><a href="#board">Specifications</a><a href="#tokens">Tokens</a></nav><div class="right"><span class="offline"><i></i>LOCAL WORKSPACE</span><button id="exportJson" class="ghost">JSON ↓</button><button id="exportMd" class="ghost">MD ↓</button></div></header>
+<header class="top"><a href="../../#handoff" target="_top" class="brand" aria-label="Handoff, return to Fieldwork"><span class="logo" aria-hidden="true">H<span>↗</span></span><div>HANDOFF<span class="brand-sub">SPEC DESK</span></div></a><nav aria-label="Sections"><a href="#board">Specifications</a><a href="#tokens">Tokens</a></nav><div class="right"><span class="offline"><i></i>LOCAL WORKSPACE</span><button id="exportJson" class="ghost">Export JSON</button><button id="exportMd" class="ghost">Markdown</button></div></header>
 <main>
-<section class="intro"><div><div class="eyebrow"><span class="badge">●</span> WORKSPACE 01 <span class="divide">/</span> PRODUCT DESIGN</div><h1>Ship the<br><em>details.</em></h1><p class="lead">Specs, acceptance criteria, and system tokens. All in one place, from sketch to shipped.</p></div><aside class="hero-art" aria-label="Specification system illustration"><div class="grid-art"><div class="axis">01</div><div class="shapes"><span></span><span></span><span></span><span></span></div><span class="art-note">FORM <b>→</b> FUNCTION</span></div><div class="art-footer"><span>SPECIFICATION INDEX</span><span>V 1.0</span></div></aside></section>
-<section class="stats" aria-label="Workspace summary"><div><span class="micro">TOTAL COMPONENTS</span><strong id="total">6</strong><small>Across design system</small></div><div><span class="micro">READY + SHIPPED</span><strong id="ready">2</strong><small>Ready for implementation</small></div><div><span class="micro">ACCEPTANCE CRITERIA</span><strong id="percent">0%</strong><div class="meter" aria-hidden="true"><span id="meter"></span></div><small id="progressLabel"></small></div></section>
-<section id="board" class="board"><div class="section-heading"><div><span class="micro accent">01 / COMPONENT LIBRARY</span><h2>Specifications</h2></div><button id="addSpec" class="primary">+ New specification</button></div><div class="toolbar"><div id="filters" role="group" aria-label="Filter by status"></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a component" aria-label="Find a component"></label></div><p id="results" class="result" role="status"></p><div id="cards" class="cards"></div></section>
-<section id="tokens" class="tokens"><div class="section-heading"><div><span class="micro accent">02 / DESIGN FOUNDATIONS</span><h2>Token workbench</h2><p>Adjust core color tokens, then inspect the component previews.</p></div><button id="resetTokens" class="ghost">Reset tokens</button></div><div class="token-layout"><div class="swatches" id="swatches"></div><div class="preview" id="preview"><span class="micro">LIVE CONTRAST PREVIEW</span><h3>Make it clear.</h3><p>Check foreground and background pairs before handoff.</p><div class="preview-actions"><span id="previewBtn" class="preview-btn">Primary action →</span><span id="previewText" class="preview-label">Sample label</span></div><div class="contrast-panel"><div id="contrastReport" class="contrast-report"></div><p class="caveat">WCAG text contrast ratios only; this is not a complete accessibility audit.</p></div></div></div></section>
-</main><footer><span>HANDOFF / FIELD STUDY 01</span><span>AI-assisted original interface study · Fictional components · Stored locally</span><a href="#">Back to top ↑</a></footer>
+<section class="intro">
+  <div class="heading">
+    <span class="eyebrow">Design system</span>
+    <h1>Specifications</h1>
+    <p class="lead">Track each component from draft to release.</p>
+  </div>
+  <div class="stats" role="group" aria-label="Workspace summary">
+    <div><span class="micro">Components</span><strong id="total">6</strong></div>
+    <div><span class="micro">Ready or shipped</span><strong id="ready">2</strong></div>
+    <div class="progress">
+      <div id="wheel" aria-hidden="true"></div>
+      <div><span class="micro">Acceptance</span><strong id="percent">0%</strong><small id="progressLabel"></small></div>
+    </div>
+  </div>
+</section>
+<section id="board" class="board" aria-label="Component library">
+   <div class="toolbar">
+     <div id="filters" role="group" aria-label="Filter by status"></div>
+     <label class="search"><input id="search" type="search" placeholder="Find a component" aria-label="Find a component"></label>
+     <button id="addSpec" class="primary">+ New specification</button>
+   </div>
+   <div class="result-line">
+     <p id="results" class="result" role="status"></p>
+     <button id="pending" type="button" aria-pressed="false">Needs review</button>
+   </div>
+   <div id="cards" class="cards"></div>
+</section>
+<section id="tokens" class="tokens"><div class="section-heading"><div><span class="micro accent">DESIGN FOUNDATIONS</span><h2>Token workbench</h2><p>Adjust core color tokens, then inspect the component previews.</p></div><div class="token-actions"><button id="resetTokens" class="ghost">Reset tokens</button><button id="exportCss" class="primary">Export CSS</button></div></div><div class="token-layout"><div class="swatches" id="swatches"></div><div class="preview" id="preview"><span class="micro">LIVE CONTRAST PREVIEW</span><h3>Make it clear.</h3><p>Check foreground and background pairs before handoff.</p><div class="preview-actions"><span id="previewBtn" class="preview-btn">Primary action</span><span id="previewText" class="preview-label">Sample label</span></div><div class="contrast-panel"><div role="status" id="contrastReport" class="contrast-report"></div><p class="caveat">WCAG text contrast ratios only; this is not a complete accessibility audit.</p></div></div></div></section>
+</main><footer><span><a href="../../#handoff" target="_top">Fieldwork</a></span><span>AI-assisted original interface study · Fictional components · Stored locally</span><a href="#">Back to top</a></footer>
 <dialog id="editor" aria-labelledby="editorTitle"><form id="form"><div class="dialog-head"><div><span class="micro accent">COMPONENT SPECIFICATION</span><h2 id="editorTitle">New spec</h2></div><button type="button" id="closeDialog" aria-label="Close editor" class="icon">×</button></div><label>Component name<input name="title" aria-describedby="formError" required maxlength="80" placeholder="e.g. Notification badge"></label><div class="form-row"><label>Category<select name="kind" id="kind"></select></label><label>Status<select name="status" id="status"></select></label></div><label>Description<textarea name="summary" maxlength="500" rows="3" placeholder="Define what it does and why."></textarea></label><label>Acceptance criteria <small>one per line (existing checked items are retained)</small><textarea name="criteria" aria-describedby="formError" rows="5" maxlength="2400" placeholder="State each condition"></textarea></label><p id="formError" role="alert"></p><div class="dialog-foot"><button type="button" id="deleteSpec" class="danger" hidden>Delete spec</button><button type="button" id="cancel" class="ghost">Cancel</button><button class="primary" type="submit">Save specification</button></div></form></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <script type="module" src="app.mjs"></script></body></html>

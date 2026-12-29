@@ -44,3 +44,16 @@ export function exportCSS(settings) {
  const s=resolve(settings);
  return '/* Type Foundry • type system */\n:root {\n'+scale(s.base,s.ratio).map(x=>'  --text-'+x.name+': '+x.rem+'rem;').join('\n')+'\n  --font-heading: '+fonts[s.heading]+';\n  --font-body: '+fonts[s.body]+';\n  --leading-body: '+s.leading+';\n  --tracking-heading: '+s.tracking+'em;\n  --ink: '+s.fg+';\n  --paper: '+s.bg+';\n}\n\nbody {\n  background: var(--paper);\n  color: var(--ink);\n  font: var(--text-base) / var(--leading-body) var(--font-body);\n}\nh1 {\n  font-family: var(--font-heading);\n  font-size: var(--text-4xl);\n  letter-spacing: var(--tracking-heading);\n  line-height: 1.04;\n}\n';
 }
+
+// Search along both tint paths, taking the smallest RGB blend that clears AA.
+export function readableInk(ink,paper){
+  if (contrast(ink,paper)>=4.5) return ink;
+  const channels = ink.slice(1).match(/../g).map(pair=>parseInt(pair,16));
+  for (let step=1; step<=255; step++){
+    for (const target of [0,255]){
+      const candidate = '#' + channels.map(c=>Math.round(c+(target-c)*step/255)
+        .toString(16).padStart(2,'0')).join('');
+      if (contrast(candidate,paper)>=4.5) return candidate;
+    }
+  }
+}

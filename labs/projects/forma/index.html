@@ -17,16 +17,28 @@
   </header>
   <main id="workspace">
     <section class="intro">
-      <div><div class="eyebrow"><span class="chapter">01</span> VISUAL COMPUTING · CURVES</div>
+      <div>
       <h1>Shape the <em>curve.</em></h1>
-      <p>Move the control points. Watch the mathematics unfold. Turn an equation into something you can actually feel.</p></div>
-      <div class="intro-index"><span>ALGORITHM OF THE DAY</span><strong>De Casteljau<span> / 01</span></strong><p>Geometry begins with interpolation.</p></div>
+      <p>Drag a handle or press Play to trace the curve.</p></div>
+      <div class="intro-index"><span>CUBIC BÉZIER</span><strong>De Casteljau<span> / 01</span></strong><p>Four points, three rounds of interpolation.</p></div>
     </section>
     <section class="lab-layout" aria-label="Bézier editor">
       <article class="workspace panel">
         <div class="panel-head">
           <div class="panel-title"><span class="section-badge">01</span><div><h2>Live canvas</h2><span>Drag any numbered handle to reshape the path.</span></div></div>
-          <div class="actions"><button type="button" id="reset" class="button small" aria-label="Reset curve">↺ <span>Reset</span></button><button type="button" id="download" class="button small primary">↓ <span>Export SVG</span></button></div>
+          <div class="actions">
+            <button type="button" id="undo" class="button" disabled>Undo</button>
+            <button type="button" id="redo" class="button" disabled>Redo</button><button type="button" id="reset" class="button small" aria-label="Reset curve">↺ <span>Reset</span></button><button type="button" id="download" class="button small primary"><span>Export SVG</span></button></div>
+        </div>
+        <div class="transport">
+          <button type="button" id="play" class="play" aria-label="Play animation" title="Play animation"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4v12l10-6L7 4Z"/></svg></button>
+          <div class="range-block">
+            <label for="t">Interpolation <span><b>t</b> = <output id="t-value">0.45</output></span></label>
+            <input type="range" id="t" min="0" max="1" step="0.01" value="0.45">
+            <div class="range-labels"><span>0.00 — Start</span><span>0.50</span><span>1.00 — End</span></div>
+          </div>
+          <button type="button" id="speed" title="Change playback speed">1×</button>
+          <div class="stepper" aria-label="Step parameter"><button type="button" id="step-back" aria-label="Step backward">−</button><button type="button" id="step-forward" aria-label="Step forward">+</button></div>
         </div>
         <div class="canvas-wrap">
           <div class="canvas-top"><span class="canvas-chip"><i></i> CUBIC BÉZIER</span><span id="canvas-coords" class="canvas-meta">720 × 440 <span>PX</span></span></div>
@@ -47,15 +59,6 @@
             <g id="handles"></g>
           </svg>
           <div class="canvas-bottom"><span><b class="legend-line blue"></b> Curve traced at t</span><span><b class="legend-line grey"></b> Complete curve</span><span><b class="legend-line orange"></b> Interpolation</span></div>
-        </div>
-        <div class="transport">
-          <button type="button" id="play" class="play" aria-label="Play animation" title="Play animation"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4v12l10-6L7 4Z"/></svg></button>
-          <div class="range-block">
-            <label for="t">Interpolation <span><b>t</b> = <output id="t-value">0.45</output></span></label>
-            <input type="range" id="t" min="0" max="1" step="0.01" value="0.45">
-            <div class="range-labels"><span>0.00 — Start</span><span>0.50</span><span>1.00 — End</span></div>
-          </div>
-          <div class="stepper" aria-label="Step parameter"><button type="button" id="step-back" aria-label="Step backward">−</button><button type="button" id="step-forward" aria-label="Step forward">+</button></div>
         </div>
         <div class="metric-strip">
           <div><span>POINT AT T</span><strong id="metric-point">—</strong></div>
@@ -100,7 +103,7 @@
       </div>
       <div class="lesson-panel"><span class="eyebrow">A CLOSER LOOK</span><h3>Why those lines?</h3><p>De Casteljau repeatedly interpolates between neighboring points at the same t. Three levels of this simple step produce the exact point on the curve.</p><div class="lesson-steps"><span><i>01</i> Four controls</span><span><i>02</i> Three lerps</span><span><i>03</i> Two lerps</span><span><i>04</i> One point</span></div></div>
     </section>
-    <footer><div class="foot-brand">forma<span>.</span> <small> / VISUAL LAB 01</small></div><span>Built for curiosity. No servers, no accounts.</span></footer>
+    <footer><div class="foot-brand">forma<span>.</span> <small> / VISUAL LAB 01</small></div><a class="gallery-return" href="../../#forma" target="_top">Fieldwork gallery</a></footer>
   </main>
   <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <script type="module" src="./app.mjs"></script>

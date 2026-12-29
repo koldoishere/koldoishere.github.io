@@ -13,3 +13,10 @@ export function totalDuration(scenes){return scenes.reduce((sum,s)=>sum+s.durati
 export function moveScene(scenes,id,to){const from=scenes.findIndex(s=>s.id===id);if(from<0||!Number.isInteger(to)||to<0||to>=scenes.length||to===from)return [...scenes];let next=[...scenes];next.splice(to,0,next.splice(from,1)[0]);return next}
 export function duplicateScene(scenes,id,newId){if(scenes.some(s=>s.id===newId))return [...scenes];const from=scenes.findIndex(s=>s.id===id);if(from<0)return [...scenes];let next=[...scenes];next.splice(from+1,0,{...scenes[from],id:newId,title:(scenes[from].title+' — copy').slice(0,72)});return next}
 export function deserialize(raw){try{const v=JSON.parse(raw);if(!v||v.version!==1||!Array.isArray(v.scenes))return null;const seen=new Set(),scenes=[];for(const entry of v.scenes.slice(0,80)){if(!entry||typeof entry!=='object')continue;const s=normalizeScene(entry);if(!s.id||seen.has(s.id))continue;seen.add(s.id);scenes.push(s)}return {version:1,title:String(v.title??'Untitled storyboard').trim().slice(0,80)||'Untitled storyboard',scenes}}catch{return null}}
+
+// Cuts are half-open intervals. The last frame remains visible at the end.
+export function shotAt(cuts, seconds) {
+ if(!cuts.length)return -1;
+ const i=cuts.findIndex(cut=>seconds<cut.end);
+ return i===-1 ? cuts.length-1 : i;
+}

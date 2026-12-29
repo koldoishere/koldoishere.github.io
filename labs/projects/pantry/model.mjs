@@ -21,8 +21,8 @@ export function seed(now=new Date()){return [
  {id:"i6",name:"Eggs",amount:6,unit:"pcs",category:"Fridge",expiry:dateAfter(10,now)},
  {id:"i7",name:"Pasta",amount:400,unit:"g",category:"Pantry",expiry:""},
  {id:"i8",name:"Bread",amount:1,unit:"pack",category:"Pantry",expiry:dateAfter(4,now)}]}
-export function visibleStock(stock,{query="",category="All",sort="expiry"}={},today=localDate()){
- const filtered=stock.filter(x=>(category==="All"||x.category===category)&&normalize(x.name).includes(normalize(query)));
+export function visibleStock(stock,{query="",category="All",sort="expiry",soon=false}={},today=localDate()){
+ const filtered=stock.filter(x=>(!soon||daysLeft(x.expiry,today)<=2)&&(category==="All"||x.category===category)&&normalize(x.name).includes(normalize(query)));
  return filtered.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):(daysLeft(a.expiry,today)-daysLeft(b.expiry,today)||a.name.localeCompare(b.name)))
 }
 export function recipeMatches(stock,preference="All",today=localDate()){
@@ -35,3 +35,8 @@ export function removeItem(stock,id){return stock.filter(x=>x.id!==id)}
 export function addShopping(list,names){let result=[...list];for(const name of names){const cleaned=normalize(name);if(cleaned&&!result.some(x=>normalize(x.name)===cleaned))result.push({id:"s-"+cleaned,name:String(name).trim(),done:false})}return result}
 export function loadState(storage,now=new Date()){try{const saved=JSON.parse(storage.getItem("pantry-v1"));if(saved&&saved.version===1&&Array.isArray(saved.stock)&&Array.isArray(saved.shopping)&&Array.isArray(saved.plan)){const ids=new Set(),stock=[];for(const item of saved.stock){try{if(!item||typeof item.id!=="string"||!item.id||ids.has(item.id))continue;stock.push(validate(item));ids.add(item.id)}catch{}}const shopping=[];for(const x of saved.shopping){if(!x||typeof x.name!=="string"||typeof x.id!=="string"||!normalize(x.name)||x.name.trim().length>50||shopping.some(i=>i.id===x.id||normalize(i.name)===normalize(x.name)))continue;shopping.push({id:x.id,name:x.name.trim(),done:x.done===true})}return {version:1,stock,shopping,plan:[...new Set(saved.plan.filter(x=>recipes.some(r=>r.id===x)))]}}}catch{}return {version:1,stock:seed(now),shopping:[{id:"s-basil",name:"basil",done:false}],plan:[]}}
 export function persist(storage,state){try{storage.setItem("pantry-v1",JSON.stringify(state));return true}catch{return false}}
+
+export function shoppingNeeds(recipe, list) {
+ const already = new Set(list.map(item=>normalize(item.name)));
+ return recipe.missing.filter(name=>!already.has(normalize(name)));
+}

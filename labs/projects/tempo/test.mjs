@@ -33,3 +33,15 @@ test('paused timer restores remaining time, invalid saved timer resets',()=>{
  assert.equal(remaining(restored.timer,500000),240000);
  assert.deepEqual(restorePlan({timer:{...p,remainingMs:1e20}},0).timer,createTimer());
 });
+
+test('play starts a timebox, resumes it, protects a running deadline and restarts a finished box',async()=>{
+ const {launchBox}=await import('./model.mjs');
+ const box={id:'b',duration:10,title:'Read'};
+ const fresh=launchBox(box,createTimer(),null,1000);
+ assert.equal(fresh.deadline,601000);
+ assert.equal(launchBox(box,fresh,'b',5000),fresh);
+ const resumed=launchBox(box,pause(fresh,61000),'b',121000);
+ assert.equal(resumed.deadline,661000);
+ const finished=tick(resumed,661000);
+ assert.equal(launchBox(box,finished,'b',700000).deadline,1300000);
+});

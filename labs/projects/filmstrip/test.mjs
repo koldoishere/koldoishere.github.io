@@ -14,4 +14,10 @@ run('roundtrip local state, title, no mutation',()=>{let v={version:1,title:'Tes
 run('corrupt storage and duplicate ids rejected',()=>{assert.equal(deserialize('{'),null);assert.equal(deserialize(JSON.stringify({version:2,scenes:[]})),null);assert.equal(deserialize(JSON.stringify({version:1,scenes:[seed[0],seed[0],null,{}]})).scenes.length,1)});
 run('clip formatting',()=>{assert.equal(clipTime(0),'00:00');assert.equal(clipTime(62),'01:02');assert.equal(clipTime(6011),'100:11')});
 run('invalid time display falls back safely',()=>{assert.equal(clipTime(Infinity),'00:00');assert.equal(clipTime(NaN),'00:00')});
+
+
+const {shotAt}=await import('./model.mjs');
+const cuts=timeline(seed);
+run('empty playback',()=>assert.equal(shotAt([],0),-1));
+run('cut boundaries and final frame',()=>assert.deepEqual([0,7.99,8,14,18,27].map(t=>shotAt(cuts,t)),[0,0,1,2,3,3]));
 console.log(checks+' deterministic tests passed');

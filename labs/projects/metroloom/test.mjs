@@ -7,3 +7,20 @@ for(const a of Object.keys(STATIONS))for(const b of Object.keys(STATIONS)){const
 for(const inherited of ['__proto__','constructor','toString'])assert.throws(()=>findRoute(inherited,'museum'),/Unknown station/);assert.throws(()=>findRoute('northgate','museum','other'),/Unknown route preference/);for(const id of Object.keys(STATIONS))for(let level=0;level<=4;level++){const [x,y,w,h]=mapViewBox(level,id).split(' ').map(Number),s=STATIONS[id];assert.ok(x>=0&&y>=0&&x+w<=610+1e-8&&y+h<=580+1e-8);assert.ok(s.x>=x&&s.x<=x+w&&s.y>=y&&s.y<=y+h);}assert.equal(mapViewBox(0,'pier'),'0 0 610 580');console.log('Inherited-key inputs, invalid mode, and 90 bounded zoom viewports passed');
 
 const luminance=hex=>{const rgb=hex.match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};const ratio=(a,b)=>{const [hi,lo]=[luminance(a),luminance(b)].sort((x,y)=>y-x);return(hi+.05)/(lo+.05)};for(const [a,b]of [['262a26','f06430'],['000000','2477de'],['000000','208c77'],['ffffff','8265b9'],['000000','9f7509'],['a63815','f5f2e8'],['a63815','ebe7dc']])assert.ok(ratio(a,b)>=4.5);console.log('7 targeted small-text contrast pairs pass AA threshold');
+
+import {buildTimeline,positionAt} from './metro.mjs';
+for(const a of Object.keys(STATIONS))for(const b of Object.keys(STATIONS))for(const mode of ['fast','fewest']){
+ const route=findRoute(a,b,mode),segments=buildTimeline(route);
+ if(a===b){assert.equal(positionAt(segments,0),null);continue}
+ assert.equal(segments.length,route.stops+route.transfers);
+ assert.equal(segments.at(-1).end,route.minutes);
+ assert.equal(segments.filter(edge=>edge.from===edge.to).length,route.transfers);
+ assert.equal(segments.reduce((time,e)=>time+e.end-e.start,0),route.minutes);
+ for(const edge of segments){
+   const start=positionAt(segments,edge.start),end=positionAt(segments,edge.end);
+   assert.equal(start.x,STATIONS[edge.from].x);assert.equal(start.y,STATIONS[edge.from].y);
+   assert.equal(end.x,STATIONS[edge.to].x);assert.equal(end.y,STATIONS[edge.to].y);
+   if(edge.from===edge.to)assert.equal(edge.end-edge.start,TRANSFER_MINUTES);
+ }
+}
+console.log('648 journey timelines match solved routes, including transfers and zero-length trips.');

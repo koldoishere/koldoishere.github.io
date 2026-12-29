@@ -9,4 +9,7 @@ Serve this directory over HTTP, for example `python -m http.server 8000`, then v
 - View the sample components and export CSS or JSON.
 
 ## Verification
-Run `node --test model.test.mjs app.test.mjs` for contrast math, reference values, WCAG threshold edge cases, suggestion verification, hex parsing, storage and CSS export. `node --check app.mjs` checks JS syntax. Real browser rendering has not been verified because the cloud Chromium runtime is absent.
+Run `node --test model.test.mjs app.test.mjs` for reference ratios, threshold decisions, suggestions, hex parsing, storage, export and highest-contrast pair selection. The synthetic DOM test checks swatch controls, presets, the sample and artwork updates. Use `node --check app.mjs` for syntax.
+
+## Palette interaction
+Text and Base on each swatch set the preview colors directly. The artwork uses the active palette, and the ratio links to the complete checks. Use highest contrast compares all ten distinct pairs and keeps the underlying palette intact. A best pair can still fail a threshold.

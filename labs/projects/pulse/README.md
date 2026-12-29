@@ -13,4 +13,7 @@ From the directory: `python -m http.server 8000`, then open http://localhost:800
 - Responsive interface, keyboard navigable controls, semantic headings/table, reduced-motion rules.
 
 ## Tests
-Run `node --test model.test.mjs dom.test.mjs` for ten model tests and five deterministic synthetic-DOM interaction suites, including capacity, input validation and focus restoration. Run `node --check app.mjs` for syntax checks. The environment lacks a usable Chromium executable, so actual browser rendering is not claimed.
+Run `node --test model.test.mjs dom.test.mjs` for guest and session logic alongside synthetic DOM tests of filters, editing, removal and undo, invitations, focus, input validation and reset. Use `node --check app.mjs` for syntax.
+
+## Guestbook refinements
+Select a guest count to open the matching list and clear an old search. Empty results have a clear-filters action. The most recent deletion can be undone in the current session until reset or another deletion. The phone layout groups name and role so the edit button stays visible.

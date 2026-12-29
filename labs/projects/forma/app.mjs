@@ -6,6 +6,34 @@ function el(tag,attrs={}){const node=document.createElementNS(ns,tag);for(const 
 function set(node,attrs){for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value))}
 const pointsCopy=p=>p.map(x=>({...x}));
 let points=pointsCopy(presets.sweep),t=.45,preset='sweep',selected=1,sampleCount=24;
+let speed=1;
+const previous=[],next=[];
+const snapshot=()=>({points:pointsCopy(points),preset,selected});
+function updateHistory(){
+  $('undo').disabled=!previous.length;
+  $('redo').disabled=!next.length;
+}
+function remember(before=snapshot()){
+  previous.push(before);
+  if(previous.length>50)previous.shift();
+  next.length=0;
+  updateHistory();
+}
+function restore(source,target,action){
+  if(!source.length||drag)return;
+  stop();
+  target.push(snapshot());
+  ({points,preset,selected}=source.pop());
+  render();updateHistory();announce(action+' curve edit.');
+}
+$('undo').addEventListener('click',()=>restore(previous,next,'Undid'));
+$('redo').addEventListener('click',()=>restore(next,previous,'Redid'));
+svg.addEventListener('keydown',event=>{
+  if(!(event.ctrlKey||event.metaKey)||event.key.toLowerCase()!=='z')return;
+  event.preventDefault();
+  if(event.shiftKey)restore(next,previous,'Redid');
+  else restore(previous,next,'Undid');
+});
 let playing=false,frame=0,lastStart=0,startT=0,drag=null;
 const construction=$('construction'),sampleLayer=$('samples');
 const handles=[],pointFields=[],pointButtons=[];
@@ -13,7 +41,9 @@ const announce=message=>{$('announce').textContent=message};
 const pointName=i=>'P'+i;
 function updatePoint(i,key,value,{announceMove=false}={}){
   if(!Number.isFinite(value))return;
-  points[i][key]=Math.round(clamp(value,24,key==='x'?696:416));
+  const valueInBounds=Math.round(clamp(value,24,key==='x'?696:416));
+  if(points[i][key]===valueInBounds)return;
+  remember();points[i][key]=valueInBounds;
   preset=null;
   selectPoint(i,{focus:false});
   render();
@@ -21,6 +51,7 @@ function updatePoint(i,key,value,{announceMove=false}={}){
 }
 function selectPoint(i,{focus=false}={}){
   selected=i;
+  $('canvas-coords').textContent=pointName(i)+' · '+points[i].x+', '+points[i].y+' px';
   handles.forEach((h,k)=>{h.classList.toggle('selected',k===i);h.setAttribute('aria-pressed',String(k===i))});
   pointButtons.forEach((b,k)=>{b.classList.toggle('active',k===i);b.setAttribute('aria-pressed',k===i?'true':'false')});
   if(focus)handles[i].focus();
@@ -49,8 +80,8 @@ for(let i=0;i<4;i++){
   }
   pointFields.push(inputs);$('point-inputs').append(row);
   anchor.addEventListener('pointerdown',e=>{
-    if(e.button!==0&&e.pointerType==='mouse')return;
-    e.preventDefault();stop();selectPoint(i,{focus:true});anchor.setPointerCapture(e.pointerId);drag={i,pointerId:e.pointerId};anchor.classList.add('dragging')
+    if(drag||(e.button!==0&&e.pointerType==='mouse'))return;
+    e.preventDefault();stop();selectPoint(i,{focus:true});anchor.setPointerCapture(e.pointerId);drag={i,pointerId:e.pointerId,before:snapshot()};anchor.classList.add('dragging')
   });
   anchor.addEventListener('pointermove',e=>{
     if(!drag||drag.pointerId!==e.pointerId||drag.i!==i)return;
@@ -59,7 +90,9 @@ for(let i=0;i<4;i++){
     const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
     points[i]={x:Math.round(clamp(point.x,24,696)),y:Math.round(clamp(point.y,24,416))};preset=null;render();
   });
-  function endDrag(e){if(drag?.pointerId===e.pointerId&&drag.i===i){drag=null;selectPoint(i);announce(`${pointName(i)} moved to x ${points[i].x}, y ${points[i].y}.`);anchor.classList.remove('dragging')}}
+  function endDrag(e){if(drag?.pointerId===e.pointerId&&drag.i===i){if(pathD(points)!==pathD(drag.before.points))remember(drag.before);
+    else preset=drag.before.preset;
+    drag=null;render();announce(`${pointName(i)} moved to x ${points[i].x}, y ${points[i].y}.`);anchor.classList.remove('dragging')}}
   anchor.addEventListener('pointerup',endDrag);anchor.addEventListener('pointercancel',endDrag);anchor.addEventListener('lostpointercapture',endDrag);
   anchor.addEventListener('focus',()=>selectPoint(i));
   anchor.addEventListener('keydown',e=>{
@@ -121,9 +154,9 @@ $('t').addEventListener('input',()=>{stop();setParameter(Number($('t').value))})
 $('t').addEventListener('change',()=>announce(`Interpolation t ${t.toFixed(2)}; curve point ${$('metric-point').textContent}.`));
 $('density').addEventListener('input',()=>{sampleCount=Number($('density').value);render()});
 for(const id of ['toggle-construction','toggle-samples','toggle-tangent'])$(id).addEventListener('change',render);
-for(const button of document.querySelectorAll('.preset'))button.addEventListener('click',()=>{stop();preset=button.dataset.preset;points=pointsCopy(presets[preset]);render();announce(`${button.textContent.trim()} preset loaded.`)})
+for(const button of document.querySelectorAll('.preset'))button.addEventListener('click',()=>{stop();if(preset!==button.dataset.preset)remember();preset=button.dataset.preset;points=pointsCopy(presets[preset]);render();announce(`${button.textContent.trim()} preset loaded.`)})
 $('reset').addEventListener('click',()=>{
-  stop();preset='sweep';points=pointsCopy(presets.sweep);selected=1;sampleCount=24;
+  stop();if(preset!=='sweep')remember();speed=1;updateSpeed();preset='sweep';points=pointsCopy(presets.sweep);selected=1;sampleCount=24;
   $('density').value='24';for(const id of ['toggle-construction','toggle-samples','toggle-tangent'])$(id).checked=true;
   setParameter(.45);announce('Curve reset to Sweep with default controls.')
 });
@@ -132,10 +165,20 @@ $('step-back').addEventListener('click',()=>step(-1));
 $('step-forward').addEventListener('click',()=>step(1));
 function updatePlay(){const button=$('play');button.setAttribute('aria-label',playing?'Pause animation':'Play animation');button.title=playing?'Pause animation':'Play animation';button.setAttribute('aria-pressed',String(playing));button.innerHTML=playing?'<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h4v12H5zm6 0h4v12h-4z"/></svg>':'<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4v12l10-6L7 4Z"/></svg>'}
 function stop(){playing=false;cancelAnimationFrame(frame);updatePlay()}
+function updateSpeed(){
+  $('speed').textContent=speed+'×';
+  $('speed').setAttribute('aria-label','Change playback speed, currently '+speed+' times');
+}
+$('speed').addEventListener('click',()=>{
+  speed=speed===1?2:speed===2 ? .5 : 1;
+  if(playing){startT=t;lastStart=0;}
+  updateSpeed();announce('Playback speed '+speed+' times.');
+});
+updateSpeed();
 function animate(now){
   if(!playing)return;
   if(!lastStart)lastStart=now;
-  setParameter(startT+(now-lastStart)/4800);
+  setParameter(startT+(now-lastStart)*speed/4800);
   if(t>=1){stop();announce('Animation complete. t equals 1.');return}
   frame=requestAnimationFrame(animate)
 }

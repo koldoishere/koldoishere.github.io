@@ -4,8 +4,33 @@ let state;try{state=restore(localStorage.getItem(STORE));}catch{state=initial();
 let selected=null, placement=null, dragging=null;
 const symbols={sofa:'▤',chair:'▣',table:'⊞',desk:'◫',bed:'▦',shelf:'▥',rug:'▧',plant:'✳'};
 function svg(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch{$('status').textContent='Storage unavailable. Your changes stay in this session.';}}
+// A drag commits once, on release. History never includes viewport or input state.
+let committed=JSON.stringify(state);
+const past=[],future=[];
+function save(record=true){
+ const snapshot=JSON.stringify(state);
+ if(record&&snapshot!==committed){
+   past.push(committed);
+   if(past.length>50)past.shift();
+   future.length=0;
+ }
+ committed=snapshot;
+ $('undo').disabled=!past.length;
+ $('redo').disabled=!future.length;
+ try{localStorage.setItem(STORE,snapshot);}catch{$('status').textContent='Storage unavailable. Your changes stay in this session.';}}
 function note(s){$('status').textContent=s;}
+function recall(from,to,message){
+ if(!from.length||dragging)return;
+ to.push(committed);
+ state=JSON.parse(from.pop());
+ if(!state.items.some(i=>i.id===selected))selected=null;
+ placement=null;
+ note(message);
+ save(false);
+ render();
+}
+$('undo').addEventListener('click',()=>recall(past,future,'Change undone.'));
+$('redo').addEventListener('click',()=>recall(future,past,'Change restored.'));
 function draw(target,highlight=true){
  target.setAttribute('viewBox','0 0 '+state.width+' '+state.height);target.replaceChildren();
  const background=svg('rect',{width:state.width,height:state.height,fill:'#fdfcf7'});target.append(background);
@@ -16,15 +41,23 @@ function draw(target,highlight=true){
   const g=svg('g',{transform:'translate('+item.x+' '+item.y+')','data-id':item.id,class:'item'+(selected===item.id?' chosen':'')});
   const stroke=selected===item.id&&highlight?'#ac4d34':'#78877a';
   g.append(svg('rect',{x:.06,y:.06,width:d.w-.12,height:d.h-.12,rx:.13,fill:c.color,stroke,'stroke-width':selected===item.id&&highlight?.10:.045}));
-  const paths=[];const w=d.w,h=d.h;
-  if(item.kind==='rug'){g.append(svg('rect',{x:.2,y:.2,width:w-.4,height:h-.4,rx:.1,fill:'none',stroke:'#a08b6f','stroke-width':.05,'stroke-dasharray':'.15 .12'}));}
-  else if(['sofa','chair'].includes(item.kind)){paths.push('M.25 .27H'+(w-.25)+'V'+(h-.27)+'H.25Z');if(w>3){paths.push('M'+w/3+' .3V'+(h-.3),'M'+w*2/3+' .3V'+(h-.3));}}
+  // Rotate the actual furnishing details with the footprint.
+  const w=c.w,h=c.h,paths=[];
+  const detail=svg('g',{transform:'translate('+d.w/2+' '+d.h/2+') rotate('+item.rotation+') translate('+-w/2+' '+-h/2+')'});
+  g.append(detail);
+  if(item.kind==='rug'){detail.append(svg('rect',{x:.2,y:.2,width:w-.4,height:h-.4,rx:.1,fill:'none',stroke:'#a08b6f','stroke-width':.05,'stroke-dasharray':'.15 .12'}));}
+  else if(['sofa','chair'].includes(item.kind)){const count=w>3?3:1;
+   for(let i=0;i<count;i++) detail.append(svg('rect',{x:.3+i*(w-.6)/count,y:.47,width:(w-.6)/count-.035,height:h-.7,rx:.13,fill:'#faf9eb', 'fill-opacity':.37,stroke:'#67796f','stroke-width':.032}));
+   paths.push('M.32 .38H'+(w-.32));}
   else if(item.kind==='bed'){paths.push('M.3 '+h*.26+'H'+(w-.3),'M'+w/2+' .2V'+h*.26);}
   else if(item.kind==='shelf'){for(let i=.7;i<w;i+=.7)paths.push('M'+i+' .13V'+(h-.13));}
-  else if(item.kind==='plant'){g.append(svg('circle',{cx:w/2,cy:h/2,r:Math.min(w,h)*.31,fill:'#728a59',stroke:'#4d6544','stroke-width':.035}));}
+  else if(item.kind==='plant'){for(let k=0;k<7;k++)detail.append(svg('ellipse',{cx:.5,cy:.30,rx:.102,ry:.215,transform:'rotate('+k*360/7+' .5 .5)',fill:k%2?'#57745c':'#6e8554'}));}
   else{paths.push('M.35 .35H'+(w-.35)+'V'+(h-.35)+'H.35Z');}
-  for(const p of paths)g.append(svg('path',{d:p,fill:'none',stroke:'#6f7b70','stroke-width':'.035'}));
-  if(Math.min(w,h)>=2)g.append(svg('text',{x:w/2,y:h/2+.09,'font-family':'monospace','font-size':'.23','text-anchor':'middle',fill:'#37453a','pointer-events':'none'},c.label.toUpperCase()));
+  for(const p of paths)detail.append(svg('path',{d:p,fill:'none',stroke:'#6f7b70','stroke-width':'.035'}));
+  if(Math.min(w,h)>=2){
+   const font=Math.min(.3,(d.w-.28)/(c.label.length*.62));
+   g.append(svg('text',{x:d.w/2,y:d.h/2+font*.35,'font-family':'monospace','font-size':font,'font-weight':600,'text-anchor':'middle',stroke:c.color,'stroke-width':.10,'paint-order':'stroke',fill:'#2c3930','pointer-events':'none'},c.label.toUpperCase()));
+  }
   target.append(g);
  }
 }
@@ -49,7 +82,12 @@ for(const [kind,c] of Object.entries(CATALOG)){
 function point(e){const ctm=plan.getScreenCTM();if(ctm&&typeof DOMPoint!=='undefined'){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(ctm.inverse());return {x:p.x,y:p.y};}return gridPoint(e.clientX,e.clientY,plan.getBoundingClientRect(),state.width,state.height);}
 plan.addEventListener('pointerdown',e=>{if(e.button!==0||e.isPrimary===false||dragging)return;const p=point(e);if(!p)return;if(placement){insert(placement,p.x,p.y);return;}const id=e.target.closest('[data-id]')?.dataset.id;const a=state.items.find(i=>i.id===id);if(a){selected=id;dragging={id,dx:p.x-a.x,dy:p.y-a.y,pointerId:e.pointerId};try{plan.setPointerCapture(e.pointerId)}catch{};render();note('Move by dragging or use Inspector.');}else{select(null);note('Select an object to move it.');}});
 plan.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==dragging.pointerId)return;const p=point(e);if(p&&move(state,dragging.id,p.x-dragging.dx,p.y-dragging.dy)){draw(plan);const item=state.items.find(i=>i.id===dragging.id);$('posX').value=item.x*CELL;$('posY').value=item.y*CELL;}});
-function end(e){if(!dragging||e.pointerId!==dragging.pointerId)return;dragging=null;save();render();note('Position updated.');}
+function end(e){if(!dragging||e.pointerId!==dragging.pointerId)return;dragging=null;
+ if(e.type==='pointercancel'||e.type==='lostpointercapture'){
+   state=JSON.parse(committed);render();note('Drag cancelled.');return;
+ }
+ note(JSON.stringify(state)===committed?'Selected. Drag to move or use the inspector.':'Position updated.');
+ save();render();}
 plan.addEventListener('pointerup',end);plan.addEventListener('pointercancel',end);plan.addEventListener('lostpointercapture',end);
 function nudge(dx,dy){const i=state.items.find(a=>a.id===selected);if(!i)return;const step=state.snap?1:.5;if(move(state,i.id,i.x+dx*step,i.y+dy*step)){save();render();note('Position updated.');}}
 for(const [id,dx,dy] of [['up',0,-1],['down',0,1],['left',-1,0],['right',1,0]])$(id).addEventListener('click',()=>nudge(dx,dy));
@@ -60,7 +98,11 @@ $('resize').addEventListener('click',()=>{if(resize(state,Number($('roomWidth').
 $('snap').addEventListener('change',()=>{state.snap=$('snap').checked;save();note(state.snap?'Grid snapping enabled.':'Quarter-meter placement enabled.');});
 $('selectMode').addEventListener('click',()=>{placement=null;render();note('Select an object to move it.');});
 $('reset').addEventListener('click',()=>{if(confirm('Reset this concept room?')){state=initial();selected=null;placement=null;dragging=null;save();render();note('Concept room reset.');}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){placement=null;select(null);note('Selection cleared.');}if(e.target.closest?.('button,input,textarea,select,a'))return;const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&selected){e.preventDefault();nudge(...d);}});
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key.toLowerCase()==='z'&&!e.target.closest?.('input,textarea,select,[contenteditable]')){
+   e.preventDefault();$(e.shiftKey?'redo':'undo').click();return;
+ }
+ if(e.key==='Escape'){if(dragging){state=JSON.parse(committed);dragging=null;}placement=null;select(null);note('Selection cleared.');}if(e.target.closest?.('button,input,textarea,select,a'))return;const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&selected){e.preventDefault();nudge(...d);}});
 function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500);}
 $('exportJson').addEventListener('click',()=>download(JSON.stringify(state,null,2),'application/json','gridline-room.json'));
 $('exportSvg').addEventListener('click',()=>{const output=svg('svg',{xmlns:NS,width:state.width*45,height:state.height*45});draw(output,false);download(new XMLSerializer().serializeToString(output),'image/svg+xml','gridline-concept.svg');});

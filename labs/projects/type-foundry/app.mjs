@@ -1,4 +1,4 @@
-import {fonts,resolve,scale,contrastScore,exportCSS} from './model.mjs';
+import {fonts,readableInk,resolve,scale,contrastScore,exportCSS} from './model.mjs';
 const $=id=>document.getElementById(id);
 let defaults={base:16,ratio:1.25,leading:1.5,tracking:-.02,heading:'Editorial',body:'Grotesk',fg:'#121212',bg:'#f4f0e7'};
 let initial=defaults;let initialText='A little room to breathe.';
@@ -15,6 +15,14 @@ function update(){
  for(const k of ['fg','bg'])$(k+'Value').textContent=current[k].toUpperCase();
  const root=$('specimen').style;for(const t of typeScale)root.setProperty('--text-'+t.name,t.rem+'rem');
  Object.entries({'--font-heading':fonts[current.heading],'--font-body':fonts[current.body],'--leading':current.leading,'--tracking':current.tracking+'em','--paper-ink':current.fg,'--paper':current.bg}).forEach(([k,v])=>root.setProperty(k,v));
+ $('fix').hidden = score.normalAA;
+ $('fix-note').textContent='';
+ $('art-font').textContent = current.heading.toUpperCase()+' / '+current.body.toUpperCase();
+ $('art-ratio').textContent = '× '+current.ratio;
+ const letters=document.querySelector('.art-grid');
+ letters.style.setProperty('--display',fonts[current.heading]);
+ letters.style.setProperty('--body',fonts[current.body]);
+ letters.style.setProperty('--ratio',current.ratio);
  $('headline').textContent=title;document.querySelectorAll('.compare-title').forEach(e=>e.textContent=title);
  $('labelHead').textContent='DISPLAY / '+current.heading.toUpperCase();$('labelBody').textContent='BODY / '+current.body.toUpperCase();
  $('scaleList').replaceChildren(...typeScale.slice().reverse().map(t=>{let row=document.createElement('div');row.className='scale-row';let label=document.createElement('span');label.textContent=t.name+' / '+t.label;let sample=document.createElement('span');sample.textContent='Aa Bb';sample.style.fontSize=t.rem+'rem';sample.style.setProperty('--sample-size',t.rem+'rem');let size=document.createElement('span');size.textContent=t.px+'px';row.append(label,sample,size);return row}));
@@ -26,6 +34,13 @@ function update(){
 for(const id of ['base','ratio','leading','tracking','headFont','bodyFont','fg','bg','copy'])$(id).addEventListener('input',update);
 document.querySelectorAll('[data-ratio]').forEach(b=>b.addEventListener('click',()=>{$('ratio').value=b.dataset.ratio;update()}));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{let view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.preview-view').forEach(x=>x.hidden=x.id!==view)}));
+$('fix').addEventListener('click',()=>{
+ const original=current.fg;
+ $('fg').value=readableInk(original,current.bg);
+ update();
+ $('fg').focus();
+ $('fix-note').textContent='Ink changed from '+original+' to '+current.fg+' for AA normal text.';
+});
 $('swap').addEventListener('click',()=>{let fg=$('fg').value;$('fg').value=$('bg').value;$('bg').value=fg;update()});
 $('reset').addEventListener('click',()=>{setInputs(defaults);$('copy').value='A little room to breathe.';update();$('exportStatus').textContent='Defaults restored.'});
 $('copyCss').addEventListener('click',async()=>{const value=exportCSS(current);try{await navigator.clipboard.writeText(value);$('exportStatus').textContent='Copied CSS to clipboard.'}catch{const range=document.createRange();range.selectNodeContents($('cssCode'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);$('cssCode').focus();$('exportStatus').textContent='CSS selected. Use Ctrl+C or Copy.'}});

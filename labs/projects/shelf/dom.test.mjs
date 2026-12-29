@@ -38,3 +38,20 @@ test('initial render, filters, editor, CRUD and collection wiring',()=>{
  const edit=els.grid.children[0].children[1].children.at(-1).children[1];edit.click();assert.equal(els.editor.open,true);assert.equal(f.title.value,'Fictional new book');f.status.value='Finished';f.status.fire('change');assert.equal(String(f.progress.value),'100');els['book-form'].fire('submit');assert.equal(els['stat-finished'].textContent,'03');assert.notEqual(document.activeElement,edit);assert.equal(document.activeElement,els.grid.children[0].children[1].children.at(-1).children[1]);
  els.grid.children[0].children[1].children.at(-1).children[1].click();els.delete.click();assert.equal(els.grid.children.length,6);assert.equal(document.activeElement,els.add);
 });
+
+test('bookmark saves pages for the chosen book, survives filtering, and advances on finish',()=>{
+ const select=els.reading;
+ assert.equal(select.value,'1');
+ select.value='2';select.fire('change');assert.equal(els.page.value,54);
+ els.page.value='75';els.search.value='atlas';els.search.fire('input');
+ assert.equal(els.page.value,'75');
+ els.bookmark.fire('submit');
+ assert.equal(els['stat-pages'].textContent,'675');
+ assert.equal(JSON.parse(store.get('fieldwork.shelf.v1')).books[1].progress,75);
+ els.page.value='128';els.bookmark.fire('submit');
+ assert.equal(select.value,'1');assert.equal(els['stat-reading'].textContent,'01');
+ assert.equal(els['stat-finished'].textContent,'03');
+ assert.equal(document.activeElement,select);
+ els.page.value='320';els.bookmark.fire('submit');assert.equal(els.bookmark.hidden,true);
+ assert.equal(document.activeElement,els.library);
+});

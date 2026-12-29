@@ -53,6 +53,18 @@ all.savedNav.dispatch('click');check(all.empty.hidden===false&&all.emptyMessage.
 all.emptyReset.dispatch('click');check(all.gallery.children.length===6,'reset saved filter');
 run('populate("seed")');all.previousExhibit.dispatch('click');check(all.previousExhibit.disabled&& !all.nextExhibit.disabled,'first boundary');check(doc.activeElement===all.nextExhibit,'keyboard focus moves to usable next control at first boundary');
 run('populate("weave")');all.nextExhibit.dispatch('click');check(all.nextExhibit.disabled&& !all.previousExhibit.disabled,'last boundary');check(doc.activeElement===all.previousExhibit,'keyboard focus moves to usable previous control at last boundary');
+all.objectReel.children[1].dispatch('click');
+check(all.featuredTitle.textContent==='The Seed Vault'&&all.objectReel.children[1].attrs['aria-pressed']==='true','reel changes the display');
+all.featured.dispatch('click');check(all.detailTitle.textContent==='The Seed Vault','reel opens matching story');
+all.detail.dispatch('keydown',{key:'ArrowRight'});check(all.detailTitle.textContent==='Anywhere Compass','right key turns a page');
+all.detail.dispatch('keydown',{key:'ArrowLeft'});check(all.detailTitle.textContent==='The Seed Vault','left key turns a page back');
+all.closeDialog.dispatch('click');
+all.chips.children.find(e=>e.dataset.category==='Materials').dispatch('click');
+run('openDetail("seed",gallery)');
+check(all.previousExhibit.disabled&&!all.nextExhibit.disabled,'filtered tour starts at first matching result');
+all.nextExhibit.dispatch('click');
+check(all.detailTitle.textContent==='Weather Weave'&&all.nextExhibit.disabled,'filtered tour skips non-matching results');
+all.closeDialog.dispatch('click');run('reset()');
 blocked=true;run('toggleSave("echo")');check(all.announcement.textContent.includes('only last for this session')&&run('saved.has("echo")'),'unavailable storage announces session-only change');blocked=false;
 storage.set('mot.saved.v1','not-json');check(run('loadSaved().size')===0,'corrupt persistence gracefully ignored');
 storage.set('mot.saved.v1','["invalid","echo"]');check(run('loadSaved().size')===1&&run('loadSaved().has("echo")'),'unknown saved ids ignored');

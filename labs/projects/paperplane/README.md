@@ -3,6 +3,9 @@ Original AI-assisted interface study by Koldo. Design and validate a fictional f
 ## Run
 Serve this directory via `python -m http.server 8000` then open http://localhost:8000/ (ES modules require HTTP).
 ## Check
-`node --test model.test.mjs` covers state sanitation, persistence fallback, reorder, options, validation, and schema export, unique collision-free preview IDs, stable duplicate-ID restoration, and empty required-dropdown validation (11 model tests). `node --check app.mjs` checks module syntax. Actual visual/browser behavior requires a browser; Chromium is unavailable in the build environment.
+Run `node --test model.test.mjs` for draft restoration, question ordering and duplication, private sample answers, validation and schema export. The synthetic DOM test runs the studio's event handlers. Use `node --check app.mjs` for module syntax.
 
-Optional browser regression: `node browser.test.cjs` (requires Playwright and Chromium; optionally set `PAPERPLANE_CHROMIUM` to your installed executable). The attempted run using `/usr/bin/chromium` failed to start because `/usr/lib/chromium/chromium` is absent, so the browser assertions have not been verified.
+The optional `node browser.test.cjs` regression requires Playwright and Chromium. Set `PAPERPLANE_CHROMIUM` if using a local executable.
+
+## Editing refinements
+Phone layouts include sticky links to form details, questions and the test form. Select a question to focus its label or duplicate it with independent options. Sample answers survive reordering and label edits in the current DOM only. Switching a field type, removing that question, restoring the sample, clearing answers or passing validation clears the affected answers.

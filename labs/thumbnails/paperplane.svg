@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100" width="140" height="100">
+<defs><pattern id="paper" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e5e1f3"/><circle cx="4" cy="4" r=".75" fill="#a7a0c2"/></pattern></defs>
+<rect width="140" height="100" fill="url(#paper)"/>
+<g transform="translate(16 15) rotate(-7 44 45)">
+ <rect x="5" y="5" width="90" height="106" fill="#afa8cf"/>
+ <rect width="90" height="106" fill="#fffdf7"/>
+ <path d="M10 16H58M10 38H38M10 63H46" stroke="#282b32" stroke-width="4"/>
+ <path d="M10 24H62" stroke="#847f8e" stroke-width="2"/>
+ <path d="M10 44H78V55H10ZM10 69H78V80H10Z" fill="none" stroke="#a7a0c2"/>
+ <rect x="10" y="87" width="45" height="13" rx="2" fill="#5351b6"/>
+</g>
+<g transform="translate(72 0) rotate(6 32 32)">
+ <circle cx="32" cy="32" r="27" fill="#5351b6"/>
+ <circle cx="32" cy="32" r="24" fill="none" stroke="#e9e7fc" stroke-dasharray="2 2"/>
+ <path d="M14 20 51 28 35 51 29 34Z" fill="#fffdf7"/><path d="M29 34 51 28 35 51Z" fill="#ccc7fd"/><path d="M29 34 25 46 32 42Z" fill="#f5d7cb"/>
+</g>
+</svg>

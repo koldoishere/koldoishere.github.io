@@ -62,3 +62,12 @@ export function heatColors(color,ratio){
  const dark=(l+.05)/.05, light=1.05/(l+.05);
  return {background:'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join(''),foreground:dark>=light?'#000':'#fff',contrast:Math.max(dark,light)};
 }
+
+// Keep day navigation inside the selected month.
+export function dayOffset(index,key,count){
+ if(key==='Home')return 0;
+ if(key==='End')return count-1;
+ const offsets={ArrowRight:1,ArrowLeft:-1,ArrowUp:-7,ArrowDown:7};
+ if(!Object.hasOwn(offsets,key))return null;
+ return Math.max(0,Math.min(count-1,index+offsets[key]));
+}

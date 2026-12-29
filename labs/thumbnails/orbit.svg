@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100" width="140" height="100">
+<defs>
+ <radialGradient id="cosmos"><stop stop-color="#633e74"/><stop offset="1" stop-color="#181320"/></radialGradient>
+ <radialGradient id="world" cx=".29" cy=".23" r=".8"><stop stop-color="#fff2ed"/><stop offset=".24" stop-color="#ff629e"/><stop offset=".62" stop-color="#9253a5"/><stop offset="1" stop-color="#301e48"/></radialGradient>
+ <clipPath id="rim"><circle cx="70" cy="50" r="38"/></clipPath>
+</defs>
+<rect width="140" height="100" fill="url(#cosmos)"/>
+<g stroke="#b084c3" fill="none"><ellipse cx="70" cy="50" rx="64" ry="36"/><ellipse cx="70" cy="50" rx="55" ry="29"/></g>
+<circle cx="70" cy="50" r="38" fill="url(#world)"/>
+<g clip-path="url(#rim)" stroke="#ffd8ed" opacity=".3" transform="rotate(-42 70 50)">
+ <path d="M28 21H112 M28 32H112 M28 43H112 M28 54H112 M28 65H112 M28 76H112 M28 87H112" stroke-width="2"/>
+</g>
+<ellipse cx="70" cy="50" rx="66" ry="28" transform="rotate(-26 70 50)" stroke="#fff2ed" stroke-dasharray="3 3" fill="none"/>
+<circle cx="27" cy="23" r="4" fill="#f7da8e"/>
+<g fill="#f9eaf6"><circle cx="117" cy="72" r="1.7"/><circle cx="17" cy="80" r="1.4"/><circle cx="129" cy="37" r="1.2"/><circle cx="54" cy="7" r="1.6"/></g>
+</svg>

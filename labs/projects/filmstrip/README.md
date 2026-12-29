@@ -13,9 +13,10 @@ Open http://localhost:8000/.
 - Responsive shot library with six shot types and six original palettes
 - Select a card or timeline block to inspect and edit title, seconds, type, look, and direction notes
 - Add, duplicate, delete, drag to reorder, or use Earlier/Later keyboard-accessible buttons
+- Play the silent storyboard, scrub to pause, step between cuts and jump from playback to the current shot’s editor. Reduced motion disables the slow push into each frame.
 - Runtime, proportional timeline and start/end timecodes computed from shot durations
 - Local storage, JSON export, print layout, no external calls or assets
 - Focus indication, reduced motion and accessible action labels
 
 ## Tests and limits
-Run `node test.mjs` for 13 deterministic model checks and `node smoke.mjs` for actual entry-point interaction logic using a small DOM double (26 assertions including focus restoration; not rendered browser QA). The UI is implemented in native browser DOM and SVG. Chromium is unavailable in the build environment, so full rendered and interaction QA was not independently verified here. This is a portfolio demo, not a commercial production tool.
+Run `node test.mjs` for model checks including exact cut boundaries and end-of-sequence behavior. Run `node smoke.mjs` for entry-point checks covering editing, timecodes, keyboard focus, export, deletion, playback, scrubbing and choosing a shot from the player. This script uses a small DOM double and a simulated animation clock. It does not verify native dialog layout or playback timing on hardware.

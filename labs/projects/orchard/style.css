@@ -6,3 +6,65 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important;transform:none!important}}
 
 .journal-row strong,.journal-row small{overflow-wrap:anywhere;min-width:0}.journal-row small{white-space:normal}.journal-icon{flex-shrink:0}
+
+/* A daily care summary lets the plant illustrations lead the collection. */
+main{margin-block:0;min-width:0}
+.topbar{margin-bottom:16px}
+.hero{min-height:175px;padding:18px clamp(16px,3vw,38px);background:linear-gradient(104deg,#e3ebd3 30%,#d6e3c3)}
+.hero-copy{flex:1}
+.hero h1{font-size:clamp(36px,3.6vw,54px);letter-spacing:-.055em;margin:9px 0}
+.hero h1 br{display:none}
+.hero h1 em{display:inline-block}
+.hero h1 em{color:#4b6b40}
+.hero p{font-size:16px;margin:0;line-height:1.4}
+.hero-link{min-height:42px;font-size:14px}
+.hero-art{width:30%;min-width:185px}
+.hero-art svg{max-height:165px}
+.stats{margin:14px 0 20px}
+.stat{min-height:74px;padding:10px 15px}
+.stat[aria-pressed=true]{border-color:#6b856b;box-shadow:inset 0 0 0 .5px #6b856b}
+.stat small,.tag,.plant-care,.plant-detail p{font-size:13px}
+.section-head{margin:18px 0 12px}
+.filters button,.sort select{min-height:39px;font-size:13px}
+.plant-art{height:clamp(146px,12vw,188px)}
+.plant-art svg{transform-origin:50% 92%}
+.edit-btn{width:42px;height:42px}
+.water-btn{min-height:44px}
+.undo-water{padding:8px 12px;min-height:42px;color:var(--forest);text-decoration:underline;background:transparent;font-weight:700}
+.day span{font-size:12px;display:grid;place-items:center;background:var(--forest);color:var(--paper);border-radius:10px;min-width:19px;height:19px;padding:1px 4px}
+.toast{overflow-wrap:anywhere}
+@media(min-width:1250px){
+ .plant-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:550px){
+ .hero{min-height:0;padding:15px;gap:0}
+ .hero-copy{max-width:70%}
+ .hero .eyebrow{font-size:11px;letter-spacing:.01em}
+ .hero h1{font-size:32px;line-height:1.03}
+ .hero h1 br{display:block}
+ .hero h1 em{display:block}
+ .hero p{font-size:14px;max-width:180px}
+ .hero-art{width:60%;min-width:0;opacity:1;bottom:12px;right:-11%}
+ .hero-art svg{max-height:146px}
+ .stat{padding:8px;min-height:80px}
+ .stat-icon{display:none}
+ .stat small{font-size:12px}
+ .filters{margin-top:10px}
+ .tag{font-size:11px;left:4px;padding:4px 5px}
+ .edit-btn{width:36px;height:36px;right:4px;top:4px}
+ .plant-art{align-items:end;height:145px}
+ .plant-art svg{height:79%}
+ .plant-body{padding:10px}
+ .plant-care{font-size:12px}
+ .plant-detail p{font-size:12px}
+ .search input{font-size:16px}
+ .journal-row{flex-wrap:wrap}
+ .journal-row strong,.journal-row small{max-width:65%}
+ .day{min-width:0;align-items:center;min-height:52px;padding:4px 1px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .plant-card:is(:hover,:focus-within) .plant-art svg{animation:leaf-shift .85s ease-out}
+ @keyframes leaf-shift{30%{transform:rotate(-2deg)}65%{transform:rotate(1deg)}}
+}
+
+.gallery-return{display:inline-flex;align-items:center;min-height:44px;color:var(--forest);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}

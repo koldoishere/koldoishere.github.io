@@ -15,6 +15,36 @@ function loadSaved(){
 }
 const saved=loadSaved();
 let category='All', query='', onlySaved=false, activeId=null, opener=null;
+let featured=objects.find(o=>o.id==='memento'),tour=objects;
+const thumbnails=objects.map(object=>{
+ const button=document.createElement('button'),image=document.createElement('img');
+ button.type='button';
+ button.setAttribute('aria-label','Display '+object.name);
+ button.setAttribute('aria-pressed',String(object===featured));
+ image.alt='';image.src='./art/'+object.image;
+ button.append(image);
+ button.addEventListener('click',()=>displayObject(object));
+ $('objectReel').append(button);
+ return button;
+});
+function displayObject(object){
+ if(featured===object)return;
+ featured=object;
+ thumbnails.forEach((item,i)=>item.setAttribute('aria-pressed',String(objects[i]===featured)));
+ $('featuredImage').src='./art/'+object.image;
+ $('featuredImage').alt=object.alt;
+ $('featured').setAttribute('aria-label','View featured exhibit, '+object.name);
+ $('featuredTitle').textContent=object.name;
+ $('featuredIndex').textContent='OBJECT '+object.number+' / 06';
+ $('featuredMeta').textContent=object.category.toUpperCase()+' / '+object.year;
+ animateArt($('featuredImage'));
+}
+function animateArt(image){
+ if(image.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   image.getAnimations().forEach(animation=>animation.cancel());
+   image.animate([{opacity:.5,transform:'scale(1.06)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)'});
+ }
+}
 const categories=['All',...new Set(objects.map(o=>o.category))];
 const gallery=$('gallery'),dialog=$('detail');
 function filtered(){
@@ -85,15 +115,25 @@ function populate(id){
  $('detailIndex').textContent='THE ARCHIVE / OBJECT '+o.number+' OF '+objects.length.toString().padStart(2,'0');
  $('detailTitle').textContent=o.name;$('detailMeta').textContent=o.category+' / '+o.tag+' / '+o.year;
  $('detailStory').textContent=o.story;$('detailMaterial').textContent=o.material;$('detailFunction').textContent=o.purpose;saveButton(o,$('detailSave'));
- const i=objects.indexOf(o);$('previousExhibit').disabled=i===0;$('nextExhibit').disabled=i===objects.length-1;
+ const i=tour.indexOf(o);
+ $('previousExhibit').disabled=i<=0;$('nextExhibit').disabled=i===tour.length-1;
+ if(tour.length<objects.length)$('detailIndex').textContent='SELECTION / '+(i+1)+' OF '+tour.length;
+ dialog.scrollTop=0;
+ animateArt($('detailImage'));
 }
 function openDetail(id,source){
  if(!objects.some(o=>o.id===id))return;
+ // Keep a stable tour while the user saves or removes objects in the dialog.
+ tour=source===$('featured')?objects:filtered();
  opener=source||document.activeElement;populate(id);dialog.showModal();$('closeDialog').focus();
 }
 function stepDetail(dir){
- const i=objects.findIndex(o=>o.id===activeId),next=objects[i+dir];
- if(next){populate(next.id);if(dir<0&&$('previousExhibit').disabled)$('nextExhibit').focus();else if(dir>0&&$('nextExhibit').disabled)$('previousExhibit').focus();}
+ const i=tour.findIndex(o=>o.id===activeId),next=tour[i+dir];
+ if(next){
+   populate(next.id);
+   if(dir<0&&$('previousExhibit').disabled)$('nextExhibit').focus({preventScroll:true});
+   else if(dir>0&&$('nextExhibit').disabled)$('previousExhibit').focus({preventScroll:true});
+ }
 }
 categories.forEach(name=>{
  const button=document.createElement('button');button.type='button';button.className='chip';button.dataset.category=name;button.textContent=name==='All'?'All objects':name;
@@ -104,7 +144,7 @@ $('searchForm').addEventListener('submit',e=>{e.preventDefault();query=$('query'
 $('savedNav').addEventListener('click',showSaved);
 $('clearFilters').addEventListener('click',()=>{reset();$('query').focus();});
 $('emptyReset').addEventListener('click',()=>{reset();$('chips').firstElementChild.focus();});
-$('featured').addEventListener('click',e=>openDetail('memento',e.currentTarget));
+$('featured').addEventListener('click',e=>openDetail(featured.id,e.currentTarget));
 gallery.addEventListener('click',e=>{
  const save=e.target.closest('[data-save]'),open=e.target.closest('[data-open]');
  if(save){toggleSave(save.dataset.save);return;}if(open)openDetail(open.dataset.open,open);
@@ -112,6 +152,12 @@ gallery.addEventListener('click',e=>{
 $('closeDialog').addEventListener('click',()=>dialog.close());
 $('detailSave').addEventListener('click',()=>toggleSave(activeId));
 $('previousExhibit').addEventListener('click',()=>stepDetail(-1));$('nextExhibit').addEventListener('click',()=>stepDetail(1));
+dialog.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();stepDetail(e.key==='ArrowLeft'?-1:1);
+ }
+});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-dialog.addEventListener('close',()=>{if(opener?.isConnected)opener.focus();else $('savedNav').focus();activeId=null;opener=null;});
+dialog.addEventListener('close',()=>{if(opener?.isConnected)opener.focus();else $('savedNav').focus();activeId=null;opener=null;tour=objects;});
 render();

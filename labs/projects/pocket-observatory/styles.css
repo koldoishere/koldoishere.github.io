@@ -7,3 +7,80 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .form-error{margin:8px 0;color:#98352f;font-size:12px;font-weight:650}.form-error[hidden]{display:none}
+
+/* The what-if model has its own scope. Ledger filters stay independent. */
+main{margin-block:0;padding-top:22px}
+.top{padding-bottom:16px;align-items:center}
+.notice{margin-bottom:18px;padding-block:6px;font-size:13px}
+.metric{padding-block:12px}
+.metric-top{font-size:13px;min-height:38px}
+.metric strong{margin-top:2px}
+.metric small,.scenario-results small,.scenario-bottom,.kicker,.chart-center span{font-size:12px}
+.icon-button{width:38px;height:38px}
+.mini-icon{background:none}
+.legend-btn{min-height:42px;font-size:14px}
+.legend-btn b{overflow-wrap:anywhere;min-width:0;text-align:right}
+.chart-foot{font-size:14px;color:#485963}
+#view-ledger{font-size:13px;letter-spacing:0;text-underline-offset:4px;display:grid;place-items:center;min-height:40px;font-weight:600;padding:8px}
+.scenario>p{margin:8px 0 11px;font-size:14px}
+.scope{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.scope button{white-space:nowrap;background:transparent;border:1px solid #96aca0;border-radius:6px;color:#355d50;min-height:40px;font-weight:650;font-size:13px;flex:1;padding:4px 7px}
+.scope button[aria-pressed=true]{background:#295e53;color:white;border-color:#295e53}
+.scope button[aria-pressed=true]::before{content:"✓ ";font-size:11px}
+.scope button[aria-pressed=false]::before{content:"+ ";font-size:11px}
+.scope button:hover{box-shadow:0 0 0 2px #547a68}
+.scenario input[type=range]{height:32px;margin-top:0}
+.slider-label{font-size:14px}
+.slider-ends{margin-top:-5px}
+.comparison{margin:10px 0 15px}
+.comparison>div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#36594d;font-variant-numeric:tabular-nums}
+.comparison b{overflow-wrap:anywhere}
+.comparison-track{margin:7px 0;height:8px;overflow:hidden;border-radius:4px;background:repeating-linear-gradient(120deg,#cdd8bc 0 3px,#f4f6ee 3px 6px)}
+.comparison-track i{background:#447c6d;border-radius:4px;transition:width .24s ease}
+.scenario-results{margin:12px 0 8px}
+.scenario-results>div{padding:10px}
+.text-button,.row-action,.month-select select,.filter-label select{min-height:40px;font-size:13px}
+.expense-name{overflow-wrap:anywhere}
+@media(max-width:1080px){
+ .scope{display:grid;grid-template-columns:1fr 1fr}
+ .legend-btn{font-size:13px;gap:4px;padding-inline:2px}
+ .chart-wrap{grid-template-columns:minmax(100px,1fr) minmax(138px,1fr)}
+ .panel-top{flex-wrap:wrap}
+}
+@media(max-width:700px){
+ .top{padding-bottom:12px}
+ .metric{padding:9px 11px}
+ .metric-top{font-size:12px}
+ .notice{align-items:center;font-size:12px}
+ .notice>span{display:none}
+ .chart-wrap{gap:6px}
+ .chart-center b{font-size:17px}
+ .chart-center small{display:none}
+ .chart-center span{font-size:11px}
+ .table-scroll thead th:last-child,.table-scroll tbody td:last-child{position:sticky;right:0;background:var(--paper);box-shadow:-1px 0 #e7e9e2}
+ .table-scroll th,.table-scroll td{padding-inline:7px}
+ .table-scroll table{min-width:470px}
+}
+
+.gallery-return{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+
+@media(min-width:1081px) and (max-width:1330px){
+ .scope{display:grid;grid-template-columns:1fr 1fr}
+}
+/* The scenario is the primary experiment. Keep its controls ahead of the chart. */
+@media(min-width:901px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+@media(min-width:701px) and (max-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+@media(max-width:700px){
+ main{padding-top:14px}
+ .top .eyebrow,.top p,.metric .mini-icon,.section-title .kicker,.metric small{display:none}
+ .top h1{margin-top:0}
+ .metric-top{min-height:24px}
+ .metric{padding-block:9px}
+ .metric .icon-button{height:36px;width:36px}
+ .metric strong{font-size:clamp(22px,5vw,28px)}
+ .notice{margin-bottom:12px}
+ .cards{gap:8px;margin-bottom:12px}
+ .nav-link{font-size:12px;min-height:39px}
+ .nav-link span{display:none}
+ .scope button{min-height:44px}
+}

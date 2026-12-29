@@ -14,3 +14,19 @@ test('add, edit, delete actual UI handler',()=>{map['add-guest'].click();assert.
 test('whitespace name yields inline error and recovers',()=>{map['add-guest'].click();map['guest-name'].value='   ';map['guest-form'].emit('submit');assert.equal(map['guest-dialog'].open,true);assert.equal(map['guest-error'].hidden,false);assert.equal(map['guest-name'].attrs['aria-invalid'],'true');assert.equal(focused,map['guest-name']);map['guest-name'].value='New sample';map['guest-name'].emit('input');assert.equal(map['guest-error'].hidden,true);assert.equal(map['guest-name'].attrs['aria-invalid'],'false');map['close-guest'].click()});
 test('day, type, invite and reset',()=>{assert.equal(map.agenda.children.length,5);days[1].click();assert.equal(map.agenda.children.length,3);map['session-type'].value='Workshop';map['session-type'].emit('change');assert.equal(map.agenda.children.length,1);days[2].click();assert.equal(map.agenda.children[0].textContent,'No sessions of this type on this day.');map['preview-top'].click();assert.ok(map['invite-dialog'].open);map['close-invite'].click();assert.equal(map['invite-dialog'].open,false);map.reset.click();assert.ok(map['reset-dialog'].open);map['confirm-reset'].click();assert.equal(map.total.textContent,8)});
 test.after(()=>{globalThis.setTimeout=priorSet});
+
+test('overview drilldown clears conflicting queries and removal can be reversed',()=>{
+ map.query.value='No match';map.query.emit('input');
+ map['show-waiting'].click();
+ assert.equal(map.query.value,'');assert.equal(focused,map.guestbook);
+ assert.equal(controls[2].attrs['aria-pressed'],'true');
+ assert.equal(map['guest-list'].children.length,2);
+ const record=map['guest-list'].children[0],name=record.children[0].textContent;
+ record.children[3].children[0].click();map['delete-guest'].click();
+ assert.equal(map.waiting.textContent,1);assert.equal(map['undo-delete'].hidden,false);
+ map['undo-delete'].click();assert.equal(map.waiting.textContent,2);
+ assert.equal(map['undo-delete'].hidden,true);assert.equal(JSON.parse(saved).length,8);
+ assert.equal(focused,map['guest-list'].children.find(r=>r.children[0].textContent===name).children[3].children[0]);
+ map['show-confirmed'].click();assert.equal(map['guest-list'].children.length,5);
+ map['show-all'].click();assert.equal(map['guest-list'].children.length,8);
+});

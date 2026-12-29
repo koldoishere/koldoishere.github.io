@@ -8,3 +8,16 @@ test("recipe matching, diet filter and past dates",()=>{const r=recipeMatches(st
 test("shopping deduplication is case- and whitespace-insensitive",()=>{const s=addShopping([],["Basil","basil"," basil ","","onion"]);assert.equal(s.length,2);assert.equal(addShopping(s,["onion","Lemon"]).length,3);assert.equal(s[0].done,false)});
 test("storage roundtrip and malformed-data fallback",()=>{let memory;const storage={getItem:()=>memory,setItem:(_,x)=>memory=x};let state=loadState(storage,now);assert.equal(state.stock.length,8);state.plan=["gold"];state.shopping=addShopping(state.shopping,["lemon"]);assert.equal(persist(storage,state),true);assert.deepEqual(loadState(storage,now),state);memory="{invalid";assert.equal(loadState(storage,now).stock.length,8);assert.equal(persist({setItem:()=>{throw Error("disabled")}},state),false)});
 test("partial storage corruption holds onto valid data and removes ambiguous duplicate identities",()=>{const data={version:1,stock:[stock[0],null,{...stock[0],name:"Duplicate"},stock[1],{...stock[2],id:null}],shopping:[null,{id:"s-b",name:" Basil ",done:false},{id:"s-b2",name:"basil",done:true},{id:"s-l",name:"Lemon",done:"false"}],plan:["gold","gold","unknown"]};const loaded=loadState({getItem:()=>JSON.stringify(data)},now);assert.deepEqual(loaded.stock.map(x=>x.id),["i1","i2"]);assert.deepEqual(loaded.shopping,[{id:"s-b",name:"Basil",done:false},{id:"s-l",name:"Lemon",done:false}]);assert.deepEqual(loaded.plan,["gold"])});
+
+test("date check includes past reminders, excludes long shelf life and items without a date",()=>{
+ const changed=stock.map(x=>x.id==="i2"?{...x,expiry:"2026-12-24"}:x);
+ assert.deepEqual(visibleStock(changed,{soon:true},today).map(x=>x.id),["i2","i1"]);
+ assert.equal(visibleStock(changed,{soon:true,category:"Pantry"},today).length,0);
+});
+test("recipe actions only add ingredients missing from the list",async()=>{
+ const {shoppingNeeds}=await import("./model.mjs");
+ const pasta=recipeMatches(stock,"All",today).find(x=>x.id==="pesto");
+ const list=addShopping([],[" BASIL "]);
+ assert.deepEqual(shoppingNeeds(pasta,list),["parmesan"]);
+ assert.deepEqual(shoppingNeeds(pasta,addShopping(list,["Parmesan"])),[]);
+});

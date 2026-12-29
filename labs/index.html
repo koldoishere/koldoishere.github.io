@@ -1,7 +1,89 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Koldo's collection of experimental, independently interactive interface studies."><title>Fieldwork — Koldo's interactive labs</title><link rel="stylesheet" href="studio.css"></head>
-<body><header><a class="wordmark" href="./" aria-label="Fieldwork home"><span class="mark">✳</span> FIELDWORK<span class="small">/ KOLDO</span></a><span class="tag">INDEPENDENT INTERFACE STUDIES</span></header>
-<main><section class="hero"><div class="hero-meta"><span>DESIGN &amp; ENGINEERING</span><span>01 — ONGOING SERIES</span></div><h1>Code that<br> <em>feels alive.</em></h1><p>Original interactive experiments in design, data, and everyday tools. Explore each working study, not just a mockup.</p><div class="hero-bottom"><a href="#work" class="button">Explore the collection <span>↘</span></a><span id="count" aria-live="polite">Loading studies…</span></div></section>
-<section class="collection" id="work"><div class="section-title"><p> THE INDEX </p><h2>Made to be used.</h2></div><div class="controls"><label class="search">⌕ <input id="search" type="search" placeholder="Find a project" aria-label="Find a project"></label><div id="filters" role="group" aria-label="Filter by category"><button type="button" aria-pressed="true" data-filter="All">All</button></div></div><div id="cards" class="cards" aria-live="polite"></div><p id="empty" hidden>No studies match this search.</p></section></main>
-<footer><span>FIELDWORK / KOLDO</span><span>Original AI-assisted portfolio experiments · Sample data only</span><a href="https://github.com/koldoishere/koldoishere.github.io/tree/main/labs">View source on GitHub</a></footer>
-<script type="module" src="studio.mjs"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#141513">
+  <meta name="description" content="Explore Koldo’s twenty interactive projects, from a textile atelier to a transit planner. Try each tool, resize the preview and read the source.">
+  <title>Fieldwork — Koldo’s interactive labs</title>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="modulepreload" href="catalog.mjs">
+  <link rel="modulepreload" href="gallery.mjs">
+  <script type="module" src="studio.mjs"></script>
+</head>
+<body>
+  <a href="#viewer" class="skip">Skip to preview</a>
+  <header class="mast">
+    <a class="wordmark" href="./" aria-label="Fieldwork home"><span class="mark" aria-hidden="true">✳</span>Fieldwork</a>
+    <span class="by">by Koldo</span>
+    <span id="expanded-title"></span>
+    <button id="expand" title="Expand preview" aria-label="Expand preview" aria-controls="viewer">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/>
+      </svg>
+      <span>Back to gallery</span>
+    </button>
+    <button class="browse" id="browse" aria-controls="collection" aria-expanded="false">Projects <span>20</span></button>
+  </header>
+  <aside id="collection" aria-label="Project collection">
+    <div class="library-head">
+      <div class="line">
+        <h1>Projects</h1><span id="count" role="status">20</span>
+        <button id="close" class="close">Close</button>
+      </div>
+      <div class="searchbar">
+        <label class="search"><span class="lens" aria-hidden="true"></span>
+          <input id="search" type="search" placeholder="Search" aria-label="Find a project" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <div class="select-wrap"><select id="filters" aria-label="Filter by category"><option>All</option></select></div>
+      </div>
+    </div>
+    <nav id="cards" aria-label="Project previews"></nav>
+    <div id="empty" hidden><p>No matching projects.</p><button id="clear">Clear filters</button></div>
+    <footer><button id="info">About Fieldwork</button>
+      <a id="repo" href="https://github.com/koldoishere/koldoishere.github.io/tree/main/labs" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
+  </aside>
+  <div id="shade" hidden></div>
+  <main id="viewer" tabindex="-1">
+    <div class="toolbar">
+      <div class="title">
+        <h2 id="name" aria-live="polite">Fieldwork</h2>
+        <span id="category"></span>
+      </div>
+      <div class="devices" role="group" aria-label="Preview size">
+        <button data-device="desktop"><span class="screen" aria-hidden="true"></span>Desktop</button>
+        <button data-device="tablet"><span class="screen" aria-hidden="true"></span>Tablet</button>
+        <button data-device="mobile"><span class="screen" aria-hidden="true"></span>Mobile</button>
+      </div>
+      <div class="actions">
+        <a id="source" rel="noopener noreferrer" target="_blank">Source</a>
+        <a id="open" rel="noopener" target="_blank">Open project</a>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div id="sleeve"></div>
+      <div id="loading" role="status">Opening project…</div>
+    </div>
+    <div class="caption">
+      <div class="notes"><span id="hint"></span><span id="width"></span></div>
+      <div class="paging">
+        <button id="scale" hidden>100%</button>
+        <button id="previous" aria-label="Previous project">Prev</button>
+        <span id="position" aria-live="polite"></span>
+        <button id="next" aria-label="Next project">Next</button>
+      </div>
+    </div>
+  </main>
+  <dialog id="about" aria-labelledby="about-title">
+    <form method="dialog"><button>Close</button></form>
+    <h2 id="about-title">Fieldwork</h2>
+    <p>I’m Koldo. These 20 AI-assisted interface studies explore ways to work with data, design tools and everyday decisions.</p>
+    <p>Each preview is a working app with sample data. Edits stay in this browser. Save or export work you want to keep before switching projects.</p>
+    <p>Press <kbd>/</kbd> in the gallery to search. Use the up and down keys in the list, then Enter to preview. Switching widths keeps the current app open. Use the expand icon to work at the full window width without losing your edits.</p>
+    <a href="https://github.com/koldoishere/koldoishere.github.io/blob/main/labs/PROJECT-PLAYBOOK.md" target="_blank" rel="noopener noreferrer">Read the project playbook</a>
+  </dialog>
+  <noscript>Enable JavaScript to run the interactive gallery. <a href="projects/threadline/">Open Threadline</a></noscript>
+</body>
+</html>

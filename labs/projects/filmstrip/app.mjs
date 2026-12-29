@@ -1,4 +1,4 @@
-import {TYPES,MOODS,seed,normalizeScene,deserialize,timeline,totalDuration,clipTime,moveScene,duplicateScene} from './model.mjs';
+import {shotAt,TYPES,MOODS,seed,normalizeScene,deserialize,timeline,totalDuration,clipTime,moveScene,duplicateScene} from './model.mjs';
 const $=id=>document.getElementById(id);
 const KEY='filmstrip-storyboard-v1';
 const palettes={
@@ -61,6 +61,7 @@ function renderSequence(){
  });
  $('cards').replaceChildren(...nodes);
  $('empty').hidden=state.scenes.length!==0;
+ $('play').disabled=!state.scenes.length;
  const dur=totalDuration(state.scenes);$('scene-count').textContent=String(state.scenes.length).padStart(2,'0');$('runtime').textContent=clipTime(dur);$('total-label').textContent=clipTime(dur)+' TOTAL';$('end').textContent=clipTime(dur);
  const times=timeline(state.scenes).map((s,i)=>{const b=make('button','time-block');b.type='button';b.dataset.id=s.id;b.style.flexGrow=String(s.duration);b.style.flexBasis='0';const p=palettes[s.mood];b.style.background='linear-gradient(130deg,'+p[3]+','+p[0]+')';b.setAttribute('aria-pressed',String(s.id===selected));b.setAttribute('aria-label','Shot '+(i+1)+' '+s.title+', '+s.duration+' seconds');b.append(make('span','tn',String(i+1).padStart(2,'0')+' '+s.title),make('span','tt',clipTime(s.start)+' · '+s.duration+'s'));b.addEventListener('click',()=>select(s.id,'timeline'));return b});$('timeline').replaceChildren(...times);
 }
@@ -75,7 +76,11 @@ function renderInspector(){
  for(const b of $('swatches').children)b.setAttribute('aria-pressed',String(b.dataset.mood===s.mood));
  $('move-left').disabled=i===0;$('move-right').disabled=i===state.scenes.length-1;
 }
-function select(ident,source){selected=ident;renderSequence();renderInspector();const target=source==='card'?[...$('cards').children].find(e=>e.dataset.id===ident)?.querySelector('button'):[...$('timeline').children].find(e=>e.dataset.id===ident);target?.focus({preventScroll:true})}
+function select(ident,source){selected=ident;renderSequence();renderInspector();const target=source==='card'?[...$('cards').children].find(e=>e.dataset.id===ident)?.querySelector('button'):[...$('timeline').children].find(e=>e.dataset.id===ident);target?.focus({preventScroll:true});
+ if(globalThis.matchMedia?.('(max-width: 690px)').matches){
+   $('shot-title').focus({preventScroll:true});
+   $('inspector-title').scrollIntoView({block:'start'});
+ }}
 function refresh(){save();renderSequence();renderInspector()}
 function edit(field,v){const s=getSelected();if(!s)return;const updated=normalizeScene({...s,[field]:v});Object.assign(s,updated);save();renderSequence();$('preview').innerHTML=frameSVG(s);if(field==='mood')renderInspector()}
 for(const val of TYPES){const o=make('option','',val);o.value=val;$('shot-kind').append(o)}
@@ -94,5 +99,63 @@ $('duplicate').addEventListener('click',()=>{if(!selected||state.scenes.length>=
 $('delete').addEventListener('click',()=>{if(!selected)return;const i=state.scenes.findIndex(s=>s.id===selected);if(!confirm('Remove this shot from the storyboard?'))return;state.scenes.splice(i,1);selected=state.scenes[Math.min(i,state.scenes.length-1)]?.id??null;refresh();if(!selected)$('add').focus();toast('Shot removed')});
 for(const [key,dir] of [['move-left',-1],['move-right',1]])$(key).addEventListener('click',()=>{let i=state.scenes.findIndex(s=>s.id===selected);state.scenes=moveScene(state.scenes,selected,i+dir);refresh();if($(key).disabled)$(dir<0?'move-right':'move-left').focus();toast('Shot reordered')});
 $('export').addEventListener('click',()=>{const data=copy(state);data.totalSeconds=totalDuration(state.scenes);data.scenes=timeline(data.scenes);const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=make('a');a.href=url;a.download='filmstrip-storyboard.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Storyboard exported')});
+// A silent animatic follows elapsed time, even when a background tab skips frames.
+const player=$('player'),scrub=$('scrub');
+let cuts=[],length=0,position=0,current=-1,playing=false,origin=0,request;
+function drawFrame(){
+ const i=shotAt(cuts,position);
+ if (i<0) return;
+ const cut=cuts[i];
+ if(i!==current){
+   current=i;
+   $('current-cut').textContent=(i+1)+' / '+cuts.length+' · '+cut.title;
+   $('projection').innerHTML=frameSVG(cut);
+   $('previous-cut').disabled=i===0;
+   $('next-cut').disabled=i===cuts.length-1;
+ }
+ $('projection').style.setProperty('--phase',String((position-cut.start)/cut.duration));
+ const time=clipTime(Math.floor(position))+' / '+clipTime(length);
+ if($('position').textContent!==time){
+   $('position').textContent=time;
+   scrub.setAttribute('aria-valuetext',time);
+ }
+ scrub.value=position;
+ const action=playing?'Pause':position>=length?'Replay':'Play';
+ if($('pause-player').textContent!==action)$('pause-player').textContent=action;
+}
+function advance(now){
+ if(!playing)return;
+ position=Math.min(length,Math.max(0,(now-origin)/1000));
+ if(position===length)playing=false;
+ drawFrame();
+ if(playing)request=requestAnimationFrame(advance);
+}
+function seek(value,run=playing){
+ cancelAnimationFrame(request);
+ position=Math.min(length,Math.max(0,value));
+ playing=run&&position<length;
+ origin=performance.now()-position*1000;
+ drawFrame();
+ if(playing)request=requestAnimationFrame(advance);
+}
+function stopPlayer(){playing=false;cancelAnimationFrame(request)}
+$('play').addEventListener('click',()=>{
+ if(!state.scenes.length)return;
+ cuts=timeline(state.scenes);length=cuts.at(-1).end;current=-1;
+ $('player-title').textContent=state.title;
+ scrub.max=length;
+ player.showModal();
+ seek(0,true);
+});
+$('pause-player').addEventListener('click',()=>seek(position===length?0:position,!playing));
+$('previous-cut').addEventListener('click',()=>seek(cuts[Math.max(0,current-1)].start));
+$('next-cut').addEventListener('click',()=>seek(cuts[Math.min(cuts.length-1,current+1)].start));
+scrub.addEventListener('input',()=>seek(Number(scrub.value),false));
+$('close-player').addEventListener('click',()=>{stopPlayer();player.close()});
+player.addEventListener('close',stopPlayer);
+$('edit-cut').addEventListener('click',()=>{
+ stopPlayer();player.close();
+ selected=cuts[current].id;renderSequence();renderInspector();$('shot-title').focus();
+});
 $('print').addEventListener('click',()=>window.print());
 refresh();

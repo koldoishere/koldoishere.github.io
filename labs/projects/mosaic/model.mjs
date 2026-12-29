@@ -48,3 +48,16 @@ export function cssExport(palette,fg,bg){
   if(![fg,bg].every(i=>Number.isInteger(i)&&i>=0&&i<5)||fg===bg)throw Error('Choose distinct palette indexes');
   return ':root {\n'+palette.map((v,i)=>'  --color-'+(i+1)+': '+normalizeHex(v)+';').join('\n')+'\n  --foreground: var(--color-'+(fg+1)+');\n  --background: var(--color-'+(bg+1)+');\n}\n';
 }
+
+// Contrast is symmetric. Check the ten distinct index pairs, with stable ties.
+export function strongestPair(palette){
+ if(!validPalette(palette))throw Error('Invalid palette');
+ let best={ratio:0};
+ for(let fg=0;fg<palette.length;fg++){
+   for(let bg=fg+1;bg<palette.length;bg++){
+     const ratio=contrast(palette[fg],palette[bg]);
+     if(ratio>best.ratio)best={fg,bg,ratio};
+   }
+ }
+ return best;
+}

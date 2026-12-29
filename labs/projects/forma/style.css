@@ -51,3 +51,82 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:20px;ma
 
 /* Keep coordinate headers aligned at narrow phone widths. */
 @media(max-width:560px){.controls #point-inputs{grid-template-columns:1fr}.point-code,.point-row input{min-height:44px}}
+
+/* Keep the playhead and editing tools in reach above the drawing. */
+.topbar{height:64px}
+main{padding-top:20px}
+.intro{margin-bottom:20px;align-items:center}
+.intro h1{font-size:clamp(42px,4.8vw,72px);margin:0 0 8px}
+.intro-index{padding-block:3px}
+.intro-index p,.panel-title div>span,.option small,.preset span,.canvas-bottom,.keyboard-hint,.canvas-meta{font-size:12px}
+.panel-head,.controls .panel-head{padding-block:12px}
+.button{min-height:40px;font-size:13px}
+.button:disabled{cursor:default;color:#777b82;background:#f7f7f6;border-color:#eee}
+.transport{grid-template-columns:46px minmax(0,1fr) 50px 86px;background:#f7f8ff;border-bottom:1px solid #dde0ee;padding-block:13px}
+.stepper button{width:42px;height:42px}
+.stepper button:focus-visible{outline-offset:-4px}
+#speed{border:1px solid #cdd5ef;border-radius:7px;background:#fff;color:var(--blue-dark);min-height:44px;font:700 14px var(--mono)}
+#speed:hover{background:#e4e9ff}
+.range-block label,.range-block label span,.option,.point-row input{font-size:14px}
+.range-labels,.canvas-chip,.metric-strip span{font-size:11px}
+.canvas-wrap{margin:0;border:0;border-radius:0}
+.canvas-top{position:static;background:#fff;padding:8px 14px;border-bottom:1px solid #ebebeb}
+.canvas-chip{border:none;padding:2px}
+.canvas-meta{color:var(--blue-dark);background:var(--soft-blue);letter-spacing:0}
+#canvas{touch-action:none}
+.handle,.handle .hit{touch-action:none}
+.handle.selected .halo{fill:#2447e816}
+.handle.selected .handle-label{fill:var(--blue);stroke:var(--blue)}
+.handle.selected .handle-label-text{fill:white}
+.handle .handle-label-text{font-size:12px}
+@media(max-width:1000px) and (min-width:881px),(max-width:660px){
+ .workspace .panel-head{flex-wrap:wrap}
+ .workspace .actions{flex:1 1 100%;justify-content:flex-end}
+ .workspace .actions .button{flex:1}
+}
+@media(max-width:560px){
+ .intro{margin-bottom:14px}
+ .intro h1{font-size:clamp(38px,11vw,54px)}
+ .intro p{font-size:14px}
+ .workspace .panel-title div>span{display:none}
+ .actions{gap:5px}
+ .workspace .actions .button{font-size:12px;min-height:42px}
+ .workspace .actions #reset{font-size:18px;flex:0 0 42px}
+ .transport{grid-template-columns:42px minmax(0,1fr) 44px;gap:8px}
+ .range-block label,.range-block label span{font-size:12px}
+ .range-labels{font-size:10px}
+ .stepper{grid-column:1/-1;justify-self:stretch}
+ .stepper button{width:50%;height:38px}
+ .canvas-bottom{font-size:11px;gap:6px 13px}
+ .metric-strip span{font-size:9px;white-space:normal}
+ .metric-strip strong{line-height:1.4}
+ .canvas-chip{font-size:10px}
+ .canvas-top{padding:5px 10px}
+ .canvas-meta{font-size:11px}
+ .point-row input{font-size:16px}
+}
+
+.gallery-return{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+
+@media(min-width:881px){
+ .lab-layout{align-items:start}
+ .workspace{position:sticky;top:8px}
+ .workspace .panel-head,.controls .panel-head{min-height:65px;padding-block:9px}
+ #canvas{max-height:clamp(320px,calc(100svh - 396px),530px);max-width:100%;margin-inline:auto}
+ .transport{padding-block:9px}
+ .canvas-top{padding-block:5px}
+}
+@media(min-width:881px) and (max-height:720px){
+ .workspace{position:static}
+ .topbar{height:52px}
+ main{padding-top:12px}
+ .intro{margin-bottom:12px}
+ .intro h1{font-size:40px}
+ .intro-index p{display:none}
+}
+@media(max-width:560px){
+ .transport{grid-template-columns:42px minmax(0,1fr) 44px}
+ .stepper{justify-self:stretch}
+ .stepper button{height:42px}
+ footer{flex-wrap:wrap}
+}

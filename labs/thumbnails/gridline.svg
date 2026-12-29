@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100" width="140" height="100">
+<defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fdfcf7"/><path d="M0 14V0H14" stroke="#b5bfad" fill="none" stroke-dasharray="2 2"/></pattern></defs>
+<rect width="140" height="100" fill="#eeeee6"/>
+<rect x="7" y="6" width="126" height="88" fill="url(#grid)" stroke="#68786d" stroke-width="2.5"/>
+<g stroke="#63776b" stroke-width="1.2">
+ <rect x="14" y="13" width="70" height="28" rx="3" fill="#b4b39a"/>
+ <path d="M19 18H79" fill="none"/>
+ <path d="M19 21H79V38H19ZM39 21V38M59 21V38" fill="#dedfd2"/>
+ <rect x="92" y="13" width="28" height="28" rx="3" fill="#b9c5b4"/>
+ <rect x="97" y="17" width="16" height="20" rx="2" fill="#d8dcd1"/>
+ <path d="M116 17V37"/>
+ <rect x="14" y="49" width="84" height="56" rx="2" fill="#ddc8ad"/>
+ <rect x="18" y="53" width="76" height="52" rx="1" fill="none" stroke-dasharray="3 2"/>
+ <rect x="34" y="61" width="42" height="28" rx="2" fill="#ceb89c" stroke="#ac4d34" stroke-width="2"/>
+ <rect x="39" y="66" width="32" height="18" rx="1" fill="none"/>
+</g>
+<g transform="translate(115 72)" fill="#6e8554"><ellipse rx="4" ry="13"/><ellipse rx="4" ry="13" transform="rotate(45)"/><ellipse rx="4" ry="13" transform="rotate(90)"/><ellipse rx="4" ry="13" transform="rotate(135)"/><circle r="5" fill="#48634d"/></g>
+</svg>

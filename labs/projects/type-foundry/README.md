@@ -8,6 +8,8 @@ An original interactive type system studio built as an independent, AI-assisted 
 - Choose a heading and body font family, tweak tracking and leading, and preview responsive editorial layouts.
 - Edit the headline and compare the two type families, or inspect every scale step.
 - Choose text/background colors, swap them, and assess WCAG contrast guidance for normal and large text.
+- When normal text falls below 4.5:1, adjust the ink toward black or white while preserving the paper color. The action uses the unrounded contrast value.
+- Jump between controls, specimen and export. The masthead previews the chosen font pairing and scale ratio.
 - Copy or download the resulting CSS design tokens.
 - Preferences persist locally; Reset restores the default specimen.
 
@@ -20,4 +22,4 @@ The HTTP server is necessary for JavaScript module imports. All interaction runs
 
 `node --test model.test.mjs` checks modular arithmetic, font selection, settings bounds, WCAG contrast formulas and CSS output. `node --check app.mjs` checks syntax.
 
-An optional browser regression harness lives at `browser-test.cjs` (requires Playwright and its browser). Browser runtime was unavailable in the build environment; rendering and full browser interaction require verification separately. Contrast guidance covers chosen specimen text/background only, not a certification of overall accessibility. At narrow screen widths some specimen text is capped to fit the viewport; exported CSS retains the selected scale.
+An optional browser regression harness lives at `browser-test.cjs` (requires Playwright and its browser). Run rendering and browser interaction checks separately from the model tests. Contrast guidance covers chosen specimen text/background only, not a certification of overall accessibility. At narrow screen widths some specimen text is capped to fit the viewport; exported CSS retains the selected scale.

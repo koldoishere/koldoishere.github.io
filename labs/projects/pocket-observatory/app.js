@@ -20,6 +20,18 @@ function validData(data){
 function restore(){try{const parsed=JSON.parse(localStorage.getItem(storageKey));if(validData(parsed))return parsed}catch{}return sample()}
 let data=restore(),month='2027-01',filter='all',search='',sortKey='date',ascending=false,editing=null,toastTimer;
 const rowButtons=new Map();
+const flexible=categories.slice(2).map(([category])=>category);
+const included=new Set(flexible);
+const scopeControls=flexible.map(category=>{
+ const button=node('button',{type:'button','aria-pressed':'true'},category);
+ button.onclick=()=>{
+   if(included.has(category))included.delete(category);
+   else included.add(category);
+   renderScenario();
+ };
+ $('scenario-scope').append(button);
+ return button;
+});
 const model=()=>data[month];
 const total=arr=>cents(arr.reduce((s,e)=>s+e.amount,0));
 function toast(text){$('toast').textContent=text;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3000)}
@@ -51,12 +63,25 @@ function renderChart(t){
   const b=node('button',{type:'button',class:'legend-btn'+(filter===c?' active':''),'aria-pressed':String(filter===c),'aria-label':'Filter '+c+', '+usd(v)});
   const sw=node('i',{'aria-hidden':'true'});sw.style.background=col;b.append(sw,node('span',{},c),node('b',{},shortUsd(v)));b.dataset.category=c;b.addEventListener('click',()=>setFilter(c,true));legend.append(b);
  });
- $('chart-total').textContent=shortUsd(filter==='all'?t:(groups.find(g=>g[0]===filter)?.[2]??0));
+ const selected=filter==='all'?t:(groups.find(g=>g[0]===filter)?.[2]??0);
+ $('chart-total').textContent=shortUsd(selected);
+ $('chart-summary').textContent=filter==='all'?'Select a category to see its share and filter the ledger.':
+   filter+' accounts for '+(t?(100*selected/t).toFixed(1):'0')+'% of spending. Select it again to clear.';
+ $('view-ledger').textContent=filter==='all'?'View ledger':'View '+filter.toLowerCase();
  $('chart-label').textContent=filter==='all'?'Total expenses':filter;
  donut.setAttribute('aria-label','Expense distribution. '+groups.map(([c,,v])=>c+': '+usd(v)).join(', '));
 }
 function renderScenario(){
- const pct=Number($('reduction').value),m=model(),flex=total(m.expenses.filter(e=>e.category!=='Housing'&&e.category!=='Bills')),s=cents(flex*pct/100);
+ const pct=Number($('reduction').value),m=model(),flex=total(m.expenses.filter(e=>flexible.includes(e.category)));
+ const adjustable=total(m.expenses.filter(e=>included.has(e.category)));
+ const s=cents(adjustable*pct/100);
+ scopeControls.forEach((button,index)=>button.setAttribute('aria-pressed',String(included.has(flexible[index]))));
+ $('scope-hint').textContent=!included.size?'Select at least one category to model a reduction.':
+   adjustable?'Choose which expenses to reduce in this scenario.':'No expenses in the selected categories this month.';
+ $('scenario-base').textContent=usd(flex);
+ $('scenario-after').textContent=usd(cents(flex-s));
+ $('scenario-bar').style.width=(flex?100*(flex-s)/flex:0)+'%';
+ $('reduction').setAttribute('aria-valuetext',pct+'% off '+usd(adjustable)+' in selected expenses');
  $('reduction-value').textContent=pct+'%';$('scenario-savings').textContent=usd(s);$('scenario-left').textContent=usd(cents(m.income-total(m.expenses)+s));
 }
 function shown(){
@@ -96,9 +121,10 @@ $('category-filter').onchange=()=>{filter=$('category-filter').value;renderChart
 $('search').oninput=()=>{search=$('search').value.trim().toLowerCase();renderRows()};
 $('clear-filters').onclick=()=>{filter='all';search='';$('category-filter').value='all';$('search').value='';render();$('search').focus()};
 document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{if(sortKey===b.dataset.sort)ascending=!ascending;else {sortKey=b.dataset.sort;ascending=true}renderRows()});
-$('reduction').oninput=renderScenario;$('scenario-reset').onclick=()=>{$('reduction').value=15;renderScenario()};
+function resetScenario(){flexible.forEach(c=>included.add(c));$('reduction').value=15;renderScenario()}
+$('reduction').oninput=renderScenario;$('scenario-reset').onclick=resetScenario;
 $('reset').onclick=()=>$('reset-dialog').showModal();$('cancel-reset').onclick=()=>$('reset-dialog').close();
-$('confirm-reset').onclick=()=>{data=sample();filter='all';search='';sortKey='date';ascending=false;$('search').value='';$('category-filter').value='all';$('reduction').value=15;$('reset-dialog').close();save('Fictional sample restored.');render()};
+$('confirm-reset').onclick=()=>{data=sample();filter='all';search='';sortKey='date';ascending=false;$('search').value='';$('category-filter').value='all';resetScenario();$('reset-dialog').close();save('Fictional sample restored.');render()};
 function csvCell(s){s=String(s);if(/^\s*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 $('export').onclick=()=>{const records=model().expenses;const csv=[['Description','Category','Date','Amount USD'],...records.map(e=>[e.name,e.category,e.date,e.amount.toFixed(2)])].map(row=>row.map(csvCell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='pocket-observatory-'+month+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Monthly expense CSV exported.')};
 document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('selected'));link.classList.add('selected')}));

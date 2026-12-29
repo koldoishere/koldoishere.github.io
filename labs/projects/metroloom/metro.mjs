@@ -22,3 +22,32 @@ export function findRoute(start,end,mode='fast'){
 }
 
 export function mapViewBox(level,station){const zoom=1+Math.max(0,Math.min(4,Math.trunc(Number(level)||0)))*.2,w=610/zoom,h=580/zoom,s=Object.hasOwn(STATIONS,station)?STATIONS[station]:{x:305,y:290};const clamp=(x,max)=>Math.max(0,Math.min(max,x));return [clamp(s.x-w/2,610-w),clamp(s.y-h/2,580-h),w,h].join(' ');}
+
+
+// Convert a solved route to a continuous timeline, including transfer dwell time.
+export function buildTimeline(route){
+ const segments=[];
+ let at=0;
+ for(const [index,leg] of route.legs.entries()){
+   const line=LINES.find(line=>line.id===leg.line);
+   const [first]=leg.stops;
+   if(index){
+     segments.push({from:first,to:first,line,start:at,end:at+TRANSFER_MINUTES});
+     at+=TRANSFER_MINUTES;
+   }
+   for(let i=1;i<leg.stops.length;i++){
+     const from=leg.stops[i-1],to=leg.stops[i];
+     const duration=line.times[Math.min(line.stops.indexOf(from),line.stops.indexOf(to))];
+     segments.push({from,to,line,start:at,end:at+duration});
+     at+=duration;
+   }
+ }
+ return segments;
+}
+export function positionAt(segments,minute){
+ if(!segments.length)return null;
+ const edge=segments.find(e=>minute<e.end)??segments.at(-1);
+ const progress=Math.min(1,Math.max(0,(minute-edge.start)/(edge.end-edge.start)));
+ const from=STATIONS[edge.from],to=STATIONS[edge.to];
+ return {x:from.x+(to.x-from.x)*progress,y:from.y+(to.y-from.y)*progress,edge};
+}

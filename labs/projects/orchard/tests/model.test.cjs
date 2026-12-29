@@ -7,3 +7,19 @@ test('create, edit, delete and persistence',()=>{const s=M.seed(D);const p=M.sav
 test('validation and corrupt storage fallback',()=>{const s=M.seed(D);const p=s.plants[0];assert.throws(()=>M.savePlant(s,{...p,interval:0},D));assert.throws(()=>M.savePlant(s,{...p,lastWatered:'2027-01-01'},D));assert.equal(M.load('nope',D).plants.length,4);assert.equal(M.load('{"plants":[],"journal":[]}',D).plants.length,0)});
 test('projected dates including overdue and recurring',()=>{const s=M.seed(D);assert.deepEqual(M.calendarDates(s.plants[0],D,'2027-01-15',D),[D,'2027-01-05','2027-01-12']);assert.deepEqual(M.calendarDates(s.plants[2],D,'2027-01-10',D),['2027-01-02','2027-01-10'])});
 test('restore ignores duplicate or empty plant identity without losing other valid records',()=>{const s=M.seed(D);const raw={plants:[s.plants[0],{...s.plants[0],name:'Duplicate'},{...s.plants[1],id:''},s.plants[2],null],journal:[]};const loaded=M.load(JSON.stringify(raw),D);assert.deepEqual(loaded.plants.map(p=>p.name),['Milo','Pip']);M.remove(loaded,'p1');assert.deepEqual(loaded.plants.map(p=>p.name),['Pip'])});
+
+test('undo across reload restores only the selected plant and preserves other entries',()=>{
+ const garden=M.seed(D);M.water(garden,'p1',D);M.water(garden,'p2',D);
+ const s=M.load(JSON.stringify(garden),D),entry=s.journal[1];
+ assert.ok(M.canUndoWater(s,entry,D));assert.ok(M.undoWater(s,entry,D));
+ assert.equal(s.journal.length,1);assert.equal(s.journal[0].plantId,'p2');
+ assert.equal(M.remaining(s.plants[0],D),-1);assert.equal(s.plants[1].lastWatered,D);
+ assert.equal(M.undoWater(s,entry,D),false);
+});
+test('undo protects old entries and removed plants',()=>{
+ const s=M.seed(D);M.water(s,'p1',D);const entry=s.journal[0];
+ assert.equal(M.undoWater(s,entry,M.addDays(D,1)),false);
+ delete entry.previous;assert.equal(M.undoWater(s,entry,D),false);
+ entry.previous=M.addDays(D,-8);M.remove(s,'p1');
+ assert.equal(M.undoWater(s,entry,D),false);
+});

@@ -13,3 +13,52 @@ test('CSV without compare has two columns, reject unknown inputs',()=>{let lines
 test('winter trend never joins February directly to December',()=>{const parts=monthlySegments(monthly(select('neve','winter'),'temp'));assert.deepEqual(parts.map(p=>p.map(v=>v.index)),[[0,1],[11]]);assert.equal(monthlySegments(monthly(select('neve','year'),'temp')).length,1)});
 test('all heatmap metric colors select readable text',()=>{for(const m of Object.values(METRICS)){for(let n=0;n<=100;n++){const colors=heatColors(m.color,n/100);assert.match(colors.background,/^#[a-f0-9]{6}$/);assert(colors.contrast>=4.5,JSON.stringify(colors))}}});
 test('unknown own keys rejected across data APIs',()=>{assert.throws(()=>generate('constructor'));assert.throws(()=>select('neve','toString'));assert.throws(()=>summarize(select('neve'),'__proto__'));assert.throws(()=>csv('neve',null,'year','constructor'))});
+
+import {dayOffset} from './model.mjs';
+test('calendar arrow keys, whole weeks and boundaries across four different month lengths',()=>{
+ for(const count of [28,29,30,31]){
+   assert.equal(dayOffset(0,'ArrowLeft',count),0);
+   assert.equal(dayOffset(3,'ArrowDown',count),10);
+   assert.equal(dayOffset(13,'ArrowUp',count),6);
+   assert.equal(dayOffset(count-1,'ArrowRight',count),count-1);
+   assert.equal(dayOffset(2,'End',count),count-1);
+   assert.equal(dayOffset(10,'Home',count),0);
+   assert.equal(dayOffset(10,'Tab',count),null);
+ }
+});
+
+test('explorer events link extremes, the selected day, comparison and monthly targets',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+ class Node{
+   constructor(tag){this.tag=tag;this.children=[];this.style={setProperty(){}};this.events={};this.attributes={}}
+   append(...children){this.children.push(...children)}
+   replaceChildren(...children){this.children=children}
+   setAttribute(key,value){this.attributes[key]=String(value)}
+   addEventListener(name,fn){this.events[name]=fn}
+   focus(){document.activeElement=this}
+   querySelector(){return this.children.find(node=>node.attributes?.['aria-pressed']==='true')}
+ }
+ const ui=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Node()]));
+ const buttons=Object.keys(METRICS).map(metric=>Object.assign(new Node('button'),{dataset:{metric}}));
+ globalThis.document={getElementById:id=>ui[id],documentElement:new Node(),createElement:tag=>new Node(tag),createElementNS:(_,tag)=>new Node(tag),createTextNode:String,querySelectorAll:()=>buttons};
+ try{
+   await import('./app.mjs');
+   ui.compare.onchange({target:{checked:true}});
+   ui.season.onchange({target:{value:'winter'}});buttons[1].onclick();
+   const summary=summarize(select('arcadia','winter'),'rain');
+   ui.stats.children[1].events.click();
+   const primary=select('arcadia','winter').find(d=>d.date===summary.maxDay);
+   const secondary=select('solara','winter').find(d=>d.date===summary.maxDay);
+   assert.equal(document.activeElement.textContent,primary.day);
+   assert.equal(ui['day-details'].children[1].textContent,summary.max.toFixed(1)+' mm/day');
+   assert.equal(ui['day-details'].children[3].textContent,secondary.rain.toFixed(1)+' mm/day');
+   const targets=ui.chart.children.filter(node=>node.tag==='rect');
+   assert.equal(targets.length,3);
+   for(const node of targets)assert.ok(Number(node.attributes.x)+Number(node.attributes.width)<=690);
+   targets[1].events.click();assert.match(ui['heat-title'].textContent,/Feb/);
+   ui.heatmap.querySelector().events.keydown({key:'End',preventDefault(){}});
+   assert.equal(document.activeElement.textContent,28);
+   assert.equal(ui.heatmap.children.filter(n=>n.tabIndex===0).length,1);
+ }finally{delete globalThis.document}
+});

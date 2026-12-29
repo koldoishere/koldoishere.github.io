@@ -14,4 +14,7 @@ From the project directory, run `python -m http.server 8000`, then open `http://
 - Deterministic generated values: sinusoidal seasonal pattern plus seeded noise; no scientific accuracy promised
 
 ## Tests
-`node --test model.test.mjs` — eleven model tests for calendar lengths, deterministic values, seasons, metric constraints, statistics, CSV alignment, invalid inputs, discontinuous monthly trends and heatmap text contrast. `node --check app.mjs` verifies JS syntax. Browser rendering and interactions not verified because this executor has no available Chromium browser runtime.
+Run `node --test model.test.mjs` for calendar lengths, deterministic values, seasons, summaries, aligned CSV output, winter chart gaps, heatmap contrast and keyboard navigation. The synthetic DOM test exercises comparison, peak selection, chart targets and date focus. Use `node --check app.mjs` for syntax.
+
+## Explorer refinements
+Peak and Low jump to the exact daily measurement. Compare mode aligns the second city's value on that date, and month selection shows both means under the chart. The calendar is one Tab stop. Use arrow keys by day or week and Home or End to reach the first or last day of the selected month.

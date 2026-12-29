@@ -15,7 +15,8 @@ Then visit http://localhost:8000. No build, external assets, APIs, or credential
 ## Features
 - Original vector artifact illustrations, fabricated descriptions and dates
 - Live category and text filtering (including material, story, year and name), with clear empty states
-- Featured object and exhibit details in a keyboard-operable native dialog, including sequential browsing
+- Select one of six thumbnails to change the featured object. Open the story to tour the full collection.
+- Open a filtered gallery result to browse only matching objects. The tour keeps its original order until closed, even when a bookmark changes. Use Previous, Next or the left and right arrow keys.
 - Save and unsave objects, persisted in the browser's localStorage; saved-only view
 - Mobile-responsive layout, reduced-motion setting, visible focus, semantic controls, live result/selection announcements
 - No network calls, personal data collection, accounts, analytics or third-party dependencies at runtime
@@ -26,6 +27,8 @@ Then visit http://localhost:8000. No build, external assets, APIs, or credential
 
 All stories, artifacts and years are fictional. This is a portfolio project, not a representation of a real museum.
 
-The dependency-free `node test-logic.cjs` runs 31 application logic checks using a small DOM test double. It does not substitute for visual, keyboard, or browser-render QA. In the build environment, all 31 passed, JavaScript parsed, and all six SVGs parsed/rasterized. Browser regression execution was blocked because the system Chromium wrapper had no installed browser binary. Run the real `tests.py` suite in an environment with Chromium before calling browser QA complete.
+The dependency-free `node test-logic.cjs` runs 40 application logic checks using a small DOM test double. It does not substitute for visual, keyboard, or browser-render QA. In the build environment, all 40 checks passed, including thumbnail selection, keyboard navigation and filtered tours.
 
 Original AI-assisted portfolio study; sample data is fictional.
+
+The [gallery field notes](../../FIELD-NOTES.md) cover the shared Chrome preview and distinguish it from optional local browser scripts.

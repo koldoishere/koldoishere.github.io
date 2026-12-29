@@ -47,3 +47,18 @@ test('filtered reorder is visible, keeps hidden items, and restores focus; inval
  assert.deepEqual(activityNames(),['Golden hour lookout','Breakfast at Sol House','Tile & light gallery','Harbor promenade']);
  elements.add.click();form.elements.name.value='   ';form.emit('submit');assert.ok(elements.editor.open);assert.match(elements['dialog-error'].textContent,/Enter a valid/);elements.cancel.click();
 });
+
+test('clear filters returns focus and a conflicting addition flags both visits',()=>{
+  elements.query.value='missing';elements.query.emit('input');assert.equal(activityNames().length,0);
+  elements.clear.click();assert.equal(active,elements.query);assert.equal(activityNames().length,4);
+  elements.add.click();form.elements.name.value='Harbor tour';form.emit('submit');
+  assert.match(elements.conflicts.textContent,/2 activities/);
+  byLabel('Remove Harbor tour').click();assert.equal(elements.conflicts.hidden,true);
+});
+
+test('a filtered-out save prompts for clearing filters without losing the edit',()=>{
+  elements.query.value='garden';elements.query.emit('input');
+  elements.add.click();form.elements.name.value='Boat ride';form.emit('submit');
+  assert.equal(active,elements.clear);assert.match(elements.status.textContent,/Clear filters/);
+  elements.clear.click();assert.ok(activityNames().includes('Boat ride'));
+});

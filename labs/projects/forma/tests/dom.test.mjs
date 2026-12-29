@@ -15,7 +15,7 @@ class Node{
   setPointerCapture(){}
 }
 const ids=new Map;
-const names=['canvas','announce','construction','samples','axes','handles','point-inputs','curve-guide','curve-trace','point-at-t','tangent','metric-point','metric-length','metric-tangent','t-value','density-value','weights','t','density','toggle-construction','toggle-samples','toggle-tangent','reset','step-back','step-forward','play','download'];
+const names=['undo','redo','speed','canvas-coords','canvas','announce','construction','samples','axes','handles','point-inputs','curve-guide','curve-trace','point-at-t','tangent','metric-point','metric-length','metric-tangent','t-value','density-value','weights','t','density','toggle-construction','toggle-samples','toggle-tangent','reset','step-back','step-forward','play','download'];
 for(const n of names)ids.set(n,new Node('div',n));
 const $=id=>ids.get(id);
 for(const n of ['toggle-construction','toggle-samples','toggle-tangent'])$(n).checked=true;
@@ -58,4 +58,21 @@ test('two-axis handles expose accurate button semantics and coordinates',()=>{
  handles[0].fire('keydown',{key:'ArrowUp'});
  assert.match(handles[0].attrs['aria-label'],/x 104, y 341/);
  assert.equal(handles[0].listeners.lostpointercapture.length,1);
+});
+
+test('a shape edit can be undone, redone, or replaced without losing t',()=>{
+ $('reset').fire('click');presets[2].fire('click');
+ $('step-forward').fire('click');
+ $('undo').fire('click');assert.equal(field(0,'x').value,104);assert.equal($('t-value').value,'0.50');
+ $('redo').fire('click');assert.equal(field(0,'x').value,254);
+ $('undo').fire('click');$('handles').children[0].fire('keydown',{key:'ArrowRight'});
+ assert.equal($('redo').disabled,true);assert.match($('canvas-coords').textContent,/105,/);
+ $('canvas').fire('keydown',{key:'z',ctrlKey:true});
+ assert.equal(field(0,'x').value,104);
+});
+test('playback speed can change during playback without jumping',()=>{
+ $('reset').fire('click');$('speed').fire('click');$('play').fire('click');nextFrame(100);nextFrame(580);
+ assert.equal($('t-value').value,'0.65');
+ $('speed').fire('click');nextFrame(600);nextFrame(1080);assert.equal($('t-value').value,'0.70');
+ $('reset').fire('click');assert.equal($('speed').textContent,'1×');
 });

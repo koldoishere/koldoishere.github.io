@@ -25,6 +25,7 @@ run shelf node --test model.test.mjs dom.test.mjs
 run threadline node test.mjs
 run threadline node smoke.mjs
 run handoff node --test test.mjs
+node --test gallery.test.mjs
 node --check studio.mjs
 node --check catalog.mjs
 find projects -type f \( -name '*.js' -o -name '*.mjs' -o -name '*.cjs' \) -print0 | xargs -0 -n1 node --check

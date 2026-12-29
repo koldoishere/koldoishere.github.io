@@ -21,5 +21,7 @@ Open http://localhost:8000/. No service dependencies, downloads, or accounts are
 - Responsive keyboard-accessible controls, native dialog focus, reduced motion
 
 ## Checks
+Run `node --test model.test.mjs dom.test.mjs` for progress and status rules, collections, search and sorting, stored data and CSV quoting. Synthetic DOM tests exercise filters, editing, bookmark changes, persistence and focus. Use `node --check app.mjs` for syntax.
 
-`node --test model.test.mjs` covers seed metrics, progress/status consistency, collections and CRUD, filters and sort, storage validation, and CSV quoting. `node --test dom.test.mjs` runs a deterministic synthetic DOM test of actual app event wiring (filter, collection creation, CRUD, status, and persistence); this is not browser rendering verification. `node --check app.mjs` checks syntax. No real browser claim unless verified; environment's Chromium executable is unavailable.
+## Quick bookmark
+The cover and bookmark at the top follow the chosen in-progress book. Saving its last page marks it finished. Filtering the library leaves the in-progress page input alone. The DOM tests check selection, persistence, completed books, empty state and focus.

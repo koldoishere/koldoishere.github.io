@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100" width="140" height="100">
+<rect width="140" height="100" fill="#343d2a"/>
+<g transform="translate(89 45)">
+ <ellipse rx="61" ry="32" transform="rotate(28)" fill="none" stroke="#abb1a3"/>
+ <ellipse rx="57" ry="29" transform="rotate(-25)" fill="none" stroke="#c5e452" stroke-width="11"/>
+ <path d="M0-34V34 M-34 0H34 M-24-24 24 24 M-24 24 24-24" transform="rotate(-15)" stroke="#e7b19b" stroke-width="9"/>
+ <circle cx="33" cy="-23" r="12" fill="#e9a38b"/>
+</g>
+<text font-family="Arial,sans-serif" font-size="38" font-weight="900" letter-spacing="-3" x="9" y="85" fill="#f4f5d8">pulse<tspan fill="#ef8e78">.</tspan></text>
+</svg>

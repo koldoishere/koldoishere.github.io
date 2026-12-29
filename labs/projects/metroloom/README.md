@@ -16,7 +16,9 @@ Open <http://localhost:8080>. It also works when hosted under a subfolder on a s
 
 - 18 fictional stations and five train lines, with two-way weighted rail segments.
 - Interactive SVG network highlighting a calculated journey; station details and shortcuts to set endpoints.
-- A fastest-route and fewest-transfers setting, reverse trip, station selection, zoom and reset.
+- Compare the duration and number of transfers for both options as soon as the endpoints change. Try Hillside to Depot to see a 24-minute journey with two transfers and a 36-minute journey with one.
+- Select Ride route to replay the trip or drag the timeline to inspect any minute. The marker travels along the line and waits during transfers. Reduced motion moves the marker between stops in discrete steps.
+- Reverse the trip, select a station, zoom or reset the map.
 - Textual route directions, line identifiers, keyboard-operable station map, native input controls, focus indicators, responsive layout, and reduced-motion support.
 - Travel time includes four illustrative minutes for each line change. Not to geographic scale and not actual navigation advice.
 
@@ -30,7 +32,7 @@ Open <http://localhost:8080>. It also works when hosted under a subfolder on a s
 node test.mjs
 ```
 
-The tests check all 324 ordered station pairs for symmetry, consistency, valid adjacent segments, transfer accounting, and both fastest/fewest optimality against an independent Bellman–Ford solver. Known paths and invalid inputs checked.
+The tests check all 324 ordered station pairs for symmetry, consistency, valid adjacent segments, transfer accounting, and both fastest/fewest optimality against an independent Bellman–Ford solver. A second pass checks 648 journey timelines against route durations, transfer counts, and exact station coordinates at segment boundaries. Same-station trips have no replay.
 
 Optional actual browser UI suite:
 
@@ -40,7 +42,7 @@ python -m playwright install chromium
 python ui-test.py
 ```
 
-Use `CHROMIUM_PATH=/path/to/chrome` for a preinstalled Chromium executable. The test exercises map, route, swapping, keyboard station interaction, preference selection, zoom, same-station handling, mobile overflow, and page errors. The algorithm suite passed in the build environment; browser execution was blocked there by a missing Chromium binary. Visual layout and actual browser interactions should therefore be checked with the suite before public release.
+Use `CHROMIUM_PATH=/path/to/chrome` for a preinstalled Chromium executable. The test exercises map, route, swapping, keyboard station interaction, preference selection, zoom, same-station handling, mobile overflow, and page errors.
 
 ## Scope
 
@@ -48,4 +50,6 @@ Original demo, fictional stations and times. No live transport or route data, pr
 
 Original AI-assisted portfolio study; sample data is fictional.
 
-Independent source QA: all 324 optimal routes and 324 path invariants still pass. Added invalid station/mode guards, 90 bounded map viewports, and 7 contrast pairs. Zoom follows the inspected or keyboard-focused station with four discrete increments. Browser UI suite remains unverified because Chromium is unavailable.
+Independent source QA: all 324 optimal routes and 324 path invariants still pass. Added invalid station/mode guards, 90 bounded map viewports, and 7 contrast pairs. Zoom follows the inspected or keyboard-focused station with four discrete increments.
+
+The [gallery field notes](../../FIELD-NOTES.md) cover the shared Chrome preview and distinguish it from optional local browser scripts.

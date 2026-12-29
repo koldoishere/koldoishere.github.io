@@ -23,30 +23,24 @@
   <section class="shell hero" aria-labelledby="title">
     <div class="hero-copy">
       <div class="kicker"><span class="dot"></span> THE SPECULATIVE ARCHIVE <span class="small-rule"></span> SEASON 01</div>
-      <h1 id="title">The future<br>is an<br><em>artifact.</em></h1>
+      <h1 id="title">The future<br>is an <em>artifact.</em></h1>
       <div class="hero-foot">
-        <p>An imagined archive of objects that tell us how tomorrow might feel. Six artifacts. Six possible worlds.</p>
-        <a class="round-link" href="#collection" aria-label="Explore the collection">↓</a>
+        <p>Six imagined objects from the future. Select one to put it on display.</p>
+
       </div>
+      <div class="object-reel" id="objectReel" role="group" aria-label="Select an object to display"></div>
     </div>
     <button class="hero-art" type="button" id="featured" aria-label="View featured exhibit, Memento No. 04">
-      <img src="./art/memento.svg" alt="Sculptural red interlocking rings on a warm yellow background">
-      <span class="hero-art-index">OBJECT 04 / 06</span>
-      <span class="hero-art-copy"><span>THE FEATURED OBJECT</span><strong>Memento No. 04</strong><span>Memory, 2063 — fictional object</span></span>
-      <span class="arrow" aria-hidden="true">↗</span>
+      <img id="featuredImage" src="./art/memento.svg" alt="Sculptural red interlocking rings on a warm yellow background">
+      <span id="featuredIndex" class="hero-art-index">OBJECT 04 / 06</span>
+      <span class="hero-art-copy" aria-live="polite"><span id="featuredMeta">MEMORY / 2063</span><strong id="featuredTitle">Memento No. 04</strong></span>
+      <span class="arrow" aria-hidden="true">Read story</span>
     </button>
   </section>
-  <section class="shell manifest-strip" aria-label="Exhibition information">
-    <div><strong>01.</strong> Exhibition open</div>
-    <div>CATALOGUE / 2074</div>
-    <div>IMAGINED. NEVER DISCOVERED.</div>
-    <div><span class="dot"></span> DIGITAL ONLY</div>
-  </section>
-
   <section class="shell collection" id="collection" tabindex="-1" aria-labelledby="collectionTitle">
     <div class="section-heading">
-      <div><div class="kicker"><span class="dot"></span> THE PERMANENT COLLECTION</div><h2 id="collectionTitle">Things yet<br>to <em>exist.</em></h2></div>
-      <p>Explore a speculative collection of instruments, memories, and materials. Select an object to discover its story, or bookmark it for your own archive.</p>
+      <h2 id="collectionTitle">The <em>collection.</em></h2>
+      <p>Select a heart to keep a personal collection on this device.</p>
     </div>
     <div class="controls">
       <div id="chips" role="group" aria-label="Exhibit category" class="chips"></div>
@@ -69,18 +63,18 @@
     </div>
   </section>
 </main>
-<footer class="shell footer"><strong>MUSEUM OF TOMORROW</strong><span>INDEPENDENT PORTFOLIO CONCEPT — FICTIONAL ARCHIVE</span><a href="#title">Back to top ↑</a></footer>
+<footer class="shell footer"><strong>MUSEUM OF TOMORROW</strong><a class="gallery-return" href="../../#museum-of-tomorrow" target="_top">Fieldwork gallery</a><a href="#title">Back to top ↑</a></footer>
 <dialog id="detail" aria-labelledby="detailTitle">
   <div class="detail-inner">
     <button type="button" id="closeDialog" class="close" aria-label="Close exhibit">×</button>
     <div class="detail-visual"><img id="detailImage" alt=""></div>
     <div class="detail-copy">
-      <div class="kicker" id="detailIndex"></div><h2 id="detailTitle"></h2>
+      <div class="kicker" id="detailIndex"></div><h2 id="detailTitle" aria-live="polite"></h2>
       <div class="detail-meta" id="detailMeta"></div><p id="detailStory"></p>
       <dl><div><dt>Imagined material</dt><dd id="detailMaterial"></dd></div><div><dt>Speculative function</dt><dd id="detailFunction"></dd></div></dl>
       <button class="primary" id="detailSave" type="button">Save exhibit</button>
       <p class="fiction-note">Part of a fictional digital exhibition. Not an artifact from a real museum.</p>
-      <div class="detail-nav"><button id="previousExhibit" type="button">← Previous</button><button id="nextExhibit" type="button">Next →</button></div>
+      <div class="detail-nav"><button id="previousExhibit" type="button">Previous</button><button id="nextExhibit" type="button">Next</button></div>
     </div>
   </div>
 </dialog>

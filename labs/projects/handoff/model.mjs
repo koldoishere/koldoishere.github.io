@@ -31,3 +31,15 @@ export function markdown(specs,tokens){return ['# Handoff — component specific
 
 // Preserve each unchanged criterion's completion state once, including duplicates.
 export function reconcileCriteria(prior,lines){const queues=new Map();for(const c of prior??[]){const queue=queues.get(c.text)??[];queue.push(c.done===true);queues.set(c.text,queue)}return lines.map(text=>({text,done:queues.get(text)?.shift()??false}))}
+
+// An empty definition of done should stay visible during a review.
+export function requiresWork(spec){
+  return spec.criteria.length===0||spec.criteria.some(criterion=>!criterion.done);
+}
+export function cssTokens(tokens){
+  const declarations=Object.entries(defaultTokens()).map(([key,fallback])=>{
+    const name=key.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
+    return '  --'+name+': '+(validHex(tokens?.[key])?tokens[key].toUpperCase():fallback)+';';
+  });
+  return [':root {',...declarations,'}',''].join('\n');
+}

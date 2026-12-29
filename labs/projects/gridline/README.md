@@ -17,13 +17,9 @@ Open `http://localhost:8080/`. ES modules need HTTP (not a direct file URL).
 - Download JSON, an SVG concept drawing, or reset. State is saved locally in the browser when storage is available. No external dependencies or network requests.
 
 ## Verification
-```sh
-node --check app.mjs
-node --check model.mjs
-node --test model.test.mjs dom.test.mjs
-```
-Model tests cover initial area, move constraints, grid rounding, rotation, ID generation, removal, resizing, union area, invalid local-storage handling and pointer conversion. Synthetic DOM integration tests execute the actual app module with a small DOM test double: palette/layers render, keyboard-equivalent two-button placement, rotate/nudge/delete, canvas placement/drag, resize and reset. They do not replace actual browser or visual testing; browser rendering was not verified in this environment.
+Run `node --test model.test.mjs dom.test.mjs`. Model checks cover room area, placement, snapping, rotation, capacity, resizing, overlapping objects, invalid stored data and pointer coordinates. Synthetic DOM checks exercise placement, drag cancellation, undo, redo, layer editing, focus and reset. Use `node --check app.mjs` for syntax.
 
-Original AI-assisted code and illustrations; all sample furniture concepts are fictional.
+All sample furniture concepts are fictional. The code and illustrations are original AI-assisted work.
 
-Independent source QA: 13 model/DOM-double tests now pass, covering prototype-key restoration, capacity and ID rollover, foreign-pointer drag prevention, focus after removal, and targeted text contrast. Browser rendering remains unverified.
+## Refinement
+Undo and redo keep up to 50 edits in memory. Use the toolbar or Ctrl/Cmd+Z and Shift+Ctrl/Cmd+Z outside text fields. A complete drag is one edit and cancelling a drag restores its starting position. The drawing and SVG export rotate cushion and other furniture details with the floor plan. Narrow screens have direct navigation to the plan, object library and inspector.

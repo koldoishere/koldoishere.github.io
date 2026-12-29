@@ -10,4 +10,15 @@ export function move(fields,id,direction){const copy=[...fields],i=copy.findInde
 export function validate(field,value){if(field.type==='checkbox')return field.required&&value!==true?'Please check this box.':'';if(field.type==='select'&&field.required&&!field.options?.length)return'Add at least one dropdown option in the builder.';const s=typeof value==='string'?value.trim():'';if(!s)return field.required?'This question is required.':'';if(field.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s))return'Enter a valid email address.';if(field.type==='select'&&!field.options.includes(value))return'Choose an option from this list.';return''}
 export function schema(state){const f=clean(state);return{schemaVersion:1,title:f.title,description:f.description,fields:f.fields.map(({id,label,type,required,options})=>({id,label,type,required,...(type==='select'?{options}:{} )}))}}
 
-export function previewIds(id){return {inputId:'preview-'+id,errorId:'preview-error:'+id}}
+export function previewIds(id){// A draft field id can also be a reserved UI name such as "form".
+ const reserved=['title','form','form-title','form-description','result','fields','stage'];
+ return {inputId:'preview-'+(reserved.includes(id)?':':'')+id,errorId:'preview-error:'+id}}
+
+export function duplicateField(model,id){
+ const index=model.fields.findIndex(f=>f.id===id);
+ if(index<0||model.fields.length>=30)return null;
+ const source=model.fields[index];
+ const field={...source,id:makeField(model).id,label:(source.label||'Question').slice(0,83)+' (copy)',options:[...source.options]};
+ model.fields.splice(index+1,0,field);
+ return field;
+}
