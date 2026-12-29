@@ -41,6 +41,8 @@ global.document={getElementById:id=>roots[id],createElement:tag=>new Fake(tag)};
   roots.reset.click();assertEqual(outputs(),evaluate(mode,circuits[mode].inputs.map(()=>0)));
   const btn=roots.inputs.children[0];btn.click();assertEqual(roots.inputs.children[0],btn);assertEqual(outputs(),evaluate(mode,[1,...circuits[mode].inputs.slice(1).map(()=>0)]));
   assertEqual(typeof roots['svg-wrap'].innerHTML,'string');
+  if(mode==='or')assertEqual(roots['svg-wrap'].innerHTML.includes('L 257 117'),true);
+  if(mode==='full')assertEqual(roots['svg-wrap'].innerHTML.includes('L 460 169')&&roots['svg-wrap'].innerHTML.includes('L 460 191'),true);
  }
  quizzes.forEach((q,i)=>{
   assertEqual(roots['quiz-status'].textContent,(i+1)+' / '+quizzes.length);
@@ -54,6 +56,8 @@ global.document={getElementById:id=>roots[id],createElement:tag=>new Fake(tag)};
  assertEqual(roots['quiz-status'].textContent,'COMPLETE');assertEqual(roots['quiz-content'].children[0].textContent,'Score: 6 / 6');roots.next.click();assertEqual(roots['quiz-status'].textContent,'1 / 6');roots['quiz-content'].querySelectorAll('button')[0].click();
  assertEqual(roots['quiz-feedback'].textContent.startsWith('Not quite.'),true);
  const markup=fs.readFileSync('index.html','utf8');
+ assertEqual(/id="truth-table" tabindex="0" role="region"/.test(markup),true);
+ assertEqual(/id="svg-wrap" class="svg-wrap" tabindex="0" role="region"/.test(markup),true);
  const ids=[...markup.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
  assertEqual(new Set(ids).size,ids.length);
  for(const id of Object.keys(roots))assertEqual(ids.includes(id),true);

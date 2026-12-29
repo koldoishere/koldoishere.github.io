@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f2e9"><title>Mosaic | Color Lab</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a href="../../" class="brand"><span class="logo" aria-hidden="true">◒</span> MOSAIC<span class="dot">.</span></a><span class="edition">INDEPENDENT COLOR STUDY / 01</span><a class="back" href="../../">FIELDWORK ↗</a></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow"><span class="pip"></span> TOOLKIT / COLOR SYSTEMS</div><h1>Color with<br><em>purpose.</em></h1><p>Build a color story, test its readability, and take the palette with you. An expressive playground for more considered design.</p></div>
+<div class="hero-art" aria-hidden="true"><div class="art-square"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>FORM FOLLOWS CONTRAST<span>✳</span></span></div>
+</section>
+<section class="palette section">
+<div class="section-head"><div><span class="eyebrow">01 / PALETTE</span><h2>Mix your pigments.</h2></div><div class="actions"><button id="shuffle" class="secondary" type="button">Surprise me <span>✺</span></button><button id="reset" class="secondary" type="button">Reset ↺</button></div></div>
+<div id="swatches" class="swatches"></div><p class="detail">Select a color with its picker or enter a three- or six-digit HEX value.</p>
+<div class="presets" role="group" aria-label="Choose a palette preset"><span class="eyebrow">TRY A PALETTE:</span><button data-preset="original">Mosaic original</button><button data-preset="morning">Morning market</button><button data-preset="night">Midnight edition</button><button data-preset="studio">Studio print</button></div>
+</section>
+<section class="lab section">
+<div class="section-head"><div><span class="eyebrow">02 / CONTRAST</span><h2>Does it read?</h2></div><span class="tag">WCAG 2.x CONTRAST</span></div>
+<div class="lab-grid">
+<div class="measure"><div class="selectors"><label>Foreground<select id="fg"></select></label><button id="swap" aria-label="Swap foreground and background" title="Swap foreground and background">⇄</button><label>Background<select id="bg"></select></label></div>
+<div class="ratio-wrap"><div><span class="eyebrow">CONTRAST RATIO</span><output id="ratio" aria-live="polite">—</output><span class="ratio-range">OF A POSSIBLE 21 : 1</span></div><div id="ratio-icon" aria-hidden="true" class="ratio-icon">◐</div></div>
+<div class="checks" id="checks"></div>
+<div id="suggest" class="suggest"></div></div>
+<div id="preview" class="preview"><div class="preview-top"><span>M / A STUDY IN COLOR</span><span>001</span></div><div><span class="preview-label">THE SAMPLE</span><h3>Beauty is<br>in the detail.</h3><p>Good color is more than decoration. It makes an interface understandable and invites people to explore.</p><span class="button-sample">Explore more ↗</span></div><div class="preview-foot"><span>Regular text</span><span>Readable interfaces</span></div></div>
+</div>
+<p class="detail">WCAG's large text threshold is at least 18 pt regular or 14 pt bold (approximately 24 px or 18.7 px). The non-text check applies to relevant UI boundaries and graphical objects. Contrast alone does not establish complete accessibility.</p>
+</section>
+<section class="export section"><div><span class="eyebrow">03 / TAKE IT WITH YOU</span><h2>Make it yours.</h2><p>Export the five colors and the chosen foreground / background pair.</p></div><div class="export-actions"><button id="export-css">Download CSS ↘</button><button id="export-json">Download JSON ↘</button></div></section>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</main><footer><span>MOSAIC / INDEPENDENT INTERFACE STUDY</span><span>AI-assisted experiment • no tracking • saved on this device</span></footer>
+<script type="module" src="app.mjs"></script></body></html>

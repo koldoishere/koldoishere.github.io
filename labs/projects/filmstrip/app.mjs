@@ -46,7 +46,7 @@ function renderSequence(){
    const top=make('div','shot-top');top.append(make('span','','FRAME '+String(i+1).padStart(2,'0')),make('span','drag','⠿'));
    const b=make('button','frame');b.type='button';b.setAttribute('aria-label','Select shot '+(i+1)+': '+s.title);b.setAttribute('aria-pressed',String(s.id===selected));
    b.innerHTML=frameSVG(s);const corners=make('span','frame-corners');corners.setAttribute('aria-hidden','true');const no=make('span','film-no',clipTime(s.start));no.setAttribute('aria-hidden','true');b.append(corners,no);
-   b.addEventListener('click',()=>select(s.id,true));
+   b.addEventListener('click',()=>select(s.id,'card'));
    const info=make('div','shot-info'), label=make('div');
    label.append(make('div','shot-name',s.title),make('div','tiny-meta',s.shot.toUpperCase()+' • '+clipTime(s.start)+'–'+clipTime(s.end)));
    info.append(label,make('span','chip',s.duration+'s'));
@@ -62,7 +62,7 @@ function renderSequence(){
  $('cards').replaceChildren(...nodes);
  $('empty').hidden=state.scenes.length!==0;
  const dur=totalDuration(state.scenes);$('scene-count').textContent=String(state.scenes.length).padStart(2,'0');$('runtime').textContent=clipTime(dur);$('total-label').textContent=clipTime(dur)+' TOTAL';$('end').textContent=clipTime(dur);
- const times=timeline(state.scenes).map((s,i)=>{const b=make('button','time-block');b.type='button';b.style.flexGrow=String(s.duration);b.style.flexBasis='0';const p=palettes[s.mood];b.style.background='linear-gradient(130deg,'+p[3]+','+p[0]+')';b.setAttribute('aria-pressed',String(s.id===selected));b.setAttribute('aria-label','Shot '+(i+1)+' '+s.title+', '+s.duration+' seconds');b.append(make('span','tn',String(i+1).padStart(2,'0')+' '+s.title),make('span','tt',clipTime(s.start)+' · '+s.duration+'s'));b.addEventListener('click',()=>select(s.id,false));return b});$('timeline').replaceChildren(...times);
+ const times=timeline(state.scenes).map((s,i)=>{const b=make('button','time-block');b.type='button';b.dataset.id=s.id;b.style.flexGrow=String(s.duration);b.style.flexBasis='0';const p=palettes[s.mood];b.style.background='linear-gradient(130deg,'+p[3]+','+p[0]+')';b.setAttribute('aria-pressed',String(s.id===selected));b.setAttribute('aria-label','Shot '+(i+1)+' '+s.title+', '+s.duration+' seconds');b.append(make('span','tn',String(i+1).padStart(2,'0')+' '+s.title),make('span','tt',clipTime(s.start)+' · '+s.duration+'s'));b.addEventListener('click',()=>select(s.id,'timeline'));return b});$('timeline').replaceChildren(...times);
 }
 function renderInspector(){
  const s=getSelected(),i=state.scenes.indexOf(s);
@@ -75,13 +75,13 @@ function renderInspector(){
  for(const b of $('swatches').children)b.setAttribute('aria-pressed',String(b.dataset.mood===s.mood));
  $('move-left').disabled=i===0;$('move-right').disabled=i===state.scenes.length-1;
 }
-function select(ident,focusCard){selected=ident;renderSequence();renderInspector();if(focusCard){const el=[...$('cards').children].find(e=>e.dataset.id===ident)?.querySelector('button');el?.focus({preventScroll:true})}}
+function select(ident,source){selected=ident;renderSequence();renderInspector();const target=source==='card'?[...$('cards').children].find(e=>e.dataset.id===ident)?.querySelector('button'):[...$('timeline').children].find(e=>e.dataset.id===ident);target?.focus({preventScroll:true})}
 function refresh(){save();renderSequence();renderInspector()}
 function edit(field,v){const s=getSelected();if(!s)return;const updated=normalizeScene({...s,[field]:v});Object.assign(s,updated);save();renderSequence();$('preview').innerHTML=frameSVG(s);if(field==='mood')renderInspector()}
 for(const val of TYPES){const o=make('option','',val);o.value=val;$('shot-kind').append(o)}
 for(const val of MOODS){const b=make('button');b.type='button';b.dataset.mood=val;b.style.background=palettes[val][1];b.title=val+' palette';b.setAttribute('aria-label',val+' palette');b.addEventListener('click',()=>edit('mood',val));$('swatches').append(b)}
 $('project-title').value=state.title;
-$('project-title').addEventListener('input',e=>{state.title=e.target.value.slice(0,80)||'Untitled storyboard';save()});
+$('project-title').addEventListener('input',e=>{state.title=e.target.value.slice(0,80).trim()||'Untitled storyboard';save()});
 $('project-title').addEventListener('blur',()=>{$('project-title').value=state.title});
 $('shot-title').addEventListener('input',e=>edit('title',e.target.value));
 $('shot-title').addEventListener('blur',()=>{const s=getSelected();if(s)$('shot-title').value=s.title});
@@ -90,9 +90,9 @@ $('shot-duration').addEventListener('input',e=>{if(e.target.value!=='')edit('dur
 $('shot-duration').addEventListener('blur',()=>{const s=getSelected();if(s)$('shot-duration').value=String(s.duration)});
 $('shot-notes').addEventListener('input',e=>edit('notes',e.target.value));
 $('add').addEventListener('click',()=>{if(state.scenes.length>=80)return;const s=normalizeScene({id:id(),title:'New shot',shot:'Medium',duration:5,mood:MOODS[state.scenes.length%MOODS.length],notes:''});state.scenes.push(s);selected=s.id;refresh();$('shot-title').focus();$('shot-title').select();toast('New shot added')});
-$('duplicate').addEventListener('click',()=>{if(!selected||state.scenes.length>=80)return;const newId=id();state.scenes=duplicateScene(state.scenes,selected,newId);selected=newId;refresh();toast('Shot duplicated')});
+$('duplicate').addEventListener('click',()=>{if(!selected||state.scenes.length>=80)return;const newId=id();state.scenes=duplicateScene(state.scenes,selected,newId);selected=newId;refresh();if($('duplicate').disabled)$('shot-title').focus();toast('Shot duplicated')});
 $('delete').addEventListener('click',()=>{if(!selected)return;const i=state.scenes.findIndex(s=>s.id===selected);if(!confirm('Remove this shot from the storyboard?'))return;state.scenes.splice(i,1);selected=state.scenes[Math.min(i,state.scenes.length-1)]?.id??null;refresh();if(!selected)$('add').focus();toast('Shot removed')});
-for(const [key,dir] of [['move-left',-1],['move-right',1]])$(key).addEventListener('click',()=>{let i=state.scenes.findIndex(s=>s.id===selected);state.scenes=moveScene(state.scenes,selected,i+dir);refresh();toast('Shot reordered')});
+for(const [key,dir] of [['move-left',-1],['move-right',1]])$(key).addEventListener('click',()=>{let i=state.scenes.findIndex(s=>s.id===selected);state.scenes=moveScene(state.scenes,selected,i+dir);refresh();if($(key).disabled)$(dir<0?'move-right':'move-left').focus();toast('Shot reordered')});
 $('export').addEventListener('click',()=>{const data=copy(state);data.totalSeconds=totalDuration(state.scenes);data.scenes=timeline(data.scenes);const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=make('a');a.href=url;a.download='filmstrip-storyboard.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Storyboard exported')});
 $('print').addEventListener('click',()=>window.print());
 refresh();

@@ -36,7 +36,7 @@ function renderDiagram(){
   body+=wire([[66,235],[277,235],[277,79],[315,79]],c)+wire([[277,235],[294,235],[294,202],[315,202]],c)+node(277,235,c);
   body+=gate(315,68,'XOR',s)+gate(315,191,'AND',q);
   body+=wire([[374,68],[510,68]],s)+port(562,68,'SUM',s,true);
-  body+=wire([[206,136],[428,136],[428,169],[453,169]],p)+wire([[371,191],[453,191]],q);
+  body+=wire([[206,136],[428,136],[428,169],[460,169]],p)+wire([[371,191],[460,191]],q);
   body+=gate(453,180,'OR',k)+wire([[512,180],[529,180]],k)+port(577,180,'COUT',k,true);
  }else{
   const k=result[0],g=mode.toUpperCase();
@@ -44,7 +44,7 @@ function renderDiagram(){
   if(mode==='not'){
    body+=wire([[70,128],[250,128]],a)+gate(250,128,g,k)+wire([[312,128],[500,128]],k)+port(565,128,'Q',k,true);
   }else{
-   body+=port(30,174,'B',b)+wire([[70,82],[190,82],[190,117],[250,117]],a)+wire([[70,174],[190,174],[190,139],[250,139]],b)+gate(250,128,g,k)+wire([[mode==='and'?306:309,128],[500,128]],k)+port(565,128,'Q',k,true)
+   body+=port(30,174,'B',b)+wire([[70,82],[190,82],[190,117],[mode==='or'?257:250,117]],a)+wire([[70,174],[190,174],[190,139],[mode==='or'?257:250,139]],b)+gate(250,128,g,k)+wire([[mode==='and'?306:309,128],[500,128]],k)+port(565,128,'Q',k,true)
   }
  }
  get('svg-wrap').innerHTML='<svg viewBox="0 0 600 270" role="img" aria-label="'+title+' schematic with outputs '+result.join(', ')+'"><title>'+title+' schematic</title><desc>Green wires carry binary 1, gray wires carry binary 0. Inputs and outputs are labeled.</desc>'+body+'</svg>';

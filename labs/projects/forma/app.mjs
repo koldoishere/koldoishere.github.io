@@ -21,15 +21,15 @@ function updatePoint(i,key,value,{announceMove=false}={}){
 }
 function selectPoint(i,{focus=false}={}){
   selected=i;
-  handles.forEach((h,k)=>h.classList.toggle('selected',k===i));
+  handles.forEach((h,k)=>{h.classList.toggle('selected',k===i);h.setAttribute('aria-pressed',String(k===i))});
   pointButtons.forEach((b,k)=>{b.classList.toggle('active',k===i);b.setAttribute('aria-pressed',k===i?'true':'false')});
   if(focus)handles[i].focus();
 }
 const axes=$('axes');
-for(let x=100;x<720;x+=100){const tx=el('text',{x:x+5,y:430,fill:'#858a92','font-size':10,'font-family':'monospace'});tx.textContent=x;axes.append(tx)}
-for(let y=100;y<440;y+=100){const tx=el('text',{x:5,y:y-6,fill:'#858a92','font-size':10,'font-family':'monospace'});tx.textContent=y;axes.append(tx)}
+for(let x=100;x<720;x+=100){const tx=el('text',{x:x+5,y:430,fill:'#62666e','font-size':10,'font-family':'monospace'});tx.textContent=x;axes.append(tx)}
+for(let y=100;y<440;y+=100){const tx=el('text',{x:5,y:y-6,fill:'#62666e','font-size':10,'font-family':'monospace'});tx.textContent=y;axes.append(tx)}
 for(let i=0;i<4;i++){
-  const anchor=el('g',{class:'handle',tabindex:0,role:'slider','aria-label':`${pointName(i)} control point. Arrow keys move x or y.`,'aria-valuemin':24,'aria-valuemax':696,'data-point':i});
+  const anchor=el('g',{class:'handle',tabindex:0,role:'button','aria-label':`${pointName(i)} control point. Arrow keys move x or y.`,'aria-pressed':'false','data-point':i});
   const outer=el('circle',{r:24,class:'hit'});
   const halo=el('circle',{r:15,class:'halo'});
   const body=el('circle',{r:i===0||i===3?9:8,fill:i===0||i===3?'#2447e8':'white',stroke:'#2447e8','stroke-width':2.6,filter:'url(#point-shadow)'});
@@ -60,11 +60,12 @@ for(let i=0;i<4;i++){
     points[i]={x:Math.round(clamp(point.x,24,696)),y:Math.round(clamp(point.y,24,416))};preset=null;render();
   });
   function endDrag(e){if(drag?.pointerId===e.pointerId&&drag.i===i){drag=null;selectPoint(i);announce(`${pointName(i)} moved to x ${points[i].x}, y ${points[i].y}.`);anchor.classList.remove('dragging')}}
-  anchor.addEventListener('pointerup',endDrag);anchor.addEventListener('pointercancel',endDrag);
+  anchor.addEventListener('pointerup',endDrag);anchor.addEventListener('pointercancel',endDrag);anchor.addEventListener('lostpointercapture',endDrag);
   anchor.addEventListener('focus',()=>selectPoint(i));
   anchor.addEventListener('keydown',e=>{
     const delta=e.shiftKey?10:1;
     const arrows={ArrowLeft:['x',-delta],ArrowRight:['x',delta],ArrowUp:['y',-delta],ArrowDown:['y',delta]};
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPoint(i);announce(`${pointName(i)} selected.`);return}
     if(arrows[e.key]){e.preventDefault();stop();const [key,move]=arrows[e.key];updatePoint(i,key,points[i][key]+move,{announceMove:true})}
   });
 }
@@ -98,7 +99,7 @@ function render(){
   if(u&&$('toggle-tangent').checked){set($('tangent'),{x1:point.x-40*u.x,y1:point.y-40*u.y,x2:point.x+40*u.x,y2:point.y+40*u.y,visibility:'visible'})}
   else $('tangent').setAttribute('visibility','hidden');
   handles.forEach((h,i)=>{
-    const p=points[i];set(h,{transform:`translate(${p.x} ${p.y})`,'aria-valuenow':p.x,'aria-valuetext':`x ${p.x}, y ${p.y}`});
+    const p=points[i];set(h,{transform:`translate(${p.x} ${p.y})`,'aria-label':`${pointName(i)} control point, x ${p.x}, y ${p.y}. Arrow keys move x or y.`});
     // Keep labels inside canvas boundaries.
     h.querySelector('.label-offset').setAttribute('transform',`translate(${p.x>665?-41:15} ${p.y<45?14:-25})`);
     for(const key of ['x','y'])if(document.activeElement!==pointFields[i][key])pointFields[i][key].value=p[key]

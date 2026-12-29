@@ -17,7 +17,7 @@ Open http://localhost:8080. ES modules are served with HTTP; double-clicking ind
 - Drag the four handles or focus a handle and use arrows (Shift+arrow moves 10 px).
 - Enter coordinates precisely, select presets, or reset to Sweep.
 - Scrub t between 0 and 1, step by .05, or play the trace.
-- Toggle construction lines, tangent, sample markers and density.
+- Toggle construction lines, tangent, sample markers and parameter intervals (24 intervals means 23 interior markers).
 - Export the full cubic curve as an independent SVG.
 - Inspect the current point, estimated arc length, unit tangent and Bernstein weights.
 
@@ -37,6 +37,6 @@ Optional browser regression requires Playwright and Chromium (set CHROMIUM_PATH 
 node tests/browser.cjs
 ```
 
-The browser regression launches its own local test HTTP server. No deployment or network service is needed. A missing Chromium executable in the build environment prevented this browser regression from running; the mathematical and synthetic DOM tests passed (14 tests total).
+The browser regression launches its own local test HTTP server. No deployment or network service is needed. A missing Chromium executable in the build environment prevented this browser regression from running; the mathematical and synthetic DOM tests passed (15 tests total).
 
 Original AI-assisted portfolio study; sample data is fictional.

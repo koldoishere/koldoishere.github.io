@@ -47,3 +47,5 @@ Use `CHROMIUM_PATH=/path/to/chrome` for a preinstalled Chromium executable. The 
 Original demo, fictional stations and times. No live transport or route data, predictions, ticketing, backend, user accounts, or payment functions.
 
 Original AI-assisted portfolio study; sample data is fictional.
+
+Independent source QA: all 324 optimal routes and 324 path invariants still pass. Added invalid station/mode guards, 90 bounded map viewports, and 7 contrast pairs. Zoom follows the inspected or keyboard-focused station with four discrete increments. Browser UI suite remains unverified because Chromium is unavailable.

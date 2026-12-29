@@ -45,3 +45,17 @@ test('reset and animation',()=>{
  $('reset').fire('click');assert.equal(field(0,'x').value,104);assert.equal($('samples').children.length,23);assert.equal($('t-value').value,'0.45');
  $('play').fire('click');assert.equal($('play').attrs['aria-pressed'],'true');nextFrame(100);nextFrame(580);assert.equal($('t-value').value,'0.55');$('play').fire('click');assert.equal($('play').attrs['aria-pressed'],'false')
 })
+
+test('two-axis handles expose accurate button semantics and coordinates',()=>{
+ $('reset').fire('click');
+ const handles=$('handles').children;
+ assert.equal(handles[0].attrs.role,'button');
+ assert.equal(handles[1].attrs['aria-pressed'],'true');
+ assert.match(handles[0].attrs['aria-label'],/x 104, y 342/);
+ handles[0].fire('keydown',{key:'Enter'});
+ assert.equal(handles[0].attrs['aria-pressed'],'true');
+ assert.equal(handles[1].attrs['aria-pressed'],'false');
+ handles[0].fire('keydown',{key:'ArrowUp'});
+ assert.match(handles[0].attrs['aria-label'],/x 104, y 341/);
+ assert.equal(handles[0].listeners.lostpointercapture.length,1);
+});

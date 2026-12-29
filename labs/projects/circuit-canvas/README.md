@@ -18,4 +18,4 @@ Serve the project folder using `python -m http.server 8000`, then open `http://l
 
 `node --test logic.test.mjs` exhaustively verifies all 26 circuit input combinations, arithmetic equivalence for both adders, valid quiz options, and invalid input handling. `node --check app.mjs` verifies JavaScript syntax. Run `node ui.test.cjs` for DOM interaction checks (see script for harness scope). Browser testing is optional via `python browser_test.py` with Playwright/Chromium available.
 
-Verification in the build environment: 9 Node tests covering all 26 truth-table combinations and 176 deterministic DOM/markup assertions passed. The real browser test could not launch because the environment has no Playwright Chromium executable; visual/real browser verification remains outstanding.
+Verification in the build environment: 9 Node tests covering all 26 truth-table combinations and 180 deterministic DOM/markup assertions passed. The real browser test could not launch because the environment has no Playwright Chromium executable; visual/real browser verification remains outstanding.

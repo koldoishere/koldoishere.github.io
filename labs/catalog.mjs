@@ -10,5 +10,13 @@ export const projects = [
 {number:'09',slug:'circuit-canvas',name:'Circuit Canvas',category:'Education',description:'Experiment with digital logic gates, adders and truth tables.',color:'#c9c7b1',ink:'#3d4949',symbol:'⊕'},
 {number:'10',slug:'tempo',name:'Tempo',category:'Tools',description:'A silent focus timer and timeboxing planner.',color:'#352744',ink:'#eabedb',symbol:'◴'},
 {number:'11',slug:'pantry',name:'Pantry',category:'Lifestyle',description:'Manage kitchen inventory, meal ideas and shopping lists.',color:'#f2d99a',ink:'#4a6339',symbol:'✿'},
-{number:'12',slug:'filmstrip',name:'Filmstrip',category:'Design',description:'Build fictional shot sequences and export a storyboard.',color:'#121b18',ink:'#dcf984',symbol:'▥'}
+{number:'12',slug:'filmstrip',name:'Filmstrip',category:'Design',description:'Build fictional shot sequences and export a storyboard.',color:'#121b18',ink:'#dcf984',symbol:'▥'},
+{number:'13',slug:'paperplane',name:'Paperplane',category:'Design',description:'Create accessible fictional forms and test validation privately.',color:'#e5d8ef',ink:'#473269',symbol:'⌑'},
+{number:'14',slug:'orbit',name:'Orbit',category:'Data',description:'Explore synthetic daily climate patterns and city comparisons.',color:'#33214f',ink:'#f8a2d8',symbol:'◉'},
+{number:'15',slug:'mosaic',name:'Mosaic',category:'Design',description:'Create color palettes, check contrast and export tokens.',color:'#ffc5a9',ink:'#422c69',symbol:'▦'},
+{number:'16',slug:'gridline',name:'Gridline',category:'Tools',description:'Arrange fictional furniture in a conceptual room layout.',color:'#ede7d0',ink:'#39454a',symbol:'⌗'},
+{number:'17',slug:'pulse',name:'Pulse',category:'Tools',description:'Manage a fictional event agenda and sample RSVP records.',color:'#d7db83',ink:'#21301b',symbol:'◈'},
+{number:'18',slug:'shelf',name:'Shelf',category:'Culture',description:'Organize a reading list with fictional books and progress.',color:'#e5d6cb',ink:'#644a78',symbol:'▤'},
+{number:'19',slug:'threadline',name:'Threadline',category:'Design',description:'Design original geometric textile patterns and export SVGs.',color:'#e4b66c',ink:'#38374a',symbol:'✺'},
+{number:'20',slug:'handoff',name:'Handoff',category:'Design',description:'Manage fictional product specifications and design tokens.',color:'#d9d3f5',ink:'#4528cd',symbol:'◇'}
 ];

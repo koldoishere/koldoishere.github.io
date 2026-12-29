@@ -26,7 +26,7 @@ class El {
 function find(nodes,selector){let out=[];for(const n of nodes){if(!(n instanceof El))continue;if(selector==='[data-save]'&&n.dataset.save||selector==='.chip'&&n.className==='chip')out.push(n);out.push(...find(n.children,selector))}return out}
 const all=Object.fromEntries(ids.map(id=>{let e=new El();e.id=id;return [id,e]}));
 doc={getElementById:id=>all[id]??null,createElement:t=>new El(t),querySelectorAll:s=>find(Object.values(all),s),activeElement:null};const storage=new Map;
-const context=vm.createContext({document:doc,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},console});
+let blocked=false;const context=vm.createContext({document:doc,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>{if(blocked)throw new Error('storage unavailable');storage.set(k,v)}},console});
 vm.runInContext(src,context);
 const run=s=>vm.runInContext(s,context);
 check(all.gallery.children.length===6,'initial gallery contains 6 cards');
@@ -51,8 +51,9 @@ all.detailSave.dispatch('click');check(all.saveCount.textContent==='0'&&all.deta
 all.closeDialog.dispatch('click');check(!all.detail.open&&doc.activeElement===all.featured&&run('activeId')===null,'close returns focus to opener');
 all.savedNav.dispatch('click');check(all.empty.hidden===false&&all.emptyMessage.textContent.includes('Save an exhibit'),'empty saved explanation');
 all.emptyReset.dispatch('click');check(all.gallery.children.length===6,'reset saved filter');
-run('populate("echo")');check(all.previousExhibit.disabled&& !all.nextExhibit.disabled,'first boundary');
-run('populate("light")');check(all.nextExhibit.disabled&& !all.previousExhibit.disabled,'last boundary');
+run('populate("seed")');all.previousExhibit.dispatch('click');check(all.previousExhibit.disabled&& !all.nextExhibit.disabled,'first boundary');check(doc.activeElement===all.nextExhibit,'keyboard focus moves to usable next control at first boundary');
+run('populate("weave")');all.nextExhibit.dispatch('click');check(all.nextExhibit.disabled&& !all.previousExhibit.disabled,'last boundary');check(doc.activeElement===all.previousExhibit,'keyboard focus moves to usable previous control at last boundary');
+blocked=true;run('toggleSave("echo")');check(all.announcement.textContent.includes('only last for this session')&&run('saved.has("echo")'),'unavailable storage announces session-only change');blocked=false;
 storage.set('mot.saved.v1','not-json');check(run('loadSaved().size')===0,'corrupt persistence gracefully ignored');
 storage.set('mot.saved.v1','["invalid","echo"]');check(run('loadSaved().size')===1&&run('loadSaved().has("echo")'),'unknown saved ids ignored');
 check(run('objects.every(o=>typeof o.alt==="string" && o.alt.length>20)'), 'all objects have descriptive alt text');

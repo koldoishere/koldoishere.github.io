@@ -22,7 +22,7 @@ function filtered(){
  return objects.filter(o=>(category==='All'||o.category===category)&&(!onlySaved||saved.has(o.id))&&(!q||[o.name,o.year,o.category,o.tag,o.material,o.story,o.purpose].join(' ').toLowerCase().includes(q)));
 }
 function persist(){
- try{localStorage.setItem(key,JSON.stringify([...saved]));}catch{}
+ try{localStorage.setItem(key,JSON.stringify([...saved]));return true;}catch{return false;}
 }
 function announce(text){$('announcement').textContent=text;}
 function saveButton(o,button){
@@ -34,7 +34,7 @@ function toggleSave(id){
  const o=objects.find(o=>o.id===id);
  if(!o)return;
  if(saved.has(id))saved.delete(id);else saved.add(id);
- persist();announce(o.name+(saved.has(id)?' saved.':' removed from saved exhibits.'));
+ const persisted=persist();announce(o.name+(saved.has(id)?' saved.':' removed from saved exhibits.')+(persisted?'':' Local storage unavailable; changes will only last for this session.'));
  if(onlySaved){render();}else{
   document.querySelectorAll('[data-save]').forEach(b=>saveButton(objects.find(o=>o.id===b.dataset.save),b));
   updateTop();
@@ -93,7 +93,7 @@ function openDetail(id,source){
 }
 function stepDetail(dir){
  const i=objects.findIndex(o=>o.id===activeId),next=objects[i+dir];
- if(next){populate(next.id);if((dir<0&&$('previousExhibit').disabled)||(dir>0&&$('nextExhibit').disabled))$('closeDialog').focus();}
+ if(next){populate(next.id);if(dir<0&&$('previousExhibit').disabled)$('nextExhibit').focus();else if(dir>0&&$('nextExhibit').disabled)$('previousExhibit').focus();}
 }
 categories.forEach(name=>{
  const button=document.createElement('button');button.type='button';button.className='chip';button.dataset.category=name;button.textContent=name==='All'?'All objects':name;

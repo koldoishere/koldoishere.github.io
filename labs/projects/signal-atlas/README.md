@@ -12,10 +12,10 @@ Open a static HTTP server in this directory (for example, `python3 -m http.serve
 - Search events across title, service, ID, message and severity; filter by level.
 - Reset to baseline. Small-screen layout, visible focus, reduced-motion preference, semantic data table and native dialog.
 
-The trend uses separate fixed normalized axes (requests / 3,000 and latency / 180ms), so the two lines are relative rather than directly comparable. Incident uptime is a defined scenario illustration, not a measurement.
+The metric cards show the fixed 24-hour snapshot independently of the selected trend window. The trend uses separate fixed normalized axes (requests / 3,000 and latency / 180ms), so the two lines are relative rather than directly comparable. Incident uptime is a defined scenario illustration, not a measurement.
 
 ## Tests
-`node --test model.test.mjs` (Node 18+) runs deterministic checks of ranges, sample degradation, service health, event filtering and chart point bounds. No dependencies.
+`node --test model.test.mjs` (Node 18+) runs deterministic checks of ranges, sample degradation, service health, event filtering, chart point bounds, and static checks for the chart labels and dialog title. No dependencies.
 
 Optional browser regression: use a local Playwright install with Chromium, then run `node browser.test.cjs` (set `CHROMIUM_PATH` if needed). The test hosts its own temporary local server and writes screenshots under `/tmp` or `PREVIEW_DIR`. Browser verification was blocked in the original cloud environment because the Chromium binary was unavailable.
 

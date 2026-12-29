@@ -17,6 +17,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Mark watered: Milo',exact=True).click()
     assert page.locator('.plant-card').count()==1
     assert page.locator('#stat-due').inner_text()=='1'
+    assert page.locator('#search').evaluate('(el) => document.activeElement === el')
     page.locator('.filters [data-filter=all]').click()
     page.locator('#search').fill('Bedroom')
     assert page.locator('.plant-card h3').all_inner_texts()==['Pip']
@@ -29,6 +30,7 @@ with sync_playwright() as p:
     page.locator('select[name=type]').select_option('other')
     page.get_by_role('button',name='Save plant').click()
     assert page.get_by_role('heading',name='Basil',exact=True).is_visible()
+    assert page.get_by_role('button',name='Edit Basil').evaluate('(el) => document.activeElement === el')
     page.get_by_role('button',name='Edit Basil').click()
     page.locator('input[name=name]').fill('Herbie')
     page.get_by_role('button',name='Save plant').click()
@@ -37,6 +39,9 @@ with sync_playwright() as p:
     assert page.get_by_role('button',name='Watered today: Milo').is_disabled()
     page.get_by_role('button',name='Care calendar').click()
     assert page.locator('.day:not(.empty-day)').count()>=28
+    day=page.locator('.day:not(.empty-day)').last
+    day.click()
+    assert day.evaluate('(el) => document.activeElement === el')
     month=page.locator('#month-label').inner_text()
     page.get_by_role('button',name='Next month').click()
     assert month!=page.locator('#month-label').inner_text()
@@ -49,6 +54,7 @@ with sync_playwright() as p:
     page.once('dialog',lambda d:d.accept())
     page.get_by_role('button',name='Delete plant').click()
     assert page.get_by_role('heading',name='Herbie',exact=True).count()==0
+    assert page.locator('#new-plant').evaluate('(el) => document.activeElement === el')
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.screenshot(path='/tmp/orchard-mobile.png',full_page=True)

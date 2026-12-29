@@ -6,7 +6,7 @@ export const seed=[
   {id:'frame-03',title:'An interruption',shot:'Close-up',duration:4,mood:'violet',notes:'A sharp change in scale. Let the contrast carry the transition.'},
   {id:'frame-04',title:'Into the quiet',shot:'Tracking',duration:9,mood:'teal',notes:'Follow the movement towards the horizon, then hold.'}
 ];
-export function clipTime(seconds){const s=Math.max(0,Math.round(seconds));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+export function clipTime(seconds){const n=Number(seconds);const s=Number.isFinite(n)?Math.max(0,Math.round(n)):0;return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 export function normalizeScene(s){return {id:String(s.id??''),title:String(s.title??'Untitled').trim().slice(0,72)||'Untitled',shot:TYPES.includes(s.shot)?s.shot:'Medium',duration:Math.max(1,Math.min(180,Math.round(Number(s.duration)||1))),mood:MOODS.includes(s.mood)?s.mood:'mono',notes:String(s.notes??'').slice(0,1200)}}
 export function timeline(scenes){let t=0;return scenes.map(s=>{let start=t;t+=s.duration;return {...s,start,end:t}})}
 export function totalDuration(scenes){return scenes.reduce((sum,s)=>sum+s.duration,0)}

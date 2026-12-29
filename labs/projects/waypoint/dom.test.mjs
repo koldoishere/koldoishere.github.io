@@ -4,7 +4,7 @@ import test from 'node:test';
 import fs from 'node:fs';
 let active,download,printed=false;
 class El{
- constructor(tag='div'){this.tagName=tag;this.children=[];this.attributes={};this.events={};this.value='';this.textContent='';this.hidden=false;this.disabled=false;this.className=''}
+ constructor(tag='div'){this.tagName=tag;this.children=[];this.attributes={};this.events={};this.value='';this.textContent='';this.hidden=false;this.disabled=false;this.className='';this.dataset={}}
  append(...items){this.children.push(...items);for(const n of items)n.parent=this}
  replaceChildren(...items){this.children=[];this.append(...items)}
  remove(){if(this.parent)this.parent.children=this.parent.children.filter(n=>n!==this)}
@@ -36,3 +36,14 @@ test('working search and free time filters',()=>{elements.query.value='tile';ele
 test('move plan item, switch day and return',()=>{byLabel('Move Breakfast at Sol House up').click();assert.deepEqual(activityNames().slice(0,2),['Breakfast at Sol House','Harbor promenade']);elements.days.children[1].click();assert.equal(elements['day-cost'].textContent,'61');elements.days.children[0].click();assert.equal(activityNames()[0],'Breakfast at Sol House')});
 test('add, edit, delete, and save state',()=>{elements.add.click();assert.ok(elements.editor.open);form.elements.name.value='Test visit';form.elements.cost.value='7';form.emit('submit');assert.equal(activityNames().at(-1),'Test visit');assert.equal(elements['day-cost'].textContent,'37');byLabel('Edit Test visit').click();form.elements.name.value='Revised visit';form.emit('submit');assert.equal(activityNames().at(-1),'Revised visit');assert.ok(JSON.parse(db['waypoint-trip-v1']).activities.some(a=>a.name==='Revised visit'));byLabel('Remove Revised visit').click();assert.equal(activityNames().length,4);assert.equal(elements['day-cost'].textContent,'30')});
 test('export and print controls are wired; reset restores sample',()=>{elements.export.click();assert.equal(download,'waypoint-itinerary.csv');elements.print.click();assert.ok(printed);elements.reset.click();assert.equal(activityNames()[0],'Harbor promenade');assert.deepEqual(JSON.parse(db['waypoint-trip-v1']).activities.map(x=>x.id),['a','b','c','d','e','f','g','h','i','j'])})
+
+test('filtered reorder is visible, keeps hidden items, and restores focus; invalid editor status stays inside dialog',()=>{
+ elements.cost.value='free';elements.cost.emit('change');
+ assert.deepEqual(activityNames(),['Harbor promenade','Golden hour lookout']);
+ byLabel('Move Golden hour lookout up').click();
+ assert.deepEqual(activityNames(),['Golden hour lookout','Harbor promenade']);
+ assert.equal(active.attributes['aria-label'],'Edit Golden hour lookout');
+ elements.cost.value='all';elements.cost.emit('change');
+ assert.deepEqual(activityNames(),['Golden hour lookout','Breakfast at Sol House','Tile & light gallery','Harbor promenade']);
+ elements.add.click();form.elements.name.value='   ';form.emit('submit');assert.ok(elements.editor.open);assert.match(elements['dialog-error'].textContent,/Enter a valid/);elements.cancel.click();
+});

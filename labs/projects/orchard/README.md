@@ -42,6 +42,8 @@ python tests/browser.py
 
 You can point to an existing Chromium installation with `ORCHARD_CHROMIUM=/path/to/chromium`. The test uses a local file URL and writes screenshots to the system temporary directory. Browser contexts use isolated storage.
 
-Verification on the build environment: model test suite passed all six tests, and both scripts passed Node syntax checks. Browser launch was attempted using the present system wrapper but its Chromium executable was missing, so the browser suite and actual viewport screenshots are not verified in that environment. All code and SVG illustrations are original.
+Verification on the build environment: model test suite passed all seven tests, and both scripts passed Node syntax checks. Browser launch was attempted using the present system wrapper but its Chromium executable was missing, so the browser suite and actual viewport screenshots are not verified in that environment. All code and SVG illustrations are original.
 
 Original AI-assisted portfolio study; sample data is fictional.
+
+Second-pass regression: duplicate stored identities are removed while valid plants survive; editor and calendar focus are preserved across re-rendering. Browser focus assertions are supplied but were not executed in this environment.

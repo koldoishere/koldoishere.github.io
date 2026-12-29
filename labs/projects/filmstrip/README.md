@@ -18,4 +18,4 @@ Open http://localhost:8000/.
 - Focus indication, reduced motion and accessible action labels
 
 ## Tests and limits
-Run `node test.mjs` for 12 deterministic model checks and `node smoke.mjs` for actual entry-point interaction logic using a small DOM double (not rendered browser QA). The UI is implemented in native browser DOM and SVG. Chromium is unavailable in the build environment, so full rendered and interaction QA was not independently verified here. This is a portfolio demo, not a commercial production tool.
+Run `node test.mjs` for 13 deterministic model checks and `node smoke.mjs` for actual entry-point interaction logic using a small DOM double (26 assertions including focus restoration; not rendered browser QA). The UI is implemented in native browser DOM and SVG. Chromium is unavailable in the build environment, so full rendered and interaction QA was not independently verified here. This is a portfolio demo, not a commercial production tool.

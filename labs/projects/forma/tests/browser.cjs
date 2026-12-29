@@ -36,7 +36,7 @@ const server=http.createServer((req,res)=>{
  assert.equal(await page.locator('#samples *').count(),0);
  await page.locator('#toggle-tangent').uncheck();
  assert.equal(await page.locator('#tangent').getAttribute('visibility'),'hidden');
- await page.getByRole('slider',{name:'P0 control point. Arrow keys move x or y.'}).focus();
+ await page.getByRole('button',{name:/P0 control point, x .*Arrow keys move x or y/}).focus();
  await page.keyboard.press('Shift+ArrowRight');
  assert.equal(await page.getByRole('spinbutton',{name:'P0 x coordinate'}).inputValue(),'108');
  await page.getByRole('spinbutton',{name:'P0 y coordinate'}).fill('800');

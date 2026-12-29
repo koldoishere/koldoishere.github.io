@@ -4,6 +4,7 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
 const source=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
+let focused=null;
 class Element{
  constructor(tag='div',attributes={}){this.tagName=tag;this.attributes=attributes;this.children=[];this.style={};this.dataset={};this.value='';this.hidden=false;this.open=false;this.events={};this._text='';const classes=new Set((attributes.class||'').split(' ').filter(Boolean));this.classList={add:s=>classes.add(s),remove:s=>classes.delete(s)}}
  set textContent(s){this._text=String(s)}get textContent(){return this._text+this.children.map(c=>c.textContent).join('')}
@@ -13,7 +14,7 @@ class Element{
  replaceChildren(...els){this.children=[];this.append(...els)}
  addEventListener(t,cb){this.events[t]=cb}
  click(){if(this.onclick)this.onclick();if(this.events.click)this.events.click()}
- focus(){}
+ focus(){focused=this}
  showModal(){this.open=true}
  close(){this.open=false}
  remove(){if(this.parent)this.parent.children=this.parent.children.filter(x=>x!==this)}
@@ -32,25 +33,33 @@ load();
 assert.equal(count(),11);
 assert.equal(value('income-val'),'$3,400');assert.equal(value('expense-val'),'$2,023');assert.equal(value('left-val'),'$1,377');assert.equal(value('rate-val'),'41%');
 assert.equal(value('scenario-savings'),'$100.05');
-get('legend').children[2].click();assert.equal(count(),3);assert.equal(value('chart-total'),'$375');
-get('legend').children[2].click();assert.equal(count(),11);
+get('legend').children[2].click();assert.equal(count(),3);assert.equal(value('chart-total'),'$375');assert.equal(focused,get('legend').children[2],'legend preserves matching focus after filter');
+get('legend').children[2].click();assert.equal(count(),11);assert.equal(focused,get('legend').children[2],'legend preserves matching focus after toggling');
 get('search').value='train';get('search').oninput();assert.equal(count(),1);
-get('search').value='no match';get('search').oninput();assert.equal(get('empty').hidden,false);event('clear-filters');assert.equal(count(),11);
+get('search').value='no match';get('search').oninput();assert.equal(get('empty').hidden,false);event('clear-filters');assert.equal(count(),11);assert.equal(focused,get('search'));
 sortable[3].click();assert.equal(get('rows').children[0].children[3].textContent,'$39.00');
 sortable[3].click();assert.equal(get('rows').children[0].children[3].textContent,'$1,220.00');
 event('add');assert.equal(get('entry-dialog').open,true);
-get('entry-name').value='=SUM(1,2)';get('entry-category').value='Other';get('entry-amount').value='25.75';get('entry-date').value='2027-01-27';submit('entry-form');
+get('entry-name').value='   ';get('entry-category').value='Other';get('entry-amount').value='25.75';get('entry-date').value='2027-01-27';submit('entry-form');
+assert.equal(get('entry-dialog').open,true);assert.equal(get('entry-error').hidden,false);assert.match(value('entry-error'),/non-blank/);assert.equal(get('entry-name').attributes['aria-invalid'],'true');assert.equal(focused,get('entry-name'));assert.equal(count(),11);
+get('entry-name').value='=SUM(1,2)';get('entry-name').oninput();assert.equal(get('entry-error').hidden,true);submit('entry-form');
 assert.equal(count(),12);assert.equal(value('expense-val'),'$2,048.75');assert.ok(dataStore['pocket-observatory.v1']);
 load();assert.equal(count(),12);
 let row=get('rows').children.find(r=>r.children[0].textContent==='=SUM(1,2)');row.children[4].children[0].click();get('entry-amount').value='99.25';submit('entry-form');
 assert.equal(value('expense-val'),'$2,122.25');
+assert.equal(focused,get('rows').children.find(r=>r.children[0].textContent==='=SUM(1,2)').children[4].children[0],'edit returns focus to replacement row');
 event('export');assert.ok(downloadedBlob instanceof Blob);assert.match(await downloadedBlob.text(),/"'=SUM\(1,2\)"/);
-row=get('rows').children.find(r=>r.children[0].textContent==='=SUM(1,2)');row.children[4].children[0].click();event('delete-entry');assert.equal(count(),11);
+row=get('rows').children.find(r=>r.children[0].textContent==='=SUM(1,2)');row.children[4].children[0].click();event('delete-entry');assert.equal(count(),11);assert.equal(focused,get('table-add'),'delete returns focus to a surviving action');
 event('edit-income');get('income-input').value='2000';submit('income-form');assert.equal(value('left-val'),'-$23');
 get('reduction').value='60';get('reduction').oninput();assert.equal(value('scenario-savings'),'$400.20');assert.equal(value('scenario-left'),'$377.20');
 event('scenario-reset');assert.equal(value('reduction-value'),'15%');
 get('month').value='2027-02';get('month').onchange();assert.equal(value('income-val'),'$3,200');get('month').value='2027-01';get('month').onchange();assert.equal(value('income-val'),'$2,000');
 event('reset');event('cancel-reset');assert.equal(value('income-val'),'$2,000');event('reset');event('confirm-reset');assert.equal(value('income-val'),'$3,400');
 dataStore['pocket-observatory.v1']='{"invalid":true}';load();assert.equal(value('income-val'),'$3,400');assert.equal(count(),11);
-console.log('PASS: 33 explicit model/event/CSV/local-storage assertions (plus HTML ID checks) with deterministic DOM fixture. Not browser or CSS render verification.');
+const css=fs.readFileSync(path.join(__dirname,'styles.css'),'utf8');
+function luminance(hex){return [0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)}
+for(const [fg,bg] of [['59696d','fffdfa'],['59686c','fffdfa'],['59686c','f7f5ef'],['536867','fffdfa'],['596970','fffdfa'],['52675b','edf1e9']]){
+ assert.ok(css.includes('#'+fg));const a=luminance(fg),b=luminance(bg);assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,fg+' contrast against '+bg);
+}
+console.log('PASS: model/event/CSV/local-storage/focus/inline-validation/contrast assertions (plus HTML ID checks) with deterministic DOM fixture. Not browser or CSS render verification.');
 })().catch(e=>{console.error(e);process.exit(1)});

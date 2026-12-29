@@ -10,17 +10,18 @@ export const steps = [
   ['xs',-2,'Caption'], ['sm',-1,'Label'], ['base',0,'Body'], ['lg',1,'Lead'], ['xl',2,'Subhead'], ['2xl',3,'Section'], ['3xl',4,'Headline'], ['4xl',5,'Display']
 ];
 export function clamp(value,min,max,fallback=min) {
-  const n=Number(value); return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;
+  const n=typeof value==='number'||(typeof value==='string'&&value.trim())?Number(value):NaN; return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;
 }
 export const round=(value,precision=2)=>Number(value.toFixed(precision));
 export function resolve(settings={}) {
+ if(!settings||typeof settings!=='object'||Array.isArray(settings)) settings={};
  return {
     base:clamp(settings.base,12,24,16), ratio:clamp(settings.ratio,1.1,1.618,1.25),
     leading:clamp(settings.leading,1.1,2,1.5), tracking:clamp(settings.tracking,-0.06,0.10,-0.02),
-    heading:fonts[settings.heading]?settings.heading:'Editorial',
-    body:fonts[settings.body]?settings.body:'Grotesk',
-    fg:/^#[a-f0-9]{6}$/i.test(settings.fg)?settings.fg:'#121212',
-    bg:/^#[a-f0-9]{6}$/i.test(settings.bg)?settings.bg:'#f4f0e7',
+    heading:typeof settings.heading==='string'&&Object.hasOwn(fonts,settings.heading)?settings.heading:'Editorial',
+    body:typeof settings.body==='string'&&Object.hasOwn(fonts,settings.body)?settings.body:'Grotesk',
+    fg:typeof settings.fg==='string'&&/^#[a-f0-9]{6}$/i.test(settings.fg)?settings.fg:'#121212',
+    bg:typeof settings.bg==='string'&&/^#[a-f0-9]{6}$/i.test(settings.bg)?settings.bg:'#f4f0e7',
  };
 }
 export function scale(base,ratio) {
@@ -37,7 +38,7 @@ export function contrast(fg,bg) {
 }
 export function contrastScore(fg,bg) {
  const ratio=contrast(fg,bg);
- return {ratio:round(ratio,2),normalAA:ratio>=4.5,largeAA:ratio>=3,normalAAA:ratio>=7};
+ return {ratio:round(ratio,2),normalAA:ratio>=4.5,largeAA:ratio>=3,normalAAA:ratio>=7,largeAAA:ratio>=4.5};
 }
 export function exportCSS(settings) {
  const s=resolve(settings);

@@ -10,7 +10,7 @@ A local-only budget scenario studio designed for exploring fictional personal sp
 - Category chart and linked table filters; search and four-column sorting.
 - Flexible spending scenario slider and calculated monthly savings and leftover; all changes are illustrative and do not alter the records.
 - Local storage; guarded state loading, reset confirmation, and CSV export. CSV downloads contain only the currently selected month; values that resemble spreadsheet formulas are escaped.
-- Desktop and mobile layouts, keyboard-accessible control alternatives, focus indicators, dialog labels and reduced-motion support.
+- Desktop and mobile layouts, keyboard-accessible control alternatives, focus indicators, dialog labels, inline validation, focus restoration after filtering/editing/deleting, and reduced-motion support.
 
 The original data is synthetic, all calculations are arithmetic examples, and the project is not financial advice. No payments, bank integrations, data collection, or real money transactions occur. Local storage is not a secure vault: avoid sensitive records.
 
@@ -18,7 +18,7 @@ The original data is synthetic, all calculations are arithmetic examples, and th
 
 `node --check app.js` verifies syntax. Run `node tests.cjs` with Playwright and a Chromium binary installed (set `CHROMIUM_PATH` if needed). Browser tests exercise realistic UI actions and responsive layouts. Playwright is a development-only requirement.
 
-`node smoke.cjs` runs deterministic model and event-handler tests (including persistence, CSV safety, sorting and filtering) without third-party dependencies. It passed in the build environment. Full Playwright verification was attempted but could not launch Chromium because its runtime binary was missing; visual rendering and actual browser behavior remain unverified.
+`node smoke.cjs` runs deterministic model and event-handler tests (including persistence, CSV safety, sorting, filtering, focus restoration and inline validation; includes contrast-ratio checks for adjusted text colors) without third-party dependencies. It passed in the build environment. Full Playwright verification was attempted but could not launch Chromium because its runtime binary was missing; visual rendering and actual browser behavior remain unverified.
 
 ## Design
 

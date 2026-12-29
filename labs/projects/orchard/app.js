@@ -10,7 +10,8 @@ const button=(text,cls,fn)=>{const el=document.createElement('button');el.textCo
 const make=(name,cls='',str='')=>{const el=document.createElement(name);el.className=cls;el.textContent=str;return el};
 const toast=(s)=>{clearTimeout(timer);$('toast').textContent=s;$('toast').classList.add('show');timer=setTimeout(()=>$('toast').classList.remove('show'),3300)};
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(state));return true}catch{persistent=false;return false}}
-function saveAndTell(message){const ok=persist();render();toast(message+(ok?'':' — saved for this session only.'))}
+function focusKey(key,fallback){const el=key&&Array.from(document.querySelectorAll('[data-focus-key]')).find(node=>node.dataset.focusKey===key&&!node.disabled&&node.getClientRects().length);(el||fallback)?.focus()}
+function saveAndTell(message,key,fallback){const ok=persist();render();if(key||fallback)focusKey(key,fallback);toast(message+(ok?'':' — saved for this session only.'))}
 const bg={monstera:'#dce9d0',rubber:'#ecdfcd',pothos:'#e6e7c9',snake:'#d6e6dd',other:'#e9d4c4'};
 const art={
 monstera:'<g stroke="#365e46" stroke-width="2.1" fill="none"><path d="M119 147V31m0 90q-35-38-67-38m67 27q29-38 67-44m-67 12Q92 50 68 41"/></g><g fill="#66875a" stroke="#3b654b" stroke-width="1.4"><path d="M119 87C74 84 60 45 48 17q46-9 71 70Z"/><path d="M118 123Q40 124 32 72q49-19 86 51Z"/><path d="M122 110q12-63 78-53-3 50-78 53Z"/><path d="M118 67Q92 27 124 7q33 30-6 60Z"/></g><g stroke="#d1ddab" stroke-width="1.3" fill="none"><path d="M50 20l65 64m-81-8 80 44m83-59-72 46m0-96-5 55"/><path d="M67 40l13-4m-3 17-11 5m28 4 10-4M63 89l10-9m12 23 8-13m77-8 3-15m-11 26 12 3"/></g>',
@@ -20,13 +21,13 @@ snake:'<g fill="#6a8d69" stroke="#4d7950" stroke-width="2"><path d="M112 146C80 
 other:'<g stroke="#365e46" stroke-width="2" fill="none"><path d="M120 145V38m0 92-49-35m49 6 57-40m-57 22-39-46"/></g><g fill="#78985f" stroke="#476548"><ellipse cx="74" cy="39" rx="33" ry="15" transform="rotate(45 74 39)"/><ellipse cx="170" cy="61" rx="39" ry="19" transform="rotate(-35 170 61)"/><ellipse cx="68" cy="96" rx="40" ry="17" transform="rotate(22 68 96)"/><ellipse cx="120" cy="31" rx="17" ry="30"/></g>'
 };
 function plantArt(type){return '<svg viewBox="0 0 240 200" aria-hidden="true"><ellipse cx="120" cy="100" rx="77" ry="77" fill="#ffffff" opacity=".25"/><g stroke="#829a77" stroke-width=".6" stroke-dasharray="3 4" opacity=".6"><path d="M25 43h22m-11-11v22m163 72h26m-13-13v26"/><circle cx="199" cy="37" r="10" fill="none"/></g><ellipse cx="120" cy="185" rx="63" ry="5" fill="#526449" opacity=".2"/><g transform="translate(0 6) scale(1 .94)">'+art[type]+'</g><path d="M84 143h72l-8 39H92z" fill="#c78064" stroke="#9e604c" stroke-width="1.5"/><path d="M79 138h82v12H79z" fill="#e2a68a" stroke="#9e604c" stroke-width="1.5"/><path d="M97 152l5 27m8-27 3 27m13-27-1 27m13-27-4 27" stroke="#b86e55" stroke-width="1" fill="none"/></svg>'}
-function handleWater(id){const p=state.plants.find(p=>p.id===id);if(p&&M.water(state,id))saveAndTell(p.name+' watered! Next care '+M.dateText(M.next(p))+'.')}
+function handleWater(id){const p=state.plants.find(p=>p.id===id);if(p&&M.water(state,id))saveAndTell(p.name+' watered! Next care '+M.dateText(M.next(p))+'.',view==='garden'?'edit:'+id:'day:'+selected,view==='garden'?$('search'):$('month-today'))}
 function plantCard(p){
 const due=M.isDue(p),left=M.remaining(p),watered=p.lastWatered===M.today();
 const card=make('article','plant-card');
 const artwork=make('div','plant-art');artwork.style.background=bg[p.type]; artwork.innerHTML=plantArt(p.type);
 artwork.append(make('span','tag'+(due?' due':''),due?'●  Needs water':'●  On track'));
-const edit=button('✎','edit-btn',()=>openEditor(p));edit.setAttribute('aria-label','Edit '+p.name);artwork.append(edit);
+const edit=button('✎','edit-btn',()=>openEditor(p));edit.setAttribute('aria-label','Edit '+p.name);edit.dataset.focusKey='edit:'+p.id;artwork.append(edit);
 const body=make('div','plant-body'),detail=make('div','plant-detail');
 detail.append(make('h3','',p.name),make('p','',M.TYPES[p.type]+' · '+p.location));
 const care=make('div','plant-care');care.append(make('span','','Next watering'),make('strong','',left<0?Math.abs(left)+'d overdue':left===0?'Today':M.dateText(M.next(p))+' · '+left+'d'));
@@ -48,7 +49,7 @@ const map={};for(const p of state.plants)for(const day of M.calendarDates(p,star
 const grid=$('calendar-grid');grid.replaceChildren(...['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>make('div','calendar-weekday',d)));
 const startWeek=(new Date(start+'T00:00:00Z').getUTCDay()+6)%7;
 for(let j=0;j<startWeek;j++)grid.append(make('div','day empty-day'));
-for(let i=1;i<=count;i++){const date=month+'-'+String(i).padStart(2,'0'),n=(map[date]||[]).length;const b=button(String(i),'day'+(date===M.today()?' today':'')+(date===selected?' selected-day':''),()=>{selected=date;renderCalendar()});b.setAttribute('aria-label',M.dateText(date)+(n?', '+n+' scheduled':'')+(date===M.today()?', today':''));b.setAttribute('aria-pressed',String(date===selected));if(n)b.append(make('span','',n+' care'+(n===1?'':'s')));grid.append(b)}
+for(let i=1;i<=count;i++){const date=month+'-'+String(i).padStart(2,'0'),n=(map[date]||[]).length;const b=button(String(i),'day'+(date===M.today()?' today':'')+(date===selected?' selected-day':''),()=>{selected=date;renderCalendar();focusKey('day:'+date,$('month-today'))});b.dataset.focusKey='day:'+date;b.setAttribute('aria-label',M.dateText(date)+(n?', '+n+' scheduled':'')+(date===M.today()?', today':''));b.setAttribute('aria-pressed',String(date===selected));if(n)b.append(make('span','',n+' care'+(n===1?'':'s')));grid.append(b)}
 const detail=$('calendar-detail');detail.replaceChildren(make('h3','',M.dateText(selected)+' care plan'));
 const list=map[selected]||[];if(!list.length)detail.append(make('p','','No watering scheduled. Enjoy a slower day.'));
 for(const p of list){const row=make('div','journal-row');row.append(make('span','journal-icon','◒'),make('strong','',p.name),make('small','',p.location));if(selected===M.today()&&M.isDue(p))row.append(button('Mark watered','water-btn',()=>handleWater(p.id)));detail.append(row)}
@@ -60,8 +61,8 @@ function setFilter(value){filter=value;setView('garden')}
 function shiftMonth(diff){const [y,m]=month.split('-').map(Number),d=new Date(Date.UTC(y,m-1+diff,1));month=d.toISOString().slice(0,7);selected=month+'-01';renderCalendar()}
 const dialog=$('plant-dialog'),form=$('plant-form');
 function openEditor(p=null){form.reset();$('form-error').textContent='';$('dialog-title').textContent=p?'Edit plant':'Add a plant';for(const k of ['id','name','type','location','interval','lastWatered'])form.elements[k].value=p?p[k]:({id:'',name:'',type:'monstera',location:'',interval:7,lastWatered:M.today()})[k];form.elements.lastWatered.max=M.today();$('delete-plant').classList.toggle('hidden',!p);dialog.showModal();form.elements.name.focus()}
-form.addEventListener('submit',e=>{e.preventDefault();try{M.savePlant(state,Object.fromEntries(new FormData(form)));dialog.close();saveAndTell('Plant saved.')}catch(err){$('form-error').textContent=err.message}});
-$('delete-plant').addEventListener('click',()=>{const id=form.elements.id.value;const name=form.elements.name.value;if(!id)return;if(!confirm('Remove '+name+' from your garden? Watering notes will remain.'))return;M.remove(state,id);dialog.close();saveAndTell('Plant removed.')});
+form.addEventListener('submit',e=>{e.preventDefault();try{const p=M.savePlant(state,Object.fromEntries(new FormData(form)));dialog.close();saveAndTell('Plant saved.',view==='garden'?'edit:'+p.id:null,$('new-plant'))}catch(err){$('form-error').textContent=err.message}});
+$('delete-plant').addEventListener('click',()=>{const id=form.elements.id.value;const name=form.elements.name.value;if(!id)return;if(!confirm('Remove '+name+' from your garden? Watering notes will remain.'))return;M.remove(state,id);dialog.close();saveAndTell('Plant removed.',null,$('new-plant'))});
 $('close-dialog').addEventListener('click',()=>dialog.close());
 $('new-plant').addEventListener('click',()=>openEditor());
 $('view-due').addEventListener('click',()=>{query='';$('search').value='';setFilter('due');$('garden-title').scrollIntoView({block:'start'})});

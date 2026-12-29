@@ -14,4 +14,6 @@ From this folder run `python -m http.server 8000`, then open http://localhost:80
 
 ## Tests
 
-Run `node --test test.mjs`, `node --check app.mjs`, and `node --check model.mjs`. Seven deterministic tests cover dates, use-first ordering, inventory CRUD/validation, diet matching, past-date exclusion, shopping deduplication and storage recovery. Static HTML/JS ID and label-reference checks were also run. An optional actual-browser regression is supplied as `browser.test.cjs` (Playwright plus a working Chromium required, optionally set PANTRY_CHROMIUM). Attempted launch returned an absent browser binary; a physical browser layout review or real browser interaction test was not performed here.
+Run `node --test test.mjs`, `node --check app.mjs`, and `node --check model.mjs`. Eight deterministic tests cover dates, use-first ordering, inventory CRUD/validation, diet matching, past-date exclusion, shopping deduplication and storage recovery. Static HTML/JS ID and label-reference checks were also run. An optional actual-browser regression is supplied as `browser.test.cjs` (Playwright plus a working Chromium required, optionally set PANTRY_CHROMIUM). Attempted launch returned an absent browser binary; a physical browser layout review or real browser interaction test was not performed here.
+
+Second-pass regression: storage recovery keeps valid records and removes invalid/duplicate identities; named dialogs and stable keyboard focus are supplied. Browser focus assertions were added but not executed in this environment.

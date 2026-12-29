@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {initial,size,add,move,rotate,remove,resize,metrics,restore,gridPoint} from './model.mjs';
+test('initial plan has six objects and exact 48 square meters',()=>{const s=initial();assert.equal(s.items.length,6);assert.equal(metrics(s).area,48);assert.ok(metrics(s).free>0);});
+test('move snaps and clamps within bounds',()=>{const s=initial();assert.ok(move(s,'f1',15.7,99));assert.deepEqual([s.items[0].x,s.items[0].y],[11,10]);s.snap=false;move(s,'f1',1.2,2.7);assert.deepEqual([s.items[0].x,s.items[0].y],[1,2.5]);assert.equal(move(s,'f1',NaN,0),false);});
+test('add, rotate, remove and ID uniqueness',()=>{const s=initial(),a=add(s,'bed',12,8);assert.equal(a.id,'f7');assert.deepEqual(size('bed',90),{w:5,h:4});assert.ok(rotate(s,a.id));const b=s.items.at(-1);assert.equal(b.rotation,90);assert.ok(b.x+5<=s.width);assert.ok(remove(s,b.id));assert.equal(s.items.length,6);assert.equal(add(s,'missing',0,0),null);});
+test('resize validates and clamps all items',()=>{const s=initial();assert.ok(resize(s,8,8));for(const i of s.items){let d=size(i.kind,i.rotation);assert.ok(i.x+d.w<=8&&i.y+d.h<=8);}assert.equal(resize(s,1,100),false);});
+test('area uses union, excludes rug and counts quarter-cell placement',()=>{const s={...initial(),items:[],next:1};s.snap=false;add(s,'table',0,0);add(s,'table',1.5,0);add(s,'rug',0,0);assert.equal(metrics(s).occupied,2.25);assert.equal(metrics(s).free,45.75);});
+test('invalid or duplicate stored objects restore default',()=>{const s=initial();assert.deepEqual(restore(JSON.stringify(s)),s);assert.deepEqual(restore('invalid'),s);s.items.push(s.items[0]);assert.equal(restore(s).items.length,6);});
+test('rect coordinates convert to room coordinates',()=>{assert.deepEqual(gridPoint(120,70,{left:20,top:20,width:200,height:100},16,12),{x:8,y:6});assert.equal(gridPoint(0,0,{width:0,height:1},16,12),null);});
+
+test('prototype keys, invalid rotations, capacity and ID rollover are rejected or handled',()=>{const s=initial();for(const kind of ['__proto__','constructor','toString']){assert.equal(size(kind),null);assert.equal(add(s,kind,0,0),null);const damaged=initial();damaged.items[0].kind=kind;assert.deepEqual(restore(damaged),initial());}assert.equal(size('bed',45),null);s.next=999999;assert.equal(add(s,'plant',0,0).id,'f999999');assert.equal(add(s,'plant',0,0).id,'f7');assert.equal(restore(s).items.length,8);while(s.items.length<150)assert.ok(add(s,'plant',0,0));assert.equal(add(s,'plant',0,0),null);});
+
+test('targeted muted text passes AA threshold on selected layer and blueprint',()=>{const l=hex=>{const c=hex.match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};for(const [a,b]of [['59635e','f4f1e9'],['59635e','e1e5d9'],['52645a','eeeee6']])assert.ok((l(b)+.05)/(l(a)+.05)>=4.5);});

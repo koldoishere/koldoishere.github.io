@@ -6,7 +6,7 @@ Serve the directory over HTTP (`python -m http.server 8000`) and open its index.
 
 ## Functional features
 - Three independently editable daily agendas and whole-trip daily totals.
-- Add, edit and remove activities; reorder with keyboard-accessible up/down buttons without changing the scheduled clock time.
+- Add, edit and remove activities; reorder visible activities with keyboard-accessible up/down buttons without changing the scheduled clock time or hidden-item slots.
 - Cost/time filters and text search; filtering does not change underlying itinerary or totals.
 - Saves in the browser's localStorage (with invalid state recovery); reset restores original sample.
 - Export all days as CSV; print currently selected day. CSV formula-prefix protection.
@@ -15,4 +15,4 @@ Serve the directory over HTTP (`python -m http.server 8000`) and open its index.
 
 ## Tests
 `node --test model.test.mjs dom.test.mjs`
-Model tests cover initial data, summary, filtering, same-day reorder, validation, restore and safe CSV. A synthetic DOM harness exercises the delivered app event wiring for day selection, filtering, reordering, add/edit/delete, persistence, export, print and reset. All 11 tests passed locally. The DOM harness is not a real browser; actual rendered browser/mobile behavior should be verified on a browser-capable host before a production release.
+Model tests cover initial data, summary, filtering, same-day reorder, validation, restore and safe CSV. A synthetic DOM harness exercises the delivered app event wiring for day selection, filtering, reordering, add/edit/delete, persistence, export, print and reset. All 14 tests passed locally. The DOM harness is not a real browser; actual rendered browser/mobile behavior should be verified on a browser-capable host before a production release.

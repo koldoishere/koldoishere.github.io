@@ -11,7 +11,8 @@ export const LINES=[
 export const TRANSFER_MINUTES=4;
 export const linesAt=id=>LINES.filter(l=>l.stops.includes(id));
 export function findRoute(start,end,mode='fast'){
- if(!STATIONS[start]||!STATIONS[end]) throw Error('Unknown station');
+ if(!Object.hasOwn(STATIONS,start)||!Object.hasOwn(STATIONS,end)) throw Error('Unknown station');
+ if(mode!=='fast'&&mode!=='fewest') throw Error('Unknown route preference');
  if(start===end)return {minutes:0,transfers:0,stops:0,path:[start],legs:[]};
  const queue=[{id:start,line:null,minutes:0,transfers:0,path:[start],edges:[],score:0}], best=new Map();
  while(queue.length){queue.sort((a,b)=>a.score-b.score||a.minutes-b.minutes);const n=queue.shift();const key=n.id+'|'+n.line;if(best.has(key)&&best.get(key)<=n.score)continue;best.set(key,n.score);
@@ -19,3 +20,5 @@ export function findRoute(start,end,mode='fast'){
  for(const line of linesAt(n.id)){const i=line.stops.indexOf(n.id);for(const j of [i-1,i+1]){if(j<0||j>=line.stops.length)continue;const to=line.stops[j],travel=line.times[Math.min(i,j)],transfer=Number(n.line!==null&&n.line!==line.id),minutes=n.minutes+travel+transfer*TRANSFER_MINUTES,transfers=n.transfers+transfer,score=mode==='fewest'?transfers*10000+minutes:minutes;queue.push({id:to,line:line.id,minutes,transfers,path:[...n.path,to],edges:[...n.edges,{from:n.id,to,line:line.id,minutes:travel}],score});}}
  }return null;
 }
+
+export function mapViewBox(level,station){const zoom=1+Math.max(0,Math.min(4,Math.trunc(Number(level)||0)))*.2,w=610/zoom,h=580/zoom,s=Object.hasOwn(STATIONS,station)?STATIONS[station]:{x:305,y:290};const clamp=(x,max)=>Math.max(0,Math.min(max,x));return [clamp(s.x-w/2,610-w),clamp(s.y-h/2,580-h),w,h].join(' ');}
