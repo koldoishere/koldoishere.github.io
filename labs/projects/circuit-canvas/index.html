@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive logic gate and binary adder laboratory.">
+<title>Circuit Canvas — Digital Logic Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead"><a class="brand" href="../../" aria-label="Return to portfolio labs"><span class="badge" aria-hidden="true">⊕</span><span>Circuit Canvas<small>ENGINEERING LAB · 001</small></span></a><div class="status"><i></i> SIMULATION ONLINE <span>V.01</span></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">FIELD NOTES / DIGITAL ELECTRONICS</p><h1>Think in <em>bits.</em></h1><p class="intro">Build intuition from first principles. Toggle inputs, follow the signal, and understand how a circuit calculates in real time.</p></div><aside><span class="serial">01 / LOGIC</span><div class="symbol-wall" aria-hidden="true">0<span>→</span>1<br><span>⊕</span> <b>Σ</b></div><p>INTERACTIVE BENCH<br> NO HARDWARE REQUIRED</p></aside></section>
+<section class="bench" aria-labelledby="bench-heading">
+<div class="bench-head"><div><p class="eyebrow">01 · EXPERIMENT</p><h2 id="bench-heading">The circuit bench</h2></div><div class="tag">LIVE / LOCAL</div></div>
+<div class="mode-tabs" role="group" aria-label="Circuit type" id="modes">
+<button type="button" data-mode="half" aria-pressed="true">Half adder</button><button type="button" data-mode="full" aria-pressed="false">Full adder</button><button type="button" data-mode="and" aria-pressed="false">AND</button><button type="button" data-mode="or" aria-pressed="false">OR</button><button type="button" data-mode="xor" aria-pressed="false">XOR</button><button type="button" data-mode="not" aria-pressed="false">NOT</button></div>
+<div class="workbench">
+<aside class="controls side"><div class="panel-title"><span>INPUTS</span><span>V<sub>in</sub></span></div><div class="switches" id="inputs"></div><button type="button" id="reset" class="secondary">Reset all to 0 <span>↺</span></button><div class="signal-key"><i></i> Logic 1 (HIGH)<br><i class="low"></i> Logic 0 (LOW)</div></aside>
+<div class="diagram"><div class="panel-title"><span>SCHEMATIC / SIGNAL PATH</span><span id="schematic-label">HA — 01</span></div><div id="svg-wrap" class="svg-wrap"></div><p class="diagram-note"><span>●</span> Active wires indicate binary HIGH, not real voltage.</p></div>
+<aside class="outputs side"><div class="panel-title"><span>OUTPUTS</span><span>V<sub>out</sub></span></div><div id="output-values" aria-live="polite"></div><div class="formula" id="formula"></div></aside>
+</div>
+<div class="explain"><div><span class="eyebrow">HOW IT WORKS</span><p id="explanation"></p></div><div class="formula-legend"><span>⊕ XOR</span><span>· AND</span><span>+ OR (logic)</span></div></div>
+</section>
+<section class="lower"><article class="panel" aria-labelledby="truth-title"><div class="section-header"><div><p class="eyebrow">02 · REFERENCE</p><h2 id="truth-title">Truth table</h2></div><span class="tag">ALL STATES</span></div><p class="muted">Every possible binary input. Select any row to load it into the bench.</p><div id="truth-table"></div></article>
+<article class="panel quiz" aria-labelledby="quiz-title"><div class="section-header"><div><p class="eyebrow">03 · PRACTICE</p><h2 id="quiz-title">Test your logic.</h2></div><span class="tag" id="quiz-status">1 / 6</span></div><div id="quiz-content"></div><div id="quiz-feedback" role="status" aria-live="polite"></div><button type="button" class="primary" id="next" hidden>Next challenge <span>→</span></button></article></section>
+<section class="note"><h3>From one bit to a processor.</h3><p>A half adder combines two bits. A full adder includes an incoming carry. Chaining full adders is the foundation of binary arithmetic.</p></section>
+</main>
+<footer><span>CIRCUIT CANVAS / ORIGINAL INTERFACE STUDY</span><span>Educational simulation · AI-assisted portfolio project</span></footer>
+<script type="module" src="app.mjs"></script>
+</body></html>
