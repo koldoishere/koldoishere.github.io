@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Forma is a hands-on laboratory for exploring cubic Bézier curves and De Casteljau's algorithm.">
+  <title>Forma — The Geometry Studio</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <header class="topbar">
+    <a href="./" class="brand" aria-label="Forma home"><svg class="brand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M3 30 12 6h8l-4 10 14 14h-9L13 21 9 30H3Z" fill="currentColor"/><circle cx="28" cy="8" r="4" fill="currentColor"/></svg> forma<span>.</span></a>
+    <div class="top-label"><span class="dot"></span> AN INTERACTIVE GEOMETRY LAB</div>
+    <div class="top-right">STUDIO NO. 01 <span>／</span> BÉZIER</div>
+  </header>
+  <main id="workspace">
+    <section class="intro">
+      <div><div class="eyebrow"><span class="chapter">01</span> VISUAL COMPUTING · CURVES</div>
+      <h1>Shape the <em>curve.</em></h1>
+      <p>Move the control points. Watch the mathematics unfold. Turn an equation into something you can actually feel.</p></div>
+      <div class="intro-index"><span>ALGORITHM OF THE DAY</span><strong>De Casteljau<span> / 01</span></strong><p>Geometry begins with interpolation.</p></div>
+    </section>
+    <section class="lab-layout" aria-label="Bézier editor">
+      <article class="workspace panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="section-badge">01</span><div><h2>Live canvas</h2><span>Drag any numbered handle to reshape the path.</span></div></div>
+          <div class="actions"><button type="button" id="reset" class="button small" aria-label="Reset curve">↺ <span>Reset</span></button><button type="button" id="download" class="button small primary">↓ <span>Export SVG</span></button></div>
+        </div>
+        <div class="canvas-wrap">
+          <div class="canvas-top"><span class="canvas-chip"><i></i> CUBIC BÉZIER</span><span id="canvas-coords" class="canvas-meta">720 × 440 <span>PX</span></span></div>
+          <svg id="canvas" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Curve construction diagram. Four handles can be moved by dragging or arrow keys.">
+            <defs>
+              <pattern id="fine-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e7e8e7" stroke-width="1"/></pattern>
+              <pattern id="big-grid" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#fine-grid)"/><path d="M100 0H0V100" fill="none" stroke="#d6d8da" stroke-width="1.2"/></pattern>
+              <filter id="point-shadow" x="-80%" y="-80%" width="260%" height="260%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".16"/></filter>
+            </defs>
+            <rect x="0" y="0" width="720" height="440" fill="url(#big-grid)"/>
+            <g id="axes" aria-hidden="true"></g>
+            <g id="construction" aria-hidden="true"></g>
+            <path id="curve-guide" fill="none" stroke="#acb6ee" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"/>
+            <g id="samples" aria-hidden="true"></g>
+            <path id="curve-trace" fill="none" stroke="#2447e8" stroke-width="4.5" stroke-linecap="round" aria-hidden="true"/>
+            <line id="tangent" stroke="#2447e8" stroke-width="1.6" stroke-dasharray="5 4" aria-hidden="true"/>
+            <g id="point-at-t" aria-hidden="true"><circle r="12" fill="#fff" stroke="#2447e8" stroke-width="2"/><circle r="4" fill="#2447e8"/></g>
+            <g id="handles"></g>
+          </svg>
+          <div class="canvas-bottom"><span><b class="legend-line blue"></b> Curve traced at t</span><span><b class="legend-line grey"></b> Complete curve</span><span><b class="legend-line orange"></b> Interpolation</span></div>
+        </div>
+        <div class="transport">
+          <button type="button" id="play" class="play" aria-label="Play animation" title="Play animation"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4v12l10-6L7 4Z"/></svg></button>
+          <div class="range-block">
+            <label for="t">Interpolation <span><b>t</b> = <output id="t-value">0.45</output></span></label>
+            <input type="range" id="t" min="0" max="1" step="0.01" value="0.45">
+            <div class="range-labels"><span>0.00 — Start</span><span>0.50</span><span>1.00 — End</span></div>
+          </div>
+          <div class="stepper" aria-label="Step parameter"><button type="button" id="step-back" aria-label="Step backward">−</button><button type="button" id="step-forward" aria-label="Step forward">+</button></div>
+        </div>
+        <div class="metric-strip">
+          <div><span>POINT AT T</span><strong id="metric-point">—</strong></div>
+          <div><span>ARC LENGTH <small>EST.</small></span><strong id="metric-length">—</strong></div>
+          <div><span>UNIT TANGENT</span><strong id="metric-tangent">—</strong></div>
+        </div>
+      </article>
+      <aside class="controls panel" aria-label="Editor controls">
+        <div class="panel-head"><div class="panel-title"><span class="section-badge">02</span><div><h2>Curve controls</h2><span>Make the geometry your own.</span></div></div></div>
+        <div class="control-body">
+          <div class="control-title"><h3>Curve presets</h3><span>3 SHAPES</span></div>
+          <div class="presets" role="group" aria-label="Curve presets">
+            <button type="button" class="preset selected" data-preset="sweep" aria-pressed="true"><svg viewBox="0 0 96 52" aria-hidden="true"><path d="M8 43C9 0 75 4 88 16"/><g><circle cx="8" cy="43" r="3"/><circle cx="88" cy="16" r="3"/></g></svg><span>Sweep</span></button>
+            <button type="button" class="preset" data-preset="wave" aria-pressed="false"><svg viewBox="0 0 96 52" aria-hidden="true"><path d="M8 38C30 -35 65 88 88 14"/><g><circle cx="8" cy="38" r="3"/><circle cx="88" cy="14" r="3"/></g></svg><span>Wave</span></button>
+            <button type="button" class="preset" data-preset="loop" aria-pressed="false"><svg viewBox="0 0 96 52" aria-hidden="true"><path d="M28 42C88 -28 3 -28 68 42"/><g><circle cx="28" cy="42" r="3"/><circle cx="68" cy="42" r="3"/></g></svg><span>Loop</span></button>
+          </div>
+          <div class="separator"></div>
+          <div class="control-title"><h3>Control points</h3><span>PX · SVG SPACE</span></div>
+          <div class="point-header"><span>POINT</span><span>X</span><span>Y</span></div>
+          <div id="point-inputs"></div>
+          <div class="separator"></div>
+          <div class="control-title"><h3>Display options</h3><span>LAYERS</span></div>
+          <div class="toggle-list">
+            <label><span class="option"><span class="option-icon lines" aria-hidden="true">⌁</span><span>Construction lines<small>De Casteljau levels</small></span></span><input type="checkbox" id="toggle-construction" checked><span class="switch" aria-hidden="true"></span></label>
+            <label><span class="option"><span class="option-icon point" aria-hidden="true">⋯</span><span>Sample points<small>Uniform parameter steps</small></span></span><input type="checkbox" id="toggle-samples" checked><span class="switch" aria-hidden="true"></span></label>
+            <label><span class="option"><span class="option-icon arrow" aria-hidden="true">↗</span><span>Tangent vector<small>Direction at the current t</small></span></span><input type="checkbox" id="toggle-tangent" checked><span class="switch" aria-hidden="true"></span></label>
+          </div>
+          <div class="density"><label for="density">Sample count <output id="density-value">24</output></label><input type="range" id="density" min="6" max="60" step="6" value="24"></div>
+        </div>
+        <p class="keyboard-hint"><kbd>⇧</kbd> + <kbd>↑ ↓ ← →</kbd><span>Move focused points by 10 px.</span></p>
+      </aside>
+    </section>
+    <section class="explainer">
+      <div class="formula-panel">
+        <div class="formula-title"><div class="eyebrow"><span>03</span> THE MATH BEHIND IT</div><h2>Four points.<br>Infinite possibilities.</h2></div>
+        <div class="formula-body"><p>A cubic Bézier curve is the weighted sum of its four control points. As <b>t</b> moves from 0 to 1, the weights change to trace a smooth path.</p>
+          <div class="formula" aria-label="B of t equals one minus t cubed times P zero plus three times one minus t squared times t times P one plus three times one minus t times t squared times P two plus t cubed times P three">
+            <span>B(t) = </span><span class="term t0">(1−t)³ P₀</span><span> + </span><span class="term t1">3(1−t)²t P₁</span><span> + </span><span class="term t2">3(1−t)t² P₂</span><span> + </span><span class="term t3">t³ P₃</span>
+          </div>
+          <div id="weights" class="weights" aria-label="Current Bernstein weights"></div>
+        </div>
+      </div>
+      <div class="lesson-panel"><span class="eyebrow">A CLOSER LOOK</span><h3>Why those lines?</h3><p>De Casteljau repeatedly interpolates between neighboring points at the same t. Three levels of this simple step produce the exact point on the curve.</p><div class="lesson-steps"><span><i>01</i> Four controls</span><span><i>02</i> Three lerps</span><span><i>03</i> Two lerps</span><span><i>04</i> One point</span></div></div>
+    </section>
+    <footer><div class="foot-brand">forma<span>.</span> <small> / VISUAL LAB 01</small></div><span>Built for curiosity. No servers, no accounts.</span></footer>
+  </main>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

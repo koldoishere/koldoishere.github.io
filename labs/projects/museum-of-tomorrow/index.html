@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <meta name="description" content="An imagined archive of objects from the future. Explore, collect and discover the stories behind six speculative artifacts.">
+  <title>Museum of Tomorrow — Objects from the not-yet</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#collection">Skip to collection</a>
+<header class="shell masthead">
+  <a href="./" class="brand" aria-label="Museum of Tomorrow home"><span class="mark" aria-hidden="true">M<span>↗</span></span><span>MUSEUM OF<br>TOMORROW<span class="tiny"> © 2074</span></span></a>
+  <nav aria-label="Primary">
+    <a href="#collection">Collection</a>
+    <a href="#about">About</a>
+    <button class="nav-save" id="savedNav" type="button" aria-pressed="false">Saved <span id="saveCount" aria-label="saved exhibits">0</span></button>
+  </nav>
+</header>
+<main>
+  <section class="shell hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <div class="kicker"><span class="dot"></span> THE SPECULATIVE ARCHIVE <span class="small-rule"></span> SEASON 01</div>
+      <h1 id="title">The future<br>is an<br><em>artifact.</em></h1>
+      <div class="hero-foot">
+        <p>An imagined archive of objects that tell us how tomorrow might feel. Six artifacts. Six possible worlds.</p>
+        <a class="round-link" href="#collection" aria-label="Explore the collection">↓</a>
+      </div>
+    </div>
+    <button class="hero-art" type="button" id="featured" aria-label="View featured exhibit, Memento No. 04">
+      <img src="./art/memento.svg" alt="Sculptural red interlocking rings on a warm yellow background">
+      <span class="hero-art-index">OBJECT 04 / 06</span>
+      <span class="hero-art-copy"><span>THE FEATURED OBJECT</span><strong>Memento No. 04</strong><span>Memory, 2063 — fictional object</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </button>
+  </section>
+  <section class="shell manifest-strip" aria-label="Exhibition information">
+    <div><strong>01.</strong> Exhibition open</div>
+    <div>CATALOGUE / 2074</div>
+    <div>IMAGINED. NEVER DISCOVERED.</div>
+    <div><span class="dot"></span> DIGITAL ONLY</div>
+  </section>
+
+  <section class="shell collection" id="collection" tabindex="-1" aria-labelledby="collectionTitle">
+    <div class="section-heading">
+      <div><div class="kicker"><span class="dot"></span> THE PERMANENT COLLECTION</div><h2 id="collectionTitle">Things yet<br>to <em>exist.</em></h2></div>
+      <p>Explore a speculative collection of instruments, memories, and materials. Select an object to discover its story, or bookmark it for your own archive.</p>
+    </div>
+    <div class="controls">
+      <div id="chips" role="group" aria-label="Exhibit category" class="chips"></div>
+      <form id="searchForm" role="search"><label class="sr-only" for="query">Search the collection</label><input id="query" type="search" placeholder="Search objects…" autocomplete="off"><button type="submit" aria-label="Search">⌕</button></form>
+    </div>
+    <div class="results"><p id="resultCount" role="status" aria-live="polite">6 objects</p><button id="clearFilters" type="button" hidden>Reset filters ↺</button></div>
+    <div id="gallery" class="gallery" aria-label="Exhibits"></div>
+    <div id="empty" class="empty" hidden>
+      <span class="big-glyph" aria-hidden="true">∅</span>
+      <h3>No objects in this archive.</h3>
+      <p id="emptyMessage">Try a different search or reset the filters.</p>
+      <button id="emptyReset" class="primary" type="button">View all objects ↗</button>
+    </div>
+    <noscript><p>Please enable JavaScript to explore this interactive fictional collection.</p></noscript>
+  </section>
+  <section class="closing" id="about">
+    <div class="shell closing-content">
+      <div><span class="kicker"><span class="dot"></span> A NOTE FROM THE CURATOR</span><h2>Tomorrow<br>belongs to<br><em>the curious.</em></h2></div>
+      <div><p>This digital exhibition is a speculative-design experiment. Every object, date, material and story is fictional; all original illustrations were made for this project.</p><a href="#collection" class="text-link">Return to the archive <span>↗</span></a></div>
+    </div>
+  </section>
+</main>
+<footer class="shell footer"><strong>MUSEUM OF TOMORROW</strong><span>INDEPENDENT PORTFOLIO CONCEPT — FICTIONAL ARCHIVE</span><a href="#title">Back to top ↑</a></footer>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="detail-inner">
+    <button type="button" id="closeDialog" class="close" aria-label="Close exhibit">×</button>
+    <div class="detail-visual"><img id="detailImage" alt=""></div>
+    <div class="detail-copy">
+      <div class="kicker" id="detailIndex"></div><h2 id="detailTitle"></h2>
+      <div class="detail-meta" id="detailMeta"></div><p id="detailStory"></p>
+      <dl><div><dt>Imagined material</dt><dd id="detailMaterial"></dd></div><div><dt>Speculative function</dt><dd id="detailFunction"></dd></div></dl>
+      <button class="primary" id="detailSave" type="button">Save exhibit</button>
+      <p class="fiction-note">Part of a fictional digital exhibition. Not an artifact from a real museum.</p>
+      <div class="detail-nav"><button id="previousExhibit" type="button">← Previous</button><button id="nextExhibit" type="button">Next →</button></div>
+    </div>
+  </div>
+</dialog>
+<div id="announcement" aria-live="polite" class="sr-only"></div>
+</body>
+</html>

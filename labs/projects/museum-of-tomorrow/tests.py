@@ -1,0 +1,71 @@
+"""Local browser regression tests. Requires Python Playwright + Chromium."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from shutil import which
+
+ROOT=Path(__file__).parent
+checks=0
+def check(condition,description):
+    global checks
+    if not condition: raise AssertionError(description)
+    checks+=1; print('PASS',description)
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(headless=True,executable_path=which('chromium') or None,args=['--no-sandbox'])
+    page=browser.new_page(viewport={'width':1440,'height':1000}, reduced_motion='reduce')
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto((ROOT/'index.html').as_uri())
+    page.locator('.card').last.scroll_into_view_if_needed()
+    check(page.locator('.card').count()==6,'Six original artifacts rendered')
+    check(page.locator('img').evaluate_all("(els)=>els.every(e=>e.complete&&e.naturalWidth>0)"),'All seven images decode')
+    check(page.locator('#resultCount').inner_text().startswith('6 objects'),'Initial result count')
+    page.get_by_role('button',name='Materials',exact=True).click()
+    check(page.locator('.card').count()==2,'Category filtering')
+    page.locator('#query').fill('weather')
+    check(page.locator('.card').count()==1,'Search and category intersect')
+    check(page.locator('.card h3').inner_text()=='Weather Weave','Expected search result')
+    page.locator('#query').fill('unfindable')
+    check(page.locator('#empty').is_visible(),'Empty state')
+    page.locator('#emptyReset').click()
+    check(page.locator('.card').count()==6,'Empty-state reset')
+    page.locator('#query').fill('2063')
+    check(page.locator('.card h3').inner_text()=='Memento No. 04','Year search')
+    page.locator('#clearFilters').click()
+    page.locator('[data-save=memento]').click()
+    check(page.locator('#saveCount').inner_text()=='1','Saved count updated')
+    page.locator('#savedNav').click()
+    check(page.locator('.card').count()==1,'Saved-only view')
+    check(page.locator('.card h3').inner_text()=='Memento No. 04','Saved object visible')
+    page.reload()
+    check(page.locator('#saveCount').inner_text()=='1','Bookmark persistence across reload')
+    page.locator('#featured').click()
+    check(page.locator('#detail').is_visible(),'Featured opens detail dialog')
+    check(page.locator('#detailTitle').inner_text()=='Memento No. 04','Featured detail correct')
+    check(page.locator('#closeDialog').evaluate('(e)=>e===document.activeElement'),'Dialog focuses close control')
+    page.locator('#nextExhibit').click()
+    check(page.locator('#detailTitle').inner_text()=='Weather Weave','Next exhibit')
+    page.locator('#previousExhibit').click()
+    check(page.locator('#detailTitle').inner_text()=='Memento No. 04','Previous exhibit')
+    check(page.locator('#detailSave').get_attribute('aria-pressed')=='true','Saved state visible in dialog')
+    page.locator('#detailSave').click()
+    check(page.locator('#saveCount').inner_text()=='0','Unsave in dialog updates count')
+    page.keyboard.press('Escape')
+    check(not page.locator('#detail').is_visible(),'Escape dismisses dialog')
+    check(page.locator('#featured').evaluate('(e)=>e===document.activeElement'),'Focus returns to opener')
+    page.locator('#savedNav').click()
+    check(page.locator('#empty').is_visible(),'Empty saved view')
+    page.locator('#emptyReset').click()
+    check(not page.locator('#empty').is_visible(),'Return to archive')
+    for size in [(1440,1000),(900,820),(600,850),(390,844),(320,640)]:
+        page.set_viewport_size({'width':size[0],'height':size[1]})
+        check(page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'No horizontal overflow at '+str(size[0])+'px')
+    page.locator('[data-open=echo]').first.click()
+    check(page.locator('#detail').is_visible(),'Mobile detail opens')
+    page.locator('#detailSave').click()
+    check(page.locator('#saveCount').inner_text()=='1','Mobile detail bookmark action works')
+    page.locator('#closeDialog').click()
+    check(not page.locator('#detail').is_visible(),'Mobile explicit close')
+    check(not errors,'No uncaught page exceptions')
+    browser.close()
+print(f'{checks} checks passed')

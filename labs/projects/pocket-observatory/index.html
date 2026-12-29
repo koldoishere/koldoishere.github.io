@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14263a">
+<title>Pocket Observatory — Budget Studio</title>
+<meta name="description" content="A local-only, fictional budget scenario planner. Explore spending, adjust scenarios, and export your own model.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="shell">
+<aside class="sidebar">
+<a href="#main" class="brand"><svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="currentColor"/><ellipse cx="22" cy="22" rx="8" ry="19" fill="none" stroke="currentColor" transform="rotate(-45 22 22)"/><circle cx="29" cy="14" r="3.2" fill="#E7CA8B"/><circle cx="22" cy="22" r="4" fill="currentColor"/></svg><span>pocket<span class="brand-accent">.</span><small>OBSERVATORY</small></span></a>
+<div class="side-caption">WORKSPACE<span>01</span></div>
+<nav aria-label="Workspace">
+<a href="#overview" class="nav-link selected"><span aria-hidden="true">◉</span> Overview</a>
+<a href="#expenses" class="nav-link"><span aria-hidden="true">▤</span> Expenses</a>
+<a href="#scenarios" class="nav-link"><span aria-hidden="true">◇</span> Scenarios</a>
+</nav>
+<div class="side-note"><div class="tiny-star" aria-hidden="true">✳</div><strong>A little clarity<br>goes a long way.</strong><p>Take a closer look at the numbers that shape your month.</p><span>POCKET / LAB 01</span></div>
+<div class="side-footer"><span class="status-dot"></span> Local sandbox<br><small>No bank connection</small></div>
+</aside>
+<main id="main">
+<header class="top"><div><span class="eyebrow">PERSONAL FINANCE / SANDBOX</span><h1>Your money, in focus<span>.</span></h1><p>Explore a fictional monthly budget and model a brighter next chapter.</p></div><div class="header-actions"><button class="button secondary" id="export" title="Export current monthly data">↓ Export CSV</button><button class="button primary" id="add">＋ Add expense</button></div></header>
+<div class="notice"><span aria-hidden="true">◈</span><p><strong>Practice space.</strong> All starting values are fictional. Edits stay on this device. No transactions, forecasts or financial advice.</p><button id="reset" class="text-button">Reset sample</button></div>
+<section id="overview" aria-labelledby="overview-title" class="overview">
+<div class="section-title"><div><p class="kicker">THE BIG PICTURE</p><h2 id="overview-title">Monthly outlook</h2></div><label class="month-select">Viewing <select id="month"><option value="2027-01">January 2027</option><option value="2027-02">February 2027</option><option value="2027-03">March 2027</option></select></label></div>
+<div class="cards">
+<article class="metric"><div class="metric-top"><span>Monthly income</span><button id="edit-income" class="icon-button" aria-label="Edit monthly income">✎</button></div><strong id="income-val">$0</strong><small>Editable starting balance</small></article>
+<article class="metric"><div class="metric-top"><span>Total expenses</span><span aria-hidden="true" class="mini-icon">↗</span></div><strong id="expense-val">$0</strong><small id="expense-note">All recorded expenses</small></article>
+<article class="metric feature"><div class="metric-top"><span>Left over</span><span aria-hidden="true" class="mini-icon">✳</span></div><strong id="left-val">$0</strong><small id="left-note">Income minus expenses</small><div class="orbit-decoration" aria-hidden="true"></div></article>
+<article class="metric"><div class="metric-top"><span>Remaining share</span><span aria-hidden="true" class="mini-icon">◎</span></div><strong id="rate-val">0%</strong><div class="small-progress"><i id="rate-bar"></i></div></article>
+</div>
+<div class="grid">
+<article class="panel flow"><div class="panel-top"><div><p class="kicker">01 / SPENDING MIX</p><h3>Where it goes.</h3></div><span class="badge">SELECT TO EXPLORE</span></div>
+<div class="chart-wrap"><div class="chart-box"><svg id="donut" viewBox="0 0 250 250" aria-label="Expense distribution chart" role="img"></svg><div class="chart-center"><small>THIS MONTH</small><b id="chart-total">$0</b><span id="chart-label">Total expenses</span></div></div><div id="legend" class="legend" aria-label="Filter expenses by category"></div></div>
+<p class="chart-foot"><span aria-hidden="true">▸</span> Select a category to highlight its share and filter the expense list.</p></article>
+<article class="panel scenario" id="scenarios"><div class="panel-top"><div><p class="kicker">02 / WHAT IF?</p><h3>Scenario lab.</h3></div><span class="scenario-icon" aria-hidden="true">✳</span></div><p>Test an adjustable spending reduction, without changing your recorded expenses.</p><div class="slider-label"><label for="reduction">Flexible spending reduction</label><strong id="reduction-value">15%</strong></div><input id="reduction" type="range" min="0" max="60" step="5" value="15"><div class="slider-ends"><span>0%</span><span>60%</span></div><div class="scenario-results"><div><small>Monthly difference</small><b id="scenario-savings">$0</b></div><div><small>Modeled leftover</small><b id="scenario-left">$0</b></div></div><div class="scenario-bottom"><span>Only food, transport, lifestyle and other expenses are modeled. Fixed housing &amp; bills stay unchanged.</span><button id="scenario-reset" class="text-button">Reset</button></div></article>
+</div>
+</section>
+<section id="expenses" aria-labelledby="expenses-title" class="panel expense-panel">
+<div class="panel-top table-head"><div><p class="kicker">03 / TRANSACTION JOURNAL</p><h2 id="expenses-title">Expense ledger.</h2><p class="muted">Your model, line by line.</p></div><button class="button small secondary" id="table-add">＋ New entry</button></div>
+<div class="filters"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search expenses" aria-label="Search expenses"></label><label class="filter-label">Category <select id="category-filter"><option value="all">All categories</option></select></label><span id="entry-count" aria-live="polite"></span></div>
+<div class="table-scroll"><table><caption class="sr-only">Monthly expense records. Select a heading to sort.</caption><thead><tr><th scope="col"><button data-sort="name">Expense <span>↕</span></button></th><th scope="col"><button data-sort="category">Category <span>↕</span></button></th><th scope="col"><button data-sort="date">Date <span>↕</span></button></th><th scope="col" class="numeric"><button data-sort="amount">Amount <span>↕</span></button></th><th scope="col">Action</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden><span>◎</span><b>No matching expenses.</b><p>Try a different filter or create a new entry.</p><button class="button secondary" id="clear-filters">Clear filters</button></div></div>
+<div class="table-footer"><span id="filtered-total"></span><span>USD · Fictional amounts</span></div>
+</section>
+<footer class="footer"><span><b>Pocket Observatory</b> / A local-only experiment</span><span>Made to explore, not predict. · v1.0</span></footer>
+</main>
+</div>
+<dialog id="entry-dialog" aria-labelledby="dialog-title"><form id="entry-form"><div class="dialog-head"><div><p class="kicker">EXPENSE JOURNAL</p><h2 id="dialog-title">Add expense</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close entry dialog">×</button></div><label>Description<input id="entry-name" maxlength="80" required placeholder="e.g. Grocery run"></label><div class="form-row"><label>Category<select id="entry-category" required></select></label><label>Amount (USD)<input id="entry-amount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="0.00"></label></div><label>Date<input id="entry-date" type="date" required></label><p class="form-help">Saved only to this browser's local storage.</p><div class="dialog-actions"><button type="button" class="button danger" id="delete-entry" hidden>Delete entry</button><button class="button primary" type="submit">Save entry</button></div></form></dialog>
+<dialog id="income-dialog" aria-labelledby="income-title"><form id="income-form"><div class="dialog-head"><h2 id="income-title">Monthly income</h2><button type="button" class="icon-button" id="close-income" aria-label="Close income dialog">×</button></div><label>Fictional income (USD)<input id="income-input" type="number" min="0" max="100000000" step="0.01" required></label><p class="form-help">Model monthly income without sharing personal records.</p><button type="submit" class="button primary">Save income</button></form></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><div class="dialog-head"><h2 id="reset-title">Reset the sandbox?</h2></div><p>This will restore the fictional sample and erase your local edits for every month.</p><div class="dialog-actions"><button class="button secondary" id="cancel-reset">Keep edits</button><button class="button danger" id="confirm-reset">Reset sample</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

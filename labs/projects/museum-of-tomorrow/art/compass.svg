@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="760" viewBox="0 0 920 760" role="img" aria-label="Compass">
+<defs>
+ <linearGradient id="base" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#cfb9a2"/><stop offset="1" stop-color="#f7d9ac"/></linearGradient>
+ <linearGradient id="object" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".38" stop-color="#fcd3a1"/><stop offset="1" stop-color="#10100d" stop-opacity=".73"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="175%"><feDropShadow dx="8" dy="26" stdDeviation="16" flood-color="#16130e" flood-opacity=".3"/></filter>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="19" stitchTiles="stitch"/></filter>
+ <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#000" stroke-opacity=".08"/></pattern>
+</defs>
+<rect width="920" height="760" fill="url(#base)"/><rect width="920" height="760" fill="url(#grid)" opacity=".4"/>
+<circle cx="460" cy="365" r="302" fill="none" stroke="#201c15" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 8"/>
+<path d="M100 365h45m315-330v45m315 285h45M460 650v45" fill="none" stroke="#251d14" stroke-opacity=".26"/>
+
+<ellipse cx="460" cy="627" rx="240" ry="30" fill="#5b3020" opacity=".18"/>
+<g transform="rotate(14 460 365)" filter="url(#shadow)">
+<circle cx="470" cy="379" r="245" fill="#634638"/>
+<circle cx="460" cy="365" r="232" fill="#b6774a"/>
+<circle cx="460" cy="365" r="211" fill="#d8b686"/>
+<circle cx="460" cy="365" r="194" fill="#f4e2bb"/>
+<circle cx="460" cy="365" r="177" fill="#203039"/>
+<g fill="none" stroke="#c2ceab" stroke-width="1" opacity=".65">
+<circle cx="460" cy="365" r="154" stroke-dasharray="2 12"/><circle cx="460" cy="365" r="126"/><path d="M460 220v290m-145-145h290M358 263l204 204m0-204L358 467"/>
+</g>
+<g fill="#f2d9a0" font-family="monospace" font-size="22" font-weight="bold"><text x="451" y="219">N</text><text x="451" y="526">S</text><text x="307" y="373">W</text><text x="600" y="373">E</text></g>
+<path d="M460 247l32 118-32 118-32-118z" fill="#b83d2b"/><path d="M460 247l32 118-32 1-32-1z" fill="#ef8051"/><path d="M460 365l-32 0 32 118 32-118z" fill="#d2b177"/>
+<circle cx="460" cy="365" r="17" fill="#b6774a" stroke="#ffe4ac" stroke-width="4"/>
+</g>
+<rect width="920" height="760" filter="url(#grain)" opacity=".055" style="mix-blend-mode:multiply"/>
+<g fill="#171713" opacity=".65" font-family="monospace" font-size="13"><text x="32" y="718">SPECIMEN / COMPASS</text><text x="888" y="718" text-anchor="end">FIG. 2054 · M.O.T.</text></g>
+</svg>

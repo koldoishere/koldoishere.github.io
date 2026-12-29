@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="760" viewBox="0 0 920 760" role="img" aria-label="Seed Vault">
+<defs>
+ <linearGradient id="base" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#a3b983"/><stop offset="1" stop-color="#d8e5a6"/></linearGradient>
+ <linearGradient id="object" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".38" stop-color="#f2edb4"/><stop offset="1" stop-color="#10100d" stop-opacity=".73"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="175%"><feDropShadow dx="8" dy="26" stdDeviation="16" flood-color="#16130e" flood-opacity=".3"/></filter>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="19" stitchTiles="stitch"/></filter>
+ <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#000" stroke-opacity=".08"/></pattern>
+</defs>
+<rect width="920" height="760" fill="url(#base)"/><rect width="920" height="760" fill="url(#grid)" opacity=".4"/>
+<circle cx="460" cy="365" r="302" fill="none" stroke="#201c15" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 8"/>
+<path d="M100 365h45m315-330v45m315 285h45M460 650v45" fill="none" stroke="#251d14" stroke-opacity=".26"/>
+
+<ellipse cx="480" cy="604" rx="212" ry="28" fill="#30462c" opacity=".2"/>
+<g transform="rotate(-18 460 365)" filter="url(#shadow)">
+ <path d="M250 372C250 162 396 111 460 189C550 103 674 170 671 370C669 518 556 602 460 586C364 610 250 518 250 372Z" fill="#364f36"/>
+ <path d="M265 356C267 183 387 146 460 216C552 133 657 194 655 356C654 494 548 569 460 554C371 575 263 502 265 356Z" fill="#657d50"/>
+ <path d="M277 340C283 202 396 172 460 241C541 157 645 215 642 340C636 464 550 534 460 522C371 541 280 467 277 340Z" fill="#d3df87"/>
+ <path d="M308 351C306 238 400 205 460 272C529 197 614 241 611 351C609 448 532 500 460 490C391 503 309 442 308 351Z" fill="#eef0b6"/>
+ <path d="M350 360C353 283 411 263 460 315C508 260 567 289 570 360C573 424 511 462 460 459C408 461 350 424 350 360Z" fill="#41603f"/>
+ <path d="M385 362C387 313 429 300 460 338C493 300 534 318 535 362C535 403 494 435 460 430C426 435 386 403 385 362Z" fill="#273f31"/>
+ <g stroke="#e8eea1" fill="none" stroke-width="3" opacity=".7"><path d="M460 219v315"/><path d="M319 280q105 18 141 128 50-119 145-133"/></g>
+ <circle cx="460" cy="371" r="16" fill="#f7c74e"/>
+</g>
+<rect width="920" height="760" filter="url(#grain)" opacity=".055" style="mix-blend-mode:multiply"/>
+<g fill="#171713" opacity=".65" font-family="monospace" font-size="13"><text x="32" y="718">SPECIMEN / SEED VAULT</text><text x="888" y="718" text-anchor="end">FIG. 2058 · M.O.T.</text></g>
+</svg>

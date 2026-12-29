@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="760" viewBox="0 0 920 760" role="img" aria-label="Echo">
+<defs>
+ <linearGradient id="base" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9fb7ba"/><stop offset="1" stop-color="#d0e3e6"/></linearGradient>
+ <linearGradient id="object" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".38" stop-color="#d4eff2"/><stop offset="1" stop-color="#10100d" stop-opacity=".73"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="175%"><feDropShadow dx="8" dy="26" stdDeviation="16" flood-color="#16130e" flood-opacity=".3"/></filter>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="19" stitchTiles="stitch"/></filter>
+ <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#000" stroke-opacity=".08"/></pattern>
+</defs>
+<rect width="920" height="760" fill="url(#base)"/><rect width="920" height="760" fill="url(#grid)" opacity=".4"/>
+<circle cx="460" cy="365" r="302" fill="none" stroke="#201c15" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 8"/>
+<path d="M100 365h45m315-330v45m315 285h45M460 650v45" fill="none" stroke="#251d14" stroke-opacity=".26"/>
+
+<ellipse cx="463" cy="620" rx="170" ry="27" fill="#123c42" opacity=".17"/>
+<g filter="url(#shadow)" transform="rotate(-8 460 365)">
+<path d="M394 300V570q66 54 132 0V300z" fill="#537b84"/>
+<rect x="424" y="300" width="74" height="270" rx="38" fill="url(#object)"/>
+<path d="M335 218Q460 112 587 218V386Q461 478 335 386z" fill="#34515a"/>
+<path d="M343 218Q460 135 580 218V374Q459 457 343 374z" fill="#b0c9ce"/>
+<ellipse cx="460" cy="221" rx="117" ry="75" fill="#dfecee"/>
+<ellipse cx="460" cy="221" rx="96" ry="60" fill="#54767f"/>
+<ellipse cx="460" cy="221" rx="79" ry="47" fill="#172d35"/>
+<g stroke="#a8e7de" fill="none" stroke-width="2" opacity=".9"><ellipse cx="460" cy="221" rx="61" ry="33"/><ellipse cx="460" cy="221" rx="44" ry="23"/><ellipse cx="460" cy="221" rx="20" ry="10"/></g>
+<path d="M352 295q108 53 216 0" stroke="#edf7f7" stroke-width="5" fill="none" opacity=".8"/>
+<path d="M447 426v121" stroke="#ebf5f2" stroke-width="5" stroke-linecap="round"/>
+</g>
+<rect width="920" height="760" filter="url(#grain)" opacity=".055" style="mix-blend-mode:multiply"/>
+<g fill="#171713" opacity=".65" font-family="monospace" font-size="13"><text x="32" y="718">SPECIMEN / ECHO</text><text x="888" y="718" text-anchor="end">FIG. 2049 · M.O.T.</text></g>
+</svg>

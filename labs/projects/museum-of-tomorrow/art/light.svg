@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="760" viewBox="0 0 920 760" role="img" aria-label="Quiet Light">
+<defs>
+ <linearGradient id="base" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8c9fae"/><stop offset="1" stop-color="#c8d1c8"/></linearGradient>
+ <linearGradient id="object" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".38" stop-color="#d2eac7"/><stop offset="1" stop-color="#10100d" stop-opacity=".73"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="175%"><feDropShadow dx="8" dy="26" stdDeviation="16" flood-color="#16130e" flood-opacity=".3"/></filter>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="19" stitchTiles="stitch"/></filter>
+ <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#000" stroke-opacity=".08"/></pattern>
+</defs>
+<rect width="920" height="760" fill="url(#base)"/><rect width="920" height="760" fill="url(#grid)" opacity=".4"/>
+<circle cx="460" cy="365" r="302" fill="none" stroke="#201c15" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 8"/>
+<path d="M100 365h45m315-330v45m315 285h45M460 650v45" fill="none" stroke="#251d14" stroke-opacity=".26"/>
+
+<ellipse cx="455" cy="623" rx="210" ry="26" fill="#273d40" opacity=".25"/>
+<g filter="url(#shadow)">
+<rect x="355" y="548" width="210" height="50" rx="20" fill="#263235"/><rect x="370" y="542" width="180" height="18" rx="7" fill="#708b87"/>
+<path d="M431 493h58v61h-58z" fill="#819d96"/>
+<path d="M241 343C238 196 337 107 460 107s222 89 219 236c-3 89-50 152-102 177H343c-52-25-99-88-102-177z" fill="#173e48"/>
+<path d="M257 334C257 203 350 123 460 123s203 80 203 211c0 86-45 146-96 170H353c-51-24-96-84-96-170z" fill="#c6e0cb"/>
+<g fill="none" stroke="#466c69" stroke-width="11" opacity=".8">
+<path d="M460 123c-144 143-155 226 0 379c155-153 144-236 0-379z"/><path d="M460 123c-54 143-60 226 0 379c60-153 54-236 0-379z"/><path d="M460 123c-235 136-240 229 0 379c240-150 235-243 0-379z"/>
+</g>
+<g stroke="#e7edb4" stroke-width="8" opacity=".9" fill="none"><path d="M260 330h400M296 239h328M300 420h320"/></g>
+<circle cx="460" cy="330" r="57" fill="#f6e6a1" opacity=".8"/>
+</g>
+<rect width="920" height="760" filter="url(#grain)" opacity=".055" style="mix-blend-mode:multiply"/>
+<g fill="#171713" opacity=".65" font-family="monospace" font-size="13"><text x="32" y="718">SPECIMEN / QUIET LIGHT</text><text x="888" y="718" text-anchor="end">FIG. 2071 · M.O.T.</text></g>
+</svg>

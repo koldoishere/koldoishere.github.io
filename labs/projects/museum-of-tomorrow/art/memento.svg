@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="760" viewBox="0 0 920 760" role="img" aria-label="Memento">
+<defs>
+ <linearGradient id="base" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#d4a74e"/><stop offset="1" stop-color="#f0cf7b"/></linearGradient>
+ <linearGradient id="object" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".38" stop-color="#dc3e2d"/><stop offset="1" stop-color="#10100d" stop-opacity=".73"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="175%"><feDropShadow dx="8" dy="26" stdDeviation="16" flood-color="#16130e" flood-opacity=".3"/></filter>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="19" stitchTiles="stitch"/></filter>
+ <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#000" stroke-opacity=".08"/></pattern>
+</defs>
+<rect width="920" height="760" fill="url(#base)"/><rect width="920" height="760" fill="url(#grid)" opacity=".4"/>
+<circle cx="460" cy="365" r="302" fill="none" stroke="#201c15" stroke-opacity=".12" stroke-width="1" stroke-dasharray="3 8"/>
+<path d="M100 365h45m315-330v45m315 285h45M460 650v45" fill="none" stroke="#251d14" stroke-opacity=".26"/>
+
+<ellipse cx="468" cy="610" rx="270" ry="25" fill="#453016" opacity=".16"/>
+<g filter="url(#shadow)" transform="rotate(-17 460 360)">
+ <ellipse cx="460" cy="360" rx="205" ry="257" fill="none" stroke="#7d211a" stroke-width="82" transform="translate(17 18)"/>
+ <ellipse cx="460" cy="360" rx="205" ry="257" fill="none" stroke="#df3d2e" stroke-width="75"/>
+ <ellipse cx="460" cy="360" rx="205" ry="257" fill="none" stroke="#fa7e55" stroke-opacity=".7" stroke-width="6" transform="translate(-16 -18)"/>
+ <g transform="rotate(90 460 360)"><ellipse cx="460" cy="360" rx="172" ry="248" fill="none" stroke="#941a17" stroke-width="63" transform="translate(13 13)"/><ellipse cx="460" cy="360" rx="172" ry="248" fill="none" stroke="#cc3529" stroke-width="58"/><ellipse cx="460" cy="360" rx="173" ry="248" fill="none" stroke="#f76643" stroke-width="6" transform="translate(-11 -10)"/></g>
+ <ellipse cx="460" cy="360" rx="78" ry="144" fill="none" stroke="#b42720" stroke-width="45" transform="translate(10 8)"/><ellipse cx="460" cy="360" rx="78" ry="144" fill="none" stroke="#ef5235" stroke-width="42"/>
+</g>
+<rect width="920" height="760" filter="url(#grain)" opacity=".055" style="mix-blend-mode:multiply"/>
+<g fill="#171713" opacity=".65" font-family="monospace" font-size="13"><text x="32" y="718">SPECIMEN / MEMENTO</text><text x="888" y="718" text-anchor="end">FIG. 2063 · M.O.T.</text></g>
+</svg>
