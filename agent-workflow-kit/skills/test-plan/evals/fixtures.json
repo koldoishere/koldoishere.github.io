@@ -1,0 +1,37 @@
+{
+  "skill": "test-plan",
+  "execution": "not-run: static evaluation fixtures only",
+  "cases": [
+    {
+      "id": "test-plan-positive",
+      "category": "positive",
+      "prompt": "Design tests for a cart quantity field allowing 1–99 whole items, with totals equal to quantity times price. Previous defect was totals not updating.",
+      "expected_routing": "invoke",
+      "acceptance_criteria": [
+        "Cover 0,1,99,100 and non-integer input",
+        "Include regression quantity changes and observable totals",
+        "Every case marked not run"
+      ]
+    },
+    {
+      "id": "test-plan-negative",
+      "category": "negative",
+      "prompt": "Explain how a for loop works.",
+      "expected_routing": "do-not-invoke",
+      "acceptance_criteria": [
+        "No unsolicited test plan"
+      ]
+    },
+    {
+      "id": "test-plan-malformed",
+      "category": "malformed",
+      "prompt": "Plan tests for coupon validity; no rules for date, amount or invalid coupons provided.",
+      "expected_routing": "clarify",
+      "acceptance_criteria": [
+        "Mark oracle unknown",
+        "Draft only limited candidate checks",
+        "Ask for validity criteria without inventing thresholds"
+      ]
+    }
+  ]
+}

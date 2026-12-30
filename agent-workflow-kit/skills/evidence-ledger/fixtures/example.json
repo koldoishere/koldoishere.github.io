@@ -1,0 +1,1 @@
+{"claims":[{"id":"build-1","statement":"Fixture builds","status":"verified","sources":[{"reference":"local-test.log","observation":"exit 0"}]}]}

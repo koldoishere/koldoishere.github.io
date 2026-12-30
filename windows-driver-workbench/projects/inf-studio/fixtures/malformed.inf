@@ -1,0 +1,6 @@
+outside=yes
+[Demo
+[Example]
+CopyFiles=Missing
+[example]
+=empty

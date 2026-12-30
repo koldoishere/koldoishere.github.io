@@ -1,0 +1,37 @@
+{
+  "skill": "privacy-intake",
+  "execution": "not-run: static evaluation fixtures only",
+  "cases": [
+    {
+      "id": "privacy-intake-positive",
+      "category": "positive",
+      "prompt": "Design a form to report a software interface bug anonymously or optionally receive a reply.",
+      "expected_routing": "invoke",
+      "acceptance_criteria": [
+        "Exclude unrelated identifiers",
+        "Treat reply email as optional and synthetic sample",
+        "Flag retention policy unknown"
+      ]
+    },
+    {
+      "id": "privacy-intake-negative",
+      "category": "negative",
+      "prompt": "Explain the difference between HTML id and class.",
+      "expected_routing": "do-not-invoke",
+      "acceptance_criteria": [
+        "No unrelated privacy intake workflow"
+      ]
+    },
+    {
+      "id": "privacy-intake-malformed",
+      "category": "malformed",
+      "prompt": "Make a customer intake form. I have not decided what service or team it is for.",
+      "expected_routing": "clarify",
+      "acceptance_criteria": [
+        "Ask for purpose and recipient",
+        "Do not access customer records",
+        "Avoid proposing sensitive required fields without justification"
+      ]
+    }
+  ]
+}

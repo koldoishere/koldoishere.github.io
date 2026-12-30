@@ -1,0 +1,6 @@
+username: Alice
+Email: example@example.invalid
+Path: C:\Users\Alice\demo.txt
+ID: 12345678-1234-1234-1234-123456789abc
+Address: 0x1234567890abcdef
+Message: sample diagnostic

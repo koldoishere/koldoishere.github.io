@@ -1,0 +1,30 @@
+[
+  [
+    "a",
+    "acquire"
+  ],
+  [
+    "b",
+    "acquire"
+  ],
+  [
+    "a",
+    "increment"
+  ],
+  [
+    "a",
+    "release"
+  ],
+  [
+    "b",
+    "acquire"
+  ],
+  [
+    "b",
+    "increment"
+  ],
+  [
+    "b",
+    "release"
+  ]
+]

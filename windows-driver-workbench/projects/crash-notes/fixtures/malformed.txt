@@ -1,0 +1,7 @@
+orphan
+[SUMMARY]
+BUGCHECK_CODE: nothex
+MODULE_NAME: hidden/path.sys
+UNKNOWN: secret
+SUMMARY_STATUS: incomplete
+SUMMARY_STATUS: complete

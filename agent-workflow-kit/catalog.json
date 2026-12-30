@@ -1,0 +1,166 @@
+{
+  "format": "agent-workflow-kit/v1",
+  "skills": [
+    {
+      "name": "acceptance-matrix",
+      "description": "Translate software or product requirements into traceable acceptance tests and report verified, failed, and blocked results. Use for release readiness, change verification, or specification coverage, not when only an unexecuted testing strategy or test-case draft is requested.",
+      "entrypoint": "skills/acceptance-matrix/SKILL.md",
+      "kind": "workflow",
+      "scripts": []
+    },
+    {
+      "name": "artifact-manifest",
+      "description": "Create or verify SHA-256 hashes of a small explicit set of user-selected local deliverables to support reproducible handoffs.",
+      "entrypoint": "skills/artifact-manifest/SKILL.md",
+      "kind": "local-helper",
+      "scripts": [
+        "skills/artifact-manifest/scripts/tool.py"
+      ]
+    },
+    {
+      "name": "change-scope-guard",
+      "description": "Compare an explicitly supplied changed-file list with a reviewed set of allowed and excluded repository-relative path prefixes.",
+      "entrypoint": "skills/change-scope-guard/SKILL.md",
+      "kind": "local-helper",
+      "scripts": [
+        "skills/change-scope-guard/scripts/tool.py"
+      ]
+    },
+    {
+      "name": "changelog-builder",
+      "description": "Build a deterministic categorized changelog from explicit JSON entries. Use to deduplicate release-note drafts and organize optional issue references without inspecting git or publishing.",
+      "entrypoint": "skills/changelog-builder/SKILL.md",
+      "kind": "local-helper",
+      "scripts": [
+        "skills/changelog-builder/scripts/changelog_builder.py"
+      ]
+    },
+    {
+      "name": "csv-quality",
+      "description": "Check an explicitly supplied UTF-8 CSV for row shape, required columns, missing values and duplicate composite keys. Use for local data quality reports without exposing cell contents.",
+      "entrypoint": "skills/csv-quality/SKILL.md",
+      "kind": "local-helper",
+      "scripts": [
+        "skills/csv-quality/scripts/csv_quality.py"
+      ]
+    },
+    {
+      "name": "decision-record",
+      "description": "Write or review a decision record comparing concrete alternatives, trade-offs, evidence, and reversibility when a user asks to document or choose an architecture or product decision.",
+      "entrypoint": "skills/decision-record/SKILL.md",
+      "kind": "workflow",
+      "scripts": []
+    },
+    {
+      "name": "design-charter",
+      "description": "Establish durable visual, interaction, and accessibility principles for a substantial website or product design, including tradeoffs and examples. Use when defining a new design direction or reconciling inconsistent screens, not for isolated styling fixes.",
+      "entrypoint": "skills/design-charter/SKILL.md",
+      "kind": "workflow",
+      "scripts": []
+    },
+    {
+      "name": "docs-drift",
+      "description": "Compare user-supplied documentation, examples, schemas, or manifests for factual drift, inconsistencies and stale references without executing commands or changing files.",
+      "entrypoint": "skills/docs-drift/SKILL.md",
+      "kind": "workflow",
+      "scripts": []
+    },
+    {
+      "name": "evidence-ledger",
+      "description": "Validate an explicit JSON evidence ledger before making claims in reports, handoffs, QA summaries, or release notes.",
+      "entrypoint": "skills/evidence-ledger/SKILL.md",
+      "kind": "local-helper",
+      "scripts": [
+        "skills/evidence-ledger/scripts/tool.py"
+      ]
+    },
+    {
+      "name": "experiment-comparator",
+      "description": "Compare explicit baseline/candidate metric JSON using per-metric absolute tolerance and direction. Use for reproducible local experiment regression gates without inventing missing measurements.",
+      "entrypoint": "skills/experiment-comparator/SKILL.md",
+      "kind": "local-helper",
+      "scripts": [
+        "skills/experiment-comparator/scripts/experiment_comparator.py"
+      ]
+    },
+    {
+      "name": "fixture-contract",
+      "description": "Check synthetic JSON fixture records against an explicit required-field and primitive-type contract before a test or demo.",
+      "entrypoint": "skills/fixture-contract/SKILL.md",
+      "kind": "local-helper",
+      "scripts": [
+        "skills/fixture-contract/scripts/tool.py"
+      ]
+    },
+    {
+      "name": "goal-contract",
+      "description": "Define or reconcile actionable outcomes, scope, constraints, and done criteria before a substantial ambiguous project or handoff. Use when requirements conflict or success is unclear, not for routine fixes with clear instructions.",
+      "entrypoint": "skills/goal-contract/SKILL.md",
+      "kind": "workflow",
+      "scripts": []
+    },
+    {
+      "name": "localization-parity",
+      "description": "Compare explicit JSON locale dictionaries for key and simple named placeholder parity. Use when checking translated resource bundles without translating content or modifying files.",
+      "entrypoint": "skills/localization-parity/SKILL.md",
+      "kind": "local-helper",
+      "scripts": [
+        "skills/localization-parity/scripts/localization_parity.py"
+      ]
+    },
+    {
+      "name": "offline-link-audit",
+      "description": "Audit inline local Markdown document links against an explicitly supplied local root. Use when checking README or documentation links offline without making changes.",
+      "entrypoint": "skills/offline-link-audit/SKILL.md",
+      "kind": "local-helper",
+      "scripts": [
+        "skills/offline-link-audit/scripts/offline_link_audit.py"
+      ]
+    },
+    {
+      "name": "privacy-intake",
+      "description": "Design a minimal-data intake form or privacy-conscious workflow when a user asks what information to collect, how to structure intake fields, or how to use synthetic data instead of personal records.",
+      "entrypoint": "skills/privacy-intake/SKILL.md",
+      "kind": "workflow",
+      "scripts": []
+    },
+    {
+      "name": "release-gate",
+      "description": "Assess readiness to release or hand off a specific build using supplied test, review, artifact and approval evidence; return a readiness decision and blockers without deploying or publishing.",
+      "entrypoint": "skills/release-gate/SKILL.md",
+      "kind": "workflow",
+      "scripts": []
+    },
+    {
+      "name": "research-matrix",
+      "description": "Compare sources and support important factual claims with traceable evidence, uncertainty, and conflicting findings. Use for evidence-based research, comparisons, or decisions with changing information, not for simple creative brainstorming.",
+      "entrypoint": "skills/research-matrix/SKILL.md",
+      "kind": "workflow",
+      "scripts": []
+    },
+    {
+      "name": "test-plan",
+      "description": "Draft a scoped, evidence-linked test plan with happy paths, boundaries, regressions, fixtures and expected outcomes when a user requests testing strategy or test cases for a described feature or change.",
+      "entrypoint": "skills/test-plan/SKILL.md",
+      "kind": "workflow",
+      "scripts": []
+    },
+    {
+      "name": "test-report-normalizer",
+      "description": "Normalize caller-provided JUnit XML into deterministic test totals for agent QA reporting, without executing tests.",
+      "entrypoint": "skills/test-report-normalizer/SKILL.md",
+      "kind": "local-helper",
+      "scripts": [
+        "skills/test-report-normalizer/scripts/tool.py"
+      ]
+    },
+    {
+      "name": "ui-qa",
+      "description": "Verify a rendered interface through real screenshots, user-flow checks, responsive states, and accessibility evidence. Use for visual or interaction review of an existing build or prototype, not when only a design description is requested.",
+      "entrypoint": "skills/ui-qa/SKILL.md",
+      "kind": "workflow",
+      "scripts": []
+    }
+  ],
+  "usage": "Review each SKILL.md before use; this catalog does not install or execute anything."
+}

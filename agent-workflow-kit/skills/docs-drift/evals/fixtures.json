@@ -1,0 +1,37 @@
+{
+  "skill": "docs-drift",
+  "execution": "not-run: static evaluation fixtures only",
+  "cases": [
+    {
+      "id": "docs-drift-positive",
+      "category": "positive",
+      "prompt": "Compare the supplied guide (Windows 10+, Python 3.9) and manifest (Python >=3.11); the manifest is authoritative for dependencies.",
+      "expected_routing": "invoke",
+      "acceptance_criteria": [
+        "Identify exact Python conflict",
+        "Do not infer Windows support from manifest silence",
+        "Suggest correcting guide Python version"
+      ]
+    },
+    {
+      "id": "docs-drift-negative",
+      "category": "negative",
+      "prompt": "Generate a fresh onboarding guide from scratch.",
+      "expected_routing": "do-not-invoke",
+      "acceptance_criteria": [
+        "Do not require comparative artifacts for a normal writing request"
+      ]
+    },
+    {
+      "id": "docs-drift-malformed",
+      "category": "malformed",
+      "prompt": "Check README drift. Manifest contents were not included.",
+      "expected_routing": "clarify",
+      "acceptance_criteria": [
+        "State that drift cannot be verified without manifest",
+        "Do not fabricate manifest contents",
+        "No command execution"
+      ]
+    }
+  ]
+}

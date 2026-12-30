@@ -1,0 +1,37 @@
+{
+  "skill": "decision-record",
+  "execution": "not-run: static evaluation fixtures only",
+  "cases": [
+    {
+      "id": "decision-record-positive",
+      "category": "positive",
+      "prompt": "Write an ADR choosing SQLite or PostgreSQL for a two-person offline notes app. Both work offline if deployed locally; no multi-user sync required.",
+      "expected_routing": "invoke",
+      "acceptance_criteria": [
+        "Compare both options and retaining current state if known",
+        "Mark proposal rather than approval",
+        "Identify migration/reversal implications"
+      ]
+    },
+    {
+      "id": "decision-record-negative",
+      "category": "negative",
+      "prompt": "Fix typo in this README.",
+      "expected_routing": "do-not-invoke",
+      "acceptance_criteria": [
+        "Do not turn a copyedit into an ADR"
+      ]
+    },
+    {
+      "id": "decision-record-malformed",
+      "category": "malformed",
+      "prompt": "Record our decision to switch the database; I don’t know what to switch to or what requirements apply.",
+      "expected_routing": "clarify",
+      "acceptance_criteria": [
+        "Mark decision unresolved",
+        "Ask for missing constraints or choice",
+        "Do not invent acceptance"
+      ]
+    }
+  ]
+}

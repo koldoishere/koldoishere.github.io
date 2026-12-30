@@ -1,0 +1,37 @@
+{
+  "skill": "release-gate",
+  "execution": "not-run: static evaluation fixtures only",
+  "cases": [
+    {
+      "id": "release-gate-positive",
+      "category": "positive",
+      "prompt": "Check readiness of build 1.2. Current build unit and integration test reports pass, a required approval is absent, and rollback is documented.",
+      "expected_routing": "invoke",
+      "acceptance_criteria": [
+        "Report technical readiness only if all technical gates satisfied",
+        "State approval pending",
+        "Do not deploy or claim release"
+      ]
+    },
+    {
+      "id": "release-gate-negative",
+      "category": "negative",
+      "prompt": "Teach me what semantic versioning is.",
+      "expected_routing": "do-not-invoke",
+      "acceptance_criteria": [
+        "No unsolicited release verdict"
+      ]
+    },
+    {
+      "id": "release-gate-malformed",
+      "category": "malformed",
+      "prompt": "Tell me if our new build is ready; previous version tests passed but no current version ID or current test report provided.",
+      "expected_routing": "clarify",
+      "acceptance_criteria": [
+        "Mark stale evidence and unknown readiness",
+        "Request target and fresh evidence",
+        "Never report ready"
+      ]
+    }
+  ]
+}

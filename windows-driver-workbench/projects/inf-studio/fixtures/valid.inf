@@ -1,0 +1,6 @@
+[Version]
+Example="Synthetic, non-installable demo; semicolon inside quote"
+[Example]
+CopyFiles=FileList
+[FileList]
+demo.txt

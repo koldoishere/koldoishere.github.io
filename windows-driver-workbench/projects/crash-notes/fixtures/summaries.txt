@@ -1,0 +1,10 @@
+[SUMMARY]
+BUGCHECK_CODE: 0x1
+MODULE_NAME: example.sys
+SYMBOL_STATUS: unknown
+SUMMARY_STATUS: incomplete
+
+[SUMMARY]
+BUGCHECK_CODE: 1
+MODULE_NAME: example.sys
+SUMMARY_STATUS: complete

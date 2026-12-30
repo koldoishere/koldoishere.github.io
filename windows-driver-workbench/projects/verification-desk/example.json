@@ -1,0 +1,25 @@
+{
+  "revision": "demo-v1",
+  "artifacts": [
+    {
+      "check": "build",
+      "revision": "demo-v1",
+      "status": "pass"
+    },
+    {
+      "check": "unit_tests",
+      "revision": "demo-v1",
+      "status": "pass"
+    },
+    {
+      "check": "review",
+      "revision": "demo-v1",
+      "status": "pass"
+    },
+    {
+      "check": "documentation",
+      "revision": "demo-v1",
+      "status": "pass"
+    }
+  ]
+}

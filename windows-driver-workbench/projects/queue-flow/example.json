@@ -1,0 +1,22 @@
+[
+  [
+    "submit",
+    "A"
+  ],
+  [
+    "submit",
+    "B"
+  ],
+  [
+    "dispatch",
+    "A"
+  ],
+  [
+    "cancel",
+    "B"
+  ],
+  [
+    "complete",
+    "A"
+  ]
+]
